@@ -21630,4 +21630,55 @@ Das lässt sich nicht rückgängig machen, und der Verlauf wird geleert. Die urs
   <data name="Example_Track_Cello" xml:space="preserve">
     <value>Cello</value>
   </data>
+  <data name="Example_Gravity_Title" xml:space="preserve">
+    <value>Schwerkraft – Techno</value>
+  </data>
+  <data name="Example_Gravity_Description" xml:space="preserve">
+    <value>Ein Motiv fällt wie ein springender Ball. Fast eine Minute Build-up mit zerhackter Fläche und steigendem Wirbel, dann ein Drop, in dem Ruf und reiner Druck sich abwechseln.</value>
+  </data>
+  <data name="Example_Undertow_Title" xml:space="preserve">
+    <value>Sog – Techno mit falschem Drop</value>
+  </data>
+  <data name="Example_Undertow_Description" xml:space="preserve">
+    <value>Ein Arpeggio zieht nach oben, der Filter öffnet sich über den ganzen Build-up. Der erste Drop reißt nach zwei Takten ab, der zweite ist der echte.</value>
+  </data>
+  <data name="Example_RedAlert_Title" xml:space="preserve">
+    <value>Alarmstufe – harter Techno</value>
+  </data>
+  <data name="Example_RedAlert_Description" xml:space="preserve">
+    <value>Die Kick wird selbst zum Build-up, vom einzelnen Schlag bis zum Wirbel, dazu steigt eine Sirene in Halbtönen. Ein Takt Stille, dann der Drop.</value>
+  </data>
+  <data name="Example_SundayPorch_Title" xml:space="preserve">
+    <value>Sonntag auf der Veranda – Country-Gospel</value>
+  </data>
+  <data name="Example_SundayPorch_Description" xml:space="preserve">
+    <value>Klavier und Gospel-Orgel mit verminderten Durchgangsakkorden; am Ende des Refrains kippt Dur kurz nach Moll.</value>
+  </data>
+  <data name="Example_NightTrain_Title" xml:space="preserve">
+    <value>Nachtzug – Country</value>
+  </data>
+  <data name="Example_NightTrain_Description" xml:space="preserve">
+    <value>Schneller Zug-Beat mit Honky-Tonk-Klavier, Orgel, Fiddle und Klaviersolo. Der Refrain biegt überraschend nach C-Dur ab.</value>
+  </data>
+  <data name="Example_LastRound_Title" xml:space="preserve">
+    <value>Letzte Runde – langsamer Country</value>
+  </data>
+  <data name="Example_LastRound_Description" xml:space="preserve">
+    <value>E-Piano, Orgel und Fiddle. Die Strophe steht in C-Dur, der Refrain springt nach Es-Dur und findet wieder zurück.</value>
+  </data>
+  <data name="Example_Track_Kick" xml:space="preserve">
+    <value>Kick</value>
+  </data>
+  <data name="Example_Track_Motif" xml:space="preserve">
+    <value>Motiv</value>
+  </data>
+  <data name="Example_Track_Pulse" xml:space="preserve">
+    <value>Puls</value>
+  </data>
+  <data name="Example_Track_Siren" xml:space="preserve">
+    <value>Sirene</value>
+  </data>
+  <data name="Example_Track_Fiddle" xml:space="preserve">
+    <value>Fiddle</value>
+  </data>
 </root>

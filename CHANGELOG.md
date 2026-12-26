@@ -2,6 +2,12 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Sechs neue Demo-Songs: Techno und Country
+
+- **Techno:** „Schwerkraft“, „Sog“ und „Alarmstufe“ mit fast einer Minute Build-up, sparsamen Drops und einem Takt Stille davor. „Sog“ täuscht den Drop einmal an, in „Alarmstufe“ wird die Kick selbst zum Build-up.
+- **Country:** „Sonntag auf der Veranda“, „Nachtzug“ und „Letzte Runde“ mit Klavier, Orgel und Fiddle. Die Akkorde verlassen die Tonart, etwa mit dem Refrain von „Letzte Runde“ eine kleine Terz höher.
+- **„Spätvorstellung“:** Das durchlaufende Ride ist weg. Das Hi-Hat-Pedal trägt den Swing auf 2 und 4 und steht deutlich weiter vorn.
+
 ## Zwei neue Demo-Songs: Klassik mit Elektronik
 
 - **„Uhrwerk“** (d-Moll, 120 BPM): Klavier, Pizzicato und Violine laufen wie ein barockes Räderwerk, in der Mitte übernehmen Breakbeat, Synth-Bass und Arpeggio.

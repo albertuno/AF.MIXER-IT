@@ -14,7 +14,7 @@ public sealed class ExampleProjectTests
     [Fact]
     public void AllExamples_AreCompleteSongs()
     {
-        Assert.Equal(19, ExampleProjects.All.Count);
+        Assert.Equal(25, ExampleProjects.All.Count);
         foreach (ExampleProjectInfo info in ExampleProjects.All)
         {
             ProjectDocument project = ExampleProjects.Create(info.Kind, key => key);
@@ -55,6 +55,11 @@ public sealed class ExampleProjectTests
 
         ProjectDocument jazz = ExampleProjects.Create(ExampleProjectKind.Jazz, key => key);
         Assert.Contains(jazz.Tracks, track => track.InstrumentKind == InstrumentKind.Organ);
+
+        // Kein durchlaufendes Ride: Das Hi-Hat-Pedal trägt den Swing auf 2 und 4.
+        TrackDefinition jazzDrums = jazz.Tracks.Single(track => track.InstrumentKind == InstrumentKind.Pads);
+        Assert.DoesNotContain(AllNotes(jazzDrums), note => note.NoteNumber == 51);
+        Assert.True(AllNotes(jazzDrums).Count(note => note.NoteNumber == 44 && note.Velocity > 0.7) >= 2 * 40);
     }
 
     /// <summary>
@@ -298,7 +303,9 @@ public sealed class ExampleProjectTests
 
             Console.WriteLine($"  {info.Kind,-11} {meter.IntegratedLufs,6:F1} LUFS, peak {20 * Math.Log10(peak),5:F1} dBFS");
             Assert.True(peak < 1.0f, $"{info.Kind}: clipping");
-            Assert.True(meter.IntegratedLufs is > -19 and < -12, $"{info.Kind}: {meter.IntegratedLufs:F1} LUFS");
+            // Techno darf lauter sein als der Rest.
+            double loudest = info.Kind is ExampleProjectKind.Gravity or ExampleProjectKind.Undertow or ExampleProjectKind.RedAlert ? -11.0 : -12.0;
+            Assert.True(meter.IntegratedLufs > -19 && meter.IntegratedLufs < loudest, $"{info.Kind}: {meter.IntegratedLufs:F1} LUFS");
         }
     }
 }

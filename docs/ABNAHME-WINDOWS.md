@@ -2243,3 +2243,10 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 217.1 Projekt → Beispielprojekte: Beide Songs stehen am Ende der Liste, laden und spielen ohne Aussetzer.
 - [ ] 217.2 „Uhrwerk“: Der Breakbeat setzt nach dem Zwischenspiel ein und verschwindet vor dem letzten Refrain wieder.
 - [ ] 217.3 „Nachtgarten“: Im Zwischenspiel pulsieren die Streicher im Takt, die Automation „Tiefe“ ist auf der Streicherspur zu sehen.
+
+## 218. Demo-Songs Techno und Country
+
+- [ ] 218.1 Projekt → Beispielprojekte: 25 Songs, die Liste passt auf den Bildschirm oder lässt sich blättern.
+- [ ] 218.2 „Schwerkraft“, „Sog“ und „Alarmstufe“: Der Build-up steigert sich bis zum stillen Takt, der Drop drückt, nichts verzerrt oder setzt aus.
+- [ ] 218.3 „Sonntag auf der Veranda“, „Nachtzug“, „Letzte Runde“: Klavier, Orgel und Fiddle sind gut zu unterscheiden.
+- [ ] 218.4 „Spätvorstellung“: kein Ride mehr, das Hi-Hat-Pedal ist auf 2 und 4 klar zu hören.

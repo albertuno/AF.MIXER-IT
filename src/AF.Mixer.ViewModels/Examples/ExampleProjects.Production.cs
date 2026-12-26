@@ -31,6 +31,12 @@ public static partial class ExampleProjects
             case ExampleProjectKind.Orbit: produceOrbit(song); break;
             case ExampleProjectKind.Clockwork: produceClockwork(song); break;
             case ExampleProjectKind.NightGarden: produceNightGarden(song); break;
+            case ExampleProjectKind.Gravity: produceGravity(song); break;
+            case ExampleProjectKind.Undertow: produceUndertow(song); break;
+            case ExampleProjectKind.RedAlert: produceRedAlert(song); break;
+            case ExampleProjectKind.SundayPorch: produceSundayPorch(song); break;
+            case ExampleProjectKind.NightTrain: produceNightTrain(song); break;
+            case ExampleProjectKind.LastRound: produceLastRound(song); break;
             default: producePop(song); break;
         }
     }
@@ -191,10 +197,10 @@ public static partial class ExampleProjects
         humanize(piano, 9, 0.2);
         SongProducer.Chain(song.Track("Example_Track_Bass"), -3.6, bassChain(12, 4, -4));
         TrackDefinition drums = song.Track("Example_Track_Drums");
-        SongProducer.Chain(drums, -3.3, drumChain(1, 30, 2));
+        SongProducer.Chain(drums, -0.8, drumChain(1, 30, 2));
         SongProducer.Sends(drums, 0.22, 0.0);
         humanize(drums, 6, 0.15);
-        song.Master(-2, 2, 0, 11.8, 2);
+        song.Master(-2, 2, 0, 12.4, 2);
         song.Lift(0.5);
     }
 

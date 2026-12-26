@@ -73,6 +73,24 @@ public enum ExampleProjectKind
 
     /// <summary>Klassik mit Elektronik: „Nachtgarten“ (Es-Dur, 72 BPM).</summary>
     NightGarden,
+
+    /// <summary>Techno: „Schwerkraft“ (f-Moll, 134 BPM).</summary>
+    Gravity,
+
+    /// <summary>Techno: „Sog“ (h-Moll, 130 BPM, falscher Drop).</summary>
+    Undertow,
+
+    /// <summary>Harter Techno: „Alarmstufe“ (d-Moll, 144 BPM).</summary>
+    RedAlert,
+
+    /// <summary>Country-Gospel: „Sonntag auf der Veranda“ (F-Dur, notiert mit 184 BPM).</summary>
+    SundayPorch,
+
+    /// <summary>Country: „Nachtzug“ (A-Dur, notiert mit 216 BPM).</summary>
+    NightTrain,
+
+    /// <summary>Country: „Letzte Runde“ (C-Dur, Refrain in Es-Dur, notiert mit 140 BPM).</summary>
+    LastRound,
 }
 
 /// <summary>Angaben zu einem Beispielprojekt für Menü und Ersteinrichtung.</summary>
@@ -86,8 +104,9 @@ public sealed record ExampleProjectInfo(ExampleProjectKind Kind, string TitleKey
 /// im Stil der mittleren 80er (ExampleProjects.Songs80s.cs), ein TV-Thema der 80er (ExampleProjects.TvTheme.cs), Hi-NRG
 /// (ExampleProjects.HiNrg.cs), ein schlankes Synth-Instrumental (ExampleProjects.SynthInstrumental.cs), Nacht-Pop,
 /// Industrial und ein filmisches Stück für AF Schwarm (ExampleProjects.Migration.cs),
-/// zwei langsame Balladen (ExampleProjects.SlowBallads.cs), ein Stück mit AF Rondo (ExampleProjects.Orbit.cs) und zwei
-/// klassische Stücke mit Elektronik (ExampleProjects.ChamberElectronic.cs). Jedes zeigt andere Funktionen: Abschnitte, Sends, Automation, LFO auf Instrument-Reglern, Sidechain,
+/// zwei langsame Balladen (ExampleProjects.SlowBallads.cs), ein Stück mit AF Rondo (ExampleProjects.Orbit.cs), zwei
+/// klassische Stücke mit Elektronik (ExampleProjects.ChamberElectronic.cs), drei Techno-Stücke (ExampleProjects.Techno.cs)
+/// und drei Country-Songs (ExampleProjects.Country.cs). Jedes zeigt andere Funktionen: Abschnitte, Sends, Automation, LFO auf Instrument-Reglern, Sidechain,
 /// Arpeggiator, Effektketten, Swing, Parameter-Locks und die Kits von AF Pads. Alle Spuren sind ausgeschrieben.
 /// </summary>
 public static partial class ExampleProjects
@@ -114,6 +133,12 @@ public static partial class ExampleProjects
         new(ExampleProjectKind.Orbit, "Example_Orbit_Title", "Example_Orbit_Description"),
         new(ExampleProjectKind.Clockwork, "Example_Clockwork_Title", "Example_Clockwork_Description"),
         new(ExampleProjectKind.NightGarden, "Example_NightGarden_Title", "Example_NightGarden_Description"),
+        new(ExampleProjectKind.Gravity, "Example_Gravity_Title", "Example_Gravity_Description"),
+        new(ExampleProjectKind.Undertow, "Example_Undertow_Title", "Example_Undertow_Description"),
+        new(ExampleProjectKind.RedAlert, "Example_RedAlert_Title", "Example_RedAlert_Description"),
+        new(ExampleProjectKind.SundayPorch, "Example_SundayPorch_Title", "Example_SundayPorch_Description"),
+        new(ExampleProjectKind.NightTrain, "Example_NightTrain_Title", "Example_NightTrain_Description"),
+        new(ExampleProjectKind.LastRound, "Example_LastRound_Title", "Example_LastRound_Description"),
     ];
 
     /// <summary>Erzeugt ein Beispielprojekt; <paramref name="text"/> übersetzt Textschlüssel (Projekt- und Spurnamen).</summary>
@@ -140,6 +165,12 @@ public static partial class ExampleProjects
             ExampleProjectKind.Orbit => CreateOrbit(text),
             ExampleProjectKind.Clockwork => CreateClockwork(text),
             ExampleProjectKind.NightGarden => CreateNightGarden(text),
+            ExampleProjectKind.Gravity => CreateGravity(text),
+            ExampleProjectKind.Undertow => CreateUndertow(text),
+            ExampleProjectKind.RedAlert => CreateRedAlert(text),
+            ExampleProjectKind.SundayPorch => CreateSundayPorch(text),
+            ExampleProjectKind.NightTrain => CreateNightTrain(text),
+            ExampleProjectKind.LastRound => CreateLastRound(text),
             _ => CreatePop(text),
         };
         BalanceMix(project, kind, text);
@@ -286,7 +317,7 @@ internal enum ChordPattern
 }
 
 /// <summary>Baut ein Beispielprojekt: Abschnitte mit Akkorden je Takt, Akkord- und Melodiespuren, Begleitmusiker.</summary>
-internal sealed class ExampleBuilder
+internal sealed partial class ExampleBuilder
 {
     private const int BeatsPerBar = 4;
 
