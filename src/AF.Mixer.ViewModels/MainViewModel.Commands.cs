@@ -292,7 +292,10 @@ public sealed partial class MainViewModel
     {
         SaveProjectAsCommand = new AsyncRelayCommand(() => SaveProjectAsync(alwaysAskForPath: true));
         ExitCommand = new RelayCommand(() => _dialogService.RequestExit());
-        DeleteSelectionCommand = RoutedByView(() => ByEditTarget(PianoRoll.DeleteSelectedCommand, Arrangement.DeleteSelectedClipCommand));
+        // Im Audio-Editor entfernt Löschen den markierten Bereich; ohne Markierung gilt es wie bisher dem Clip.
+        DeleteSelectionCommand = RoutedByView(() => IsAudioEditorShown && AudioEditor.HasSelection
+            ? AudioEditor.CutSelectionCommand
+            : ByEditTarget(PianoRoll.DeleteSelectedCommand, Arrangement.DeleteSelectedClipCommand));
         DuplicateSelectionCommand = RoutedByView(() => ByEditTarget(PianoRoll.DuplicateSelectedCommand, Arrangement.DuplicateSelectedClipCommand));
         SelectAllCommand = RoutedByView(() => EditorOnly(PianoRoll.SelectAllCommand));
         OpenSelectedClipCommand = RoutedByView(() => IsArrangementEditTarget ? Arrangement.OpenSelectedClipCommand : null);
