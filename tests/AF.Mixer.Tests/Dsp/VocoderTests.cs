@@ -287,6 +287,26 @@ public sealed class VocoderTests
     }
 
     [Fact]
+    public void Meter_ShowsTheBandsWithoutACarrier_WhileSomeoneWatches()
+    {
+        VocoderEffect effect = new();
+        effect.Prepare(SampleRate, BlockSize);
+        float[] left = new float[BlockSize];
+        float[] right = new float[BlockSize];
+        float highest = 0f;
+        for (int block = 0; block < SampleRate * 2 / BlockSize; block++)
+        {
+            effect.VoiceMeter.Watch();
+            effect.Process(left, right, new EffectTiming(SampleRate, SampleRate / 2.0, block * BlockSize, true));
+            Assert.All(left, sample => Assert.Equal(0f, sample));
+            highest = Math.Max(highest, effect.VoiceMeter.Band(3));
+        }
+
+        Assert.Equal(VocoderSettings.BandCounts[3], effect.VoiceMeter.BandCount);
+        Assert.True(highest > 0.3f, $"{highest}");
+    }
+
+    [Fact]
     public void Rack_VoiceAndVocoderSpeak()
     {
         RackPatch patch = RackFactoryPatches.CreateBasicPatch();

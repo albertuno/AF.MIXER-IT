@@ -127,6 +127,7 @@ public sealed class VoiceMeter
     private float _level;
     private float _unvoiced;
     private float _note = float.NaN;
+    private long _watchedUntil;
 
     /// <summary>Anzahl der gezeigten Bänder.</summary>
     public int BandCount => Volatile.Read(ref _bandCount);
@@ -142,6 +143,15 @@ public sealed class VoiceMeter
 
     /// <summary>Pegel eines Bandes 0 … 1.</summary>
     public float Band(int bandIndex) => (uint)bandIndex < (uint)_bands.Length ? Volatile.Read(ref _bands[bandIndex]) : 0f;
+
+    /// <summary>
+    /// Eine Anzeige schaut gerade zu: Die Bänder der Stimme werden auch gemessen, solange kein Ton klingt (die nächste halbe
+    /// Sekunde).
+    /// </summary>
+    public void Watch() => Volatile.Write(ref _watchedUntil, Environment.TickCount64 + 500);
+
+    /// <summary>Eine Anzeige schaut zu.</summary>
+    internal bool IsWatched => Environment.TickCount64 < Volatile.Read(ref _watchedUntil);
 
     internal void Update(ReadOnlySpan<float> bands, double level, double unvoiced, double note)
     {

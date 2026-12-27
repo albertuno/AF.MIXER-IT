@@ -264,6 +264,7 @@ public sealed class VoiceSourceViewModel : ObservableObject
     public void RefreshLive()
     {
         VoiceMeter? meter = _slot.Meter();
+        meter?.Watch();
         Level = meter?.Level ?? 0.0;
         IsUnvoiced = meter?.Unvoiced > 0.5f;
         float note = meter?.Note ?? float.NaN;

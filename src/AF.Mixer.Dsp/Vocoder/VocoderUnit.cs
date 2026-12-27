@@ -237,6 +237,16 @@ public sealed class VocoderUnit
         {
             leftChannel.Clear();
             rightChannel.Clear();
+            if (Meter.IsWatched)
+            {
+                // Im Fenster sind die Bänder schon zu sehen, bevor die erste Taste gedrückt ist (Mikrofon einpegeln).
+                _core.Process(_voice.AsSpan(0, frameCount), leftChannel, rightChannel);
+                leftChannel.Clear();
+                rightChannel.Clear();
+                Meter.Update(_core.MeterBands, _levelEnvelope, _core.UnvoicedAmount, _pitch.IsVoiced ? _pitch.Note : double.NaN);
+                return;
+            }
+
             Meter.Update([], _levelEnvelope, 0.0, _pitch.IsVoiced ? _pitch.Note : double.NaN);
             return;
         }
