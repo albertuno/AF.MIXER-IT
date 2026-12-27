@@ -155,5 +155,8 @@ public static partial class PolyPresets
         vocoder.AttackMilliseconds = attack;
         vocoder.ReleaseMilliseconds = release;
         vocoder.Original = original;
+
+        // Träger mit offenem Filter sind laut: Abstand zur Vollaussteuerung.
+        sound.OutputGainDecibels = character == VocoderCharacter.Soft ? -3.0 : -16.0;
     }
 }

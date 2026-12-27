@@ -2262,3 +2262,4 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 219.7 AF Poly „Sprechende Fläche“: Die Stimme öffnet das Filter, obwohl der Vocoder aus ist. Im Reiter „Stimme“ eine Quelle auf einen Regler ziehen.
 - [ ] 219.8 Effekt „Vocoder“ auf eine Flächenspur legen, als Stimme die Schlagzeugspur: Die Fläche spielt den Rhythmus. Im Routing führt eine Linie von der Schlagzeugspur dorthin.
 - [ ] 219.9 Einsteiger-Ansicht von AF Mono und AF Poly: Unter den großen Reglern steht der Vocoder mit Stimme und fünf Bedienelementen, nichts ist abgeschnitten.
+- [ ] 219.10 Projekt → Beispielprojekte → „Stromkreis“: 26 Songs in der Liste. Robotersatz in der Strophe, Chor im Refrain, stotternder Build-up; alles läuft ohne Aussetzer.

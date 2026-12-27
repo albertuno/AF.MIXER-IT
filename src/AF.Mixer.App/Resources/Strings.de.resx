@@ -22065,4 +22065,55 @@ Das lässt sich nicht rückgängig machen, und der Verlauf wird geleert. Die urs
   <data name="Routing_ExplainVoice" xml:space="preserve">
     <value>{0} spricht durch den Vocoder von {1}.</value>
   </data>
+  <data name="Example_Circuit_Title" xml:space="preserve">
+    <value>Stromkreis</value>
+  </data>
+  <data name="Example_Circuit_Description" xml:space="preserve">
+    <value>Elektropop mit sprechenden Synthesizern: der Vocoder in AF Mono, AF Poly und AF.Rack und als Effekt auf der Fläche</value>
+  </data>
+  <data name="Example_Track_Robot" xml:space="preserve">
+    <value>Roboter</value>
+  </data>
+  <data name="Example_Track_Robot2" xml:space="preserve">
+    <value>Riese</value>
+  </data>
+  <data name="Example_Track_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Example_Track_Answer" xml:space="preserve">
+    <value>Antwort</value>
+  </data>
+  <data name="Example_Track_Vowels" xml:space="preserve">
+    <value>Vokale</value>
+  </data>
+  <data name="Example_Track_Stutter" xml:space="preserve">
+    <value>Stottern</value>
+  </data>
+  <data name="HelpArticle_vocoder_Title" xml:space="preserve">
+    <value>Vocoder</value>
+  </data>
+  <data name="HelpArticle_vocoder_Summary" xml:space="preserve">
+    <value>Synthesizer und Spuren sprechen lassen</value>
+  </data>
+  <data name="HelpArticle_vocoder_Body" xml:space="preserve">
+    <value>Ein Vocoder überträgt die Laute einer Stimme auf einen Klang: Du spielst die Töne, die Stimme spricht den Text.
+
+Wo er steckt:
+• AF Poly und AF Mono: Modul „Vocoder“ auf der Seite „Klang“. Unter „Klänge“ gibt es eine eigene Gruppe „Vocoder“.
+• AF.Rack: Module „Stimme“ und „Vocoder“. Wer spricht, wählst du in der Kopfleiste.
+• Auf jeder Spur, jedem Bus und dem Master: Effekt „Vocoder“. Der Klang der Spur ist der Träger.
+
+Wer spricht:
+• Satz: mitgeliefert oder über „Eigener Satz …“ getippt und von einer Windows-Stimme gesprochen.
+• Spur: zum Beispiel eine Gesangsaufnahme oder das Schlagzeug. „Spur stumm“ lässt nur den Vocoder hören.
+• Mikro: live. Nimm Kopfhörer, sonst pfeift es. Den Eingang schaltest du in den Audio-Einstellungen ein. Der Export kennt das Mikrofon nicht; „Auf eine Spur aufnehmen“ hält die Stimme im Projekt fest.
+• Datei: eine eigene Audiodatei.
+
+So wird es verständlich:
+• Helle, dichte Klänge wählen, etwa zwei Sägezähne mit offenem Filter.
+• S-Laute und Klarheit erhöhen, Release kurz halten.
+• 20 bis 40 Bänder nehmen. Weniger Bänder klingen nach alten Geräten.
+
+AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen und eine Taste halten.</value>
+  </data>
 </root>

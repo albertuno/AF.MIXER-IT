@@ -10,6 +10,8 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 - **AF Mono singt mit:** Die Tonhöhe folgt der Stimme und rastet auf der Tonart des Projekts ein, oder die gespielte Note übernimmt nur Vibrato und Schleifer.
 - **Stimme als Modulation:** Pegel, S-Laute und Tonhöhe bewegen beliebige Regler, auch ohne Vocoder.
 - 30 neue Klänge: 12 in AF Poly, 10 in AF Mono, 8 in AF.Rack.
+- **Neuer Demo-Song „Stromkreis“** (d-Moll, 112 BPM): Elektropop, in dem AF Mono, AF Poly und AF.Rack sprechen und das Schlagzeug durch den Effekt eine Fläche formt.
+- Neuer Hilfe-Artikel „Vocoder“.
 - Das Routing zeigt, welche Spur durch welchen Vocoder spricht.
 - Nach einer Änderung am Projektaufbau bleibt im Instrumentfenster das gewählte Modul offen.
 

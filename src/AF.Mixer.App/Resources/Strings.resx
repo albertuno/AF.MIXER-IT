@@ -22064,4 +22064,55 @@ This cannot be undone, and the undo history is cleared. The original file stays 
   <data name="Routing_ExplainVoice" xml:space="preserve">
     <value>{0} speaks through the vocoder of {1}.</value>
   </data>
+  <data name="Example_Circuit_Title" xml:space="preserve">
+    <value>Circuit</value>
+  </data>
+  <data name="Example_Circuit_Description" xml:space="preserve">
+    <value>Electropop with speaking synthesizers: the vocoder in AF Mono, AF Poly and AF.Rack, and as an effect on the pad</value>
+  </data>
+  <data name="Example_Track_Robot" xml:space="preserve">
+    <value>Robot</value>
+  </data>
+  <data name="Example_Track_Robot2" xml:space="preserve">
+    <value>Giant</value>
+  </data>
+  <data name="Example_Track_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Example_Track_Answer" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="Example_Track_Vowels" xml:space="preserve">
+    <value>Vowels</value>
+  </data>
+  <data name="Example_Track_Stutter" xml:space="preserve">
+    <value>Stutter</value>
+  </data>
+  <data name="HelpArticle_vocoder_Title" xml:space="preserve">
+    <value>Vocoder</value>
+  </data>
+  <data name="HelpArticle_vocoder_Summary" xml:space="preserve">
+    <value>Make synthesizers and tracks speak</value>
+  </data>
+  <data name="HelpArticle_vocoder_Body" xml:space="preserve">
+    <value>A vocoder transfers the sounds of a voice to an instrument: you play the notes, the voice speaks the words.
+
+Where to find it:
+• AF Poly and AF Mono: module “Vocoder” on the “Sound” page. “Sounds” has a group of its own, “Vocoder”.
+• AF.Rack: modules “Voice” and “Vocoder”. Choose who speaks in the header.
+• On every track, every bus and the master: effect “Vocoder”. The sound of the track is the carrier.
+
+Who speaks:
+• Phrase: built in, or typed with “Your own phrase …” and spoken by a Windows voice.
+• Track: for example a vocal recording or the drums. “Mute track” leaves only the vocoder audible.
+• Mic: live. Use headphones to avoid feedback. Turn the input on in the audio settings. Export does not hear the microphone; “Record on a track” keeps the voice in the project.
+• File: an audio file of your own.
+
+How to make it intelligible:
+• Choose bright, dense sounds, such as two saws with an open filter.
+• Raise sibilants and clarity, keep the release short.
+• Use 20 to 40 bands. Fewer bands sound like vintage units.
+
+AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a key.</value>
+  </data>
 </root>
