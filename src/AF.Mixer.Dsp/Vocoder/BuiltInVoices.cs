@@ -20,7 +20,7 @@ public static class BuiltInVoices
     private const double SampleRate = 22_050.0;
     private static readonly ConcurrentDictionary<string, VoiceSample> s_samples = new(StringComparer.Ordinal);
 
-    /// <summary>Alle Sätze.</summary>
+    /// <summary>Alle Sätze, in jeder Sprache der Oberfläche englisch.</summary>
     public static IReadOnlyList<BuiltInVoiceInfo> All { get; } =
     [
         new("machine", new("Welcome to the machine", "Welcome to the machine")),
@@ -30,9 +30,9 @@ public static class BuiltInVoices
         new("dance", new("Dance with the machines", "Dance with the machines")),
         new("synthesizer", new("Synthesizer", "Synthesizer")),
         new("stars", new("Silver stars above the city", "Silver stars above the city")),
-        new("maschinenraum", new("Willkommen im Maschinenraum", "Willkommen im Maschinenraum")),
-        new("strom", new("Musik aus Strom", "Musik aus Strom")),
-        new("vowels", new("Vowels A – O – I – U", "Vokale A – O – I – U")),
+        new("engine-room", new("Down in the engine room", "Down in the engine room")),
+        new("music", new("Music for machines", "Music for machines")),
+        new("vowels", new("Vowels A – O – I – U", "Vowels A – O – I – U")),
     ];
 
     /// <summary>Eingang mit dem Standardsatz.</summary>

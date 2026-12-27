@@ -19,8 +19,8 @@ SENTENCES = [
     ("dance", b"en-us", 160, 45, "Dance with the machines."),
     ("synthesizer", b"en-us", 130, 40, "Synthesizer."),
     ("stars", b"en-us", 135, 50, "Silver stars above the city."),
-    ("maschinenraum", b"de", 150, 42, "Willkommen im Maschinenraum."),
-    ("strom", b"de", 130, 42, "Musik aus Strom."),
+    ("engine-room", b"en-us", 145, 42, "Down in the engine room."),
+    ("music", b"en-us", 135, 42, "Music for machines."),
 ]
 
 

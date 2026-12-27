@@ -50,7 +50,7 @@ public static partial class ExampleProjects
 
         // Strophe: Der Roboter spricht auf dem Grundton, jeden zweiten Takt eine Zeile.
         TrackDefinition robot = builder.Melody("Example_Track_Robot", InstrumentKind.MonoSynth, "mono.vocoder-talking-robot", "track-blue", 1.0);
-        robot.VoiceSource = spoken("maschinenraum", isRetriggered: true);
+        robot.VoiceSource = spoken("engine-room", isRetriggered: true);
         foreach (int bar in (ReadOnlySpan<int>)[6, 8, 10, 12, 14, 62])
         {
             builder.Riff(robot, bar, bar + 1, "R--------------.", 43, 0.85);
@@ -62,7 +62,7 @@ public static partial class ExampleProjects
 
         // Refrain: zwei Chöre im Wechsel, jeder Takt ein Satz.
         TrackDefinition choir = builder.Melody("Example_Track_Choir", InstrumentKind.Poly, "poly.vocoder-machine-choir", "track-amber", 1.0);
-        choir.VoiceSource = spoken("strom");
+        choir.VoiceSource = spoken("music");
         TrackDefinition answer = builder.Melody("Example_Track_Answer", InstrumentKind.Poly, "poly.vocoder-dance", "track-orange", 1.0);
         answer.VoiceSource = spoken("electric");
         foreach (int bar in (ReadOnlySpan<int>)[16, 20, 48, 52, 56])
