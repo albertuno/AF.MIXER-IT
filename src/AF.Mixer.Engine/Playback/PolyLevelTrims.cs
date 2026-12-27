@@ -141,5 +141,17 @@ internal static class PolyLevelTrims
         ["poly.juno60-space-chime"] = -4.6, // gemessen -15.4 LUFS
         ["poly.juno60-martian-chord"] = -0.6, // gemessen -19.4 LUFS (Juno-Chorus)
         ["poly.juno60-the-surge"] = -0.4, // gemessen -19.6 LUFS
+        ["poly.vocoder-machine-choir"] = -13.7, // gemessen -6.3 LUFS
+        ["poly.vocoder-robot-voice"] = -15.6, // gemessen -4.4 LUFS
+        ["poly.vocoder-whisper-strings"] = -1.8, // gemessen -18.2 LUFS
+        ["poly.vocoder-old-school"] = -11.2, // gemessen -8.8 LUFS
+        ["poly.vocoder-giant"] = -12.9, // gemessen -7.1 LUFS
+        ["poly.vocoder-tiny"] = -10.2, // gemessen -9.8 LUFS
+        ["poly.vocoder-frozen-vowels"] = -2.4, // gemessen -17.6 LUFS
+        ["poly.vocoder-dance"] = -14.0, // gemessen -6.0 LUFS
+        ["poly.vocoder-alien"] = -14.6, // gemessen -5.4 LUFS
+        ["poly.vocoder-mirror"] = -16.3, // gemessen -3.7 LUFS
+        ["poly.vocoder-breathing-pad"] = 2.8, // gemessen -22.8 LUFS
+        ["poly.vocoder-singing-keys"] = -14.1, // gemessen -5.9 LUFS
     };
 }

@@ -2,6 +2,17 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Vocoder
+
+- **Synthesizer sprechen:** AF Poly und AF Mono haben ein Modul „Vocoder“ zwischen Klang und Ausgang, AF.Rack die Module „Stimme“ und „Vocoder“. 8 bis 40 Bänder, Formant, S-Laute, Klarheit, Breite, Einfrieren, drei Filterarten, drei Bandfolgen.
+- **Vocoder als Effekt** für jede Spur, jeden Bus und den Master, mit sieben Presets und Live-Bild der Bänder.
+- **Vier Stimmen zur Wahl:** ein Satz (zehn mitgelieferte oder selbst getippt und von Windows gesprochen), eine andere Spur, das **Mikrofon** oder eine Audiodatei. Das Mikrofon funktioniert in allen Varianten. „Auf eine Spur aufnehmen“ legt dafür gleich eine Spur an, damit die Stimme im Projekt und im Export bleibt.
+- **AF Mono singt mit:** Die Tonhöhe folgt der Stimme und rastet auf der Tonart des Projekts ein, oder die gespielte Note übernimmt nur Vibrato und Schleifer.
+- **Stimme als Modulation:** Pegel, S-Laute und Tonhöhe bewegen beliebige Regler, auch ohne Vocoder.
+- 30 neue Klänge: 12 in AF Poly, 10 in AF Mono, 8 in AF.Rack.
+- Das Routing zeigt, welche Spur durch welchen Vocoder spricht.
+- Nach einer Änderung am Projektaufbau bleibt im Instrumentfenster das gewählte Modul offen.
+
 ## Sechs neue Demo-Songs: Techno und Country
 
 - **Techno:** „Schwerkraft“, „Sog“ und „Alarmstufe“ mit fast einer Minute Build-up, sparsamen Drops und einem Takt Stille davor. „Sog“ täuscht den Drop einmal an, in „Alarmstufe“ wird die Kick selbst zum Build-up.

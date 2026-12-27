@@ -76,5 +76,15 @@ internal static class MonoLevelTrims
         ["mono.alarm"] = -1.5, // gemessen -18.5 LUFS
         ["mono.bubbles"] = -3.4, // gemessen -16.6 LUFS
         ["mono.machine-drone"] = -1.9, // gemessen -18.1 LUFS
+        ["mono.vocoder-talking-robot"] = -15.1, // gemessen -4.9 LUFS
+        ["mono.vocoder-sung-lead"] = -13.5, // gemessen -6.5 LUFS
+        ["mono.vocoder-hard-tune"] = -13.0, // gemessen -7.0 LUFS
+        ["mono.vocoder-electro-bass"] = -13.9, // gemessen -6.1 LUFS
+        ["mono.vocoder-giant-bass"] = -13.4, // gemessen -6.6 LUFS
+        ["mono.vocoder-chatterbox"] = -15.1, // gemessen -4.9 LUFS
+        ["mono.vocoder-expressive"] = -14.6, // gemessen -5.4 LUFS
+        ["mono.vocoder-voice-wah"] = -7.2, // gemessen -12.8 LUFS
+        ["mono.vocoder-noise-ghost"] = -7.3, // gemessen -12.7 LUFS
+        ["mono.vocoder-scrambled"] = -11.6, // gemessen -8.4 LUFS
     };
 }

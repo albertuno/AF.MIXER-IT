@@ -73,7 +73,8 @@ public partial class App : Application
             settingsStore,
             new WindowsAudioEncoder(),
             new MidiOutputService(),
-            new RecordingSourceService(() => audioOutputService.InputCaptureDeviceIdentifier));
+            new RecordingSourceService(() => audioOutputService.InputCaptureDeviceIdentifier),
+            new WindowsSpeechService());
         global::AF.Mixer.App.MainWindow mainWindow = new() { DataContext = _mainViewModel };
         MainWindow = mainWindow;
         AppearanceService.Apply(_mainViewModel.AppSettings, themeService, mainWindow.ScaledRoot);

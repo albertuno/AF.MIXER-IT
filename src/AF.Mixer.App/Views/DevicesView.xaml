@@ -838,6 +838,21 @@
                               </Button>
                             </StackPanel>
                           </StackPanel>
+                          <!-- Vocoder: wer spricht (Spur, Mikrofon, Datei oder Satz) -->
+                          <StackPanel Margin="0,6,0,0" Visibility="{Binding HasVoiceSource, Converter={StaticResource BooleanToVisibility}}" loc:ContextHelp.Title="{loc:Loc Voice_Title}" loc:ContextHelp.Key="Help_Voice_Source">
+                            <DockPanel DataContext="{Binding VoiceSource}">
+                              <TextBlock DockPanel.Dock="Left" Text="{loc:Loc Voice_Title}" Style="{StaticResource Text.Caption}" Width="72" VerticalAlignment="Center" />
+                              <Button HorizontalContentAlignment="Stretch" Style="{StaticResource Button.Dropdown}" HorizontalAlignment="Stretch" loc:DropDownMenu.OpensOnClick="True" AutomationProperties.Name="{loc:Loc Voice_Title}">
+                                <Button.ContextMenu>
+                                  <ContextMenu Style="{StaticResource ContextMenu.Bound}" ItemsSource="{Binding FullMenu}" />
+                                </Button.ContextMenu>
+                                <TextBlock TextTrimming="CharacterEllipsis" MaxWidth="180" HorizontalAlignment="Left"><Run Text="{Binding SummaryText, Mode=OneWay}" /></TextBlock>
+                              </Button>
+                            </DockPanel>
+                            <ProgressBar Style="{StaticResource ProgressBar.Meter}" Margin="72,6,0,0" Value="{Binding VoiceSource.Level, Mode=OneWay}" AutomationProperties.Name="{loc:Loc Voice_Level}" />
+                            <TextBlock Text="{Binding VoiceSource.Hint}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="72,4,0,0" MaxWidth="200" HorizontalAlignment="Left"
+                                       Visibility="{Binding VoiceSource.HasHint, Converter={StaticResource BooleanToVisibility}}" />
+                          </StackPanel>
                           <TextBlock Text="{Binding HiddenParameterText}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,4,0,0" MaxWidth="280" HorizontalAlignment="Left" />
                         </StackPanel>
                       </ScrollViewer>
