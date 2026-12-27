@@ -497,8 +497,9 @@ public sealed partial class MainViewModel
         _devices?.RefreshAddEffectMenus();
     }
 
+    // Beim Start kann die Suche fertig sein, bevor das erste Projekt geladen ist.
     private IEnumerable<EffectDefinition> AllEffectDefinitions()
-        => _project.Tracks.SelectMany(track => track.Effects)
+        => _project is null ? [] : _project.Tracks.SelectMany(track => track.Effects)
             .Concat(_project.ReturnBuses.SelectMany(bus => bus.Effects))
             .Concat(_project.GroupBuses.SelectMany(bus => bus.Effects))
             .Concat(_project.MasterEffects);

@@ -5,6 +5,9 @@
              xmlns:controls="clr-namespace:AF.Mixer.App.Controls"
              Width="240">
   <!-- DataContext: VoiceSourceViewModel. Oben die Art der Stimme, darunter die Auswahl und ihre Optionen, unten Bänder, Pegel und Hinweis. -->
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+  </UserControl.Resources>
   <StackPanel>
     <!-- Ohne GroupName: Die Knöpfe gehören über ihr gemeinsames Feld zusammen; dieselbe Auswahl kann zweimal im Fenster stehen. -->
     <UniformGrid Rows="1" loc:ContextHelp.Title="{loc:Loc Voice_Title}" loc:ContextHelp.Key="Help_Voice_Source">

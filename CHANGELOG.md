@@ -13,6 +13,7 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 - **Neuer Demo-Song „Stromkreis“** (d-Moll, 112 BPM): Elektropop, in dem AF Mono, AF Poly und AF.Rack sprechen und das Schlagzeug durch den Effekt eine Fläche formt.
 - Neuer Hilfe-Artikel „Vocoder“.
 - Das Routing zeigt, welche Spur durch welchen Vocoder spricht.
+- Behoben: War die Plugin-Suche beim Start schneller fertig als das Projekt, brach sie ab und übernahm ihre Ergebnisse nicht.
 - Nach einer Änderung am Projektaufbau bleibt im Instrumentfenster das gewählte Modul offen.
 
 ## Sechs neue Demo-Songs: Techno und Country
