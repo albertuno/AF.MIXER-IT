@@ -22115,4 +22115,7 @@ How to make it intelligible:
 
 AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a key.</value>
   </data>
+  <data name="Mono_ModuleVocoder" xml:space="preserve">
+    <value>VOCODER</value>
+  </data>
 </root>

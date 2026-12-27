@@ -22116,4 +22116,7 @@ So wird es verständlich:
 
 AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen und eine Taste halten.</value>
   </data>
+  <data name="Mono_ModuleVocoder" xml:space="preserve">
+    <value>VOCODER</value>
+  </data>
 </root>

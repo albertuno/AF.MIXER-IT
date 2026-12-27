@@ -172,7 +172,7 @@ public sealed class VoiceSourceTests
         main.Complexity.SetAll(ComplexityLevel.Expert);
         List<string> used = ["Voice_Title", "Voice_Level", "Voice_NoSpeech", "Voice_SpeechFailed", "Voice_PhraseLabel", "Voice_PhraseVoice", "Voice_TrackReady", "Voice_TrackName", "Voice_HintNoTrack",
             "Voice_HintNoFile", "Voice_HintNoInput", "Voice_HintHeadphones", "Voice_ChooseTrack", "Voice_ChooseInput", "Voice_ChooseFile", "Edit_VoiceSource", "Vocoder_Off", "Vocoder_TabVoice",
-            "Vocoder_Module", "Help_EffectDisplay_vocoder", "Poly_DescVocoder", "Mono_DescVocoder"];
+            "Vocoder_Module", "Mono_ModuleVocoder", "Help_EffectDisplay_vocoder", "Poly_DescVocoder", "Mono_DescVocoder"];
         TrackViewModel track = TrackWith(main, InstrumentKind.MonoSynth, FirstVocoderPreset(InstrumentKind.MonoSynth));
         InstrumentEditorViewModel window = OpenWindow(main, track);
         ModulationGroupViewModel tab = (ModulationGroupViewModel)window.MonoEditor!.ModulationStrip.Tabs.Single(candidate => candidate.Id == "voice").Content;

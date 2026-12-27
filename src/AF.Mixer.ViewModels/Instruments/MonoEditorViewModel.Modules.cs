@@ -249,7 +249,7 @@ public sealed partial class MonoEditorViewModel : ISoundModulationHost
             Module("amp", "Mono_ModuleAmp", "Mono_AmplitudeEnvelope", ["Mono_Attack", "Mono_Release"], () => PolyModuleVisuals.Envelope(_sound.AmplitudeEnvelope),
                 () => Text("Mono_DescAmp"), [], MonoModulationSource.AmplitudeEnvelope),
             Module("play", "Mono_ModulePlay", "Mono_Play", ["Mono_GlideTime", "Mono_VelocityToAmplitude"], () => MonoModuleVisuals.Glide(_sound), DescribePlay, []),
-            new SoundModuleViewModel(this, "vocoder", "Vocoder_Module", _vocoder.Main, [Control(_vocoder.Main, "Vocoder_Formant"), Control(_vocoder.Main, "Vocoder_Unvoiced")],
+            new SoundModuleViewModel(this, "vocoder", "Mono_ModuleVocoder", _vocoder.Main, [Control(_vocoder.Main, "Vocoder_Formant"), Control(_vocoder.Main, "Vocoder_Unvoiced")],
                 _vocoderVisual = new ModuleVisualViewModel(() => VocoderControls.Visual(Synthesizer?.VoiceMeter, _sound.Vocoder)), () => Text("Mono_DescVocoder"),
                 [(int)MonoModulationDestination.VocoderFormant, (int)MonoModulationDestination.VocoderClarity, (int)MonoModulationDestination.VocoderUnvoiced, (int)MonoModulationDestination.VocoderOriginal],
                 null, module => SignalPath.Select(module))
