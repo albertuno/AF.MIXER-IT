@@ -2349,3 +2349,8 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 228.3 Programm neu starten und Visualizer abdocken: Die Breite ist noch da. Doppelklick auf den Trenner stellt sie zurück. Ein schmales Fenster lässt der Bühne ihren Platz.
 - [ ] 228.4 Video: Bereich „Schleife“ und einen Abschnitt exportieren. Bild und Ton passen zusammen, der Text erscheint am Anfang des Ausschnitts.
 - [ ] 228.5 „Projekt → Als Video exportieren …“ öffnet den Visualizer mit dem Reiter „Video“, auch wenn er im eigenen Fenster steht.
+
+## 229. Visualizer: Strichmännchen
+
+- [ ] 229.1 Stil „Strichmännchen“ bei laufendem Song: Die drei tanzen auf dem Schlag, alle zwei Takte wechselt der Tanz, jeder zweite ist gemeinsam.
+- [ ] 229.2 Eine ruhige und eine laute Stelle vergleichen: Die Schritte werden mit der Lautstärke größer. Beim Anhalten bleiben sie stehen.

@@ -2,6 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: Strichmännchen
+
+- **Neuer Stil „Strichmännchen“:** Drei Figuren tanzen unter der Discokugel auf einer leuchtenden Tanzfläche, jeder Schritt sitzt auf dem Schlag. Zehn Tänze, von der Luftgitarre bis zur Drehung, wechseln alle zwei Takte: mal jeder für sich, mal alle gemeinsam. Laute Musik macht die Schritte größer, die Mitten bewegen den Mund.
+
 ## Visualizer: Reiter und anpassbare Breite
 
 - Der Einstellbereich rechts hat jetzt die Reiter **Stil**, **Texte** und **Video**. Vollbild ist ein Symbol daneben.

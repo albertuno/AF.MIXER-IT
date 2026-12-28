@@ -22671,6 +22671,12 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_cassette" xml:space="preserve">
     <value>Eine Kassette schwebt über spiegelndem Boden. Die Noten laufen als Lichter auf dem Band um sie herum und sind vorn genau auf ihrem Ton.</value>
   </data>
+  <data name="Visualizer_Style_dancers" xml:space="preserve">
+    <value>Strichmännchen</value>
+  </data>
+  <data name="Visualizer_StyleInfo_dancers" xml:space="preserve">
+    <value>Drei Strichmännchen tanzen auf dem Schlag. Alle zwei Takte kommt ein neuer Tanz, mal jeder für sich, mal alle gemeinsam. Je lauter die Musik, desto größer die Schritte.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>
