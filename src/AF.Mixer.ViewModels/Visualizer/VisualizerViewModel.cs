@@ -107,8 +107,13 @@ public sealed class VisualizerViewModel : ObservableObject
         _localizationService = localizationService;
         Styles = [.. VisualStyle.All.Select(style => new VisualizerStyleItem(this, style))];
         Palettes = [.. VisualPalette.All.Select(palette => new VisualizerPaletteItem(this, palette))];
+        TextOptions = new VisualizerTextViewModel(this);
         ShowFullScreenCommand = new RelayCommand(() => FullScreenRequested?.Invoke(this, EventArgs.Empty));
-        localizationService.CultureChanged += (_, _) => raiseAll();
+        localizationService.CultureChanged += (_, _) =>
+        {
+            TextOptions.RefreshLocalization();
+            raiseAll();
+        };
     }
 
     /// <summary>Die Bühne soll den ganzen Bildschirm füllen.</summary>
@@ -116,6 +121,23 @@ public sealed class VisualizerViewModel : ObservableObject
 
     /// <summary>Alle Stile.</summary>
     public IReadOnlyList<VisualizerStyleItem> Styles { get; }
+
+    /// <summary>Texteinblendung.</summary>
+    public VisualizerTextViewModel TextOptions { get; }
+
+    /// <summary>Speichert den Song als Video mit dem gewählten Stil.</summary>
+    public IAsyncRelayCommand ExportVideoCommand => _main.ExportVideoCommand;
+
+    /// <summary>True: Das Video bekommt 60 statt 30 Bilder je Sekunde.</summary>
+    public bool IsSmoothVideo
+    {
+        get => _main.VideoFramesPerSecond > 30;
+        set
+        {
+            _main.VideoFramesPerSecond = value ? 60 : 30;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>Alle Farbwelten.</summary>
     public IReadOnlyList<VisualizerPaletteItem> Palettes { get; }
@@ -156,10 +178,10 @@ public sealed class VisualizerViewModel : ObservableObject
     /// <summary>Stärke der Ausschläge.</summary>
     public double Strength
     {
-        get => limitedStrength(definition.Strength);
+        get => LimitedStrength(definition.Strength);
         set
         {
-            double limited = limitedStrength(value);
+            double limited = LimitedStrength(value);
             if (Math.Abs(limited - Strength) > 1e-6)
             {
                 definition.Strength = limited;
@@ -187,6 +209,12 @@ public sealed class VisualizerViewModel : ObservableObject
     }
 
     // Beim Programmstart fragt die Oberfläche schon, bevor das erste Projekt geladen ist.
+    /// <summary>Einstellungen des offenen Songs.</summary>
+    internal VisualizerDefinition Definition => definition;
+
+    /// <summary>Name des offenen Songs.</summary>
+    internal string ProjectName => _main.ProjectName;
+
     private VisualizerDefinition definition => _main.Project is { } project ? project.Visualizer : _noProject;
 
     /// <summary>
@@ -202,6 +230,8 @@ public sealed class VisualizerViewModel : ObservableObject
         request.Palette = Palette;
         request.Strength = (float)Strength;
         request.Title = _main.ProjectName;
+        request.Overlay = TextOptions.Overlay;
+        request.OverlayPreviewTime = TextOptions.PreviewTime;
         if (_main.PlaybackEngineForPreview is not PlaybackEngine engine)
         {
             Array.Clear(request.Samples);
@@ -227,7 +257,11 @@ public sealed class VisualizerViewModel : ObservableObject
 
     internal string Text(string key) => _localizationService[key];
 
-    private static double limitedStrength(double strength) => double.IsFinite(strength) ? Math.Clamp(strength, MinimumStrength, MaximumStrength) : 1.0;
+    /// <summary>Die Einstellungen haben sich geändert: Das Projekt ist nicht mehr gespeichert.</summary>
+    internal void MarkProjectChanged() => _main.MarkProjectChanged();
+
+    /// <summary>Stärke im erlaubten Bereich, auch bei kaputten Werten aus einer Datei.</summary>
+    internal static double LimitedStrength(double strength) => double.IsFinite(strength) ? Math.Clamp(strength, MinimumStrength, MaximumStrength) : 1.0;
 
     private void refreshSong()
     {
@@ -259,6 +293,7 @@ public sealed class VisualizerViewModel : ObservableObject
     private void raiseAll()
     {
         OnPropertyChanged(string.Empty);
+        TextOptions.RaiseChanged();
         foreach (VisualizerStyleItem style in Styles)
         {
             style.RaiseChanged();

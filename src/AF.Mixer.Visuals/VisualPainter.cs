@@ -49,6 +49,12 @@ public sealed class VisualPainter : IDisposable
             canvas.Scale(pixelWidth / VisualStyle.Width, pixelHeight / VisualStyle.Height);
             canvas.ClipRect(new SKRect(0f, 0f, VisualStyle.Width, VisualStyle.Height));
             style.Draw(this, scene);
+            IsAdditive = false;
+            scene.Overlay?.Draw(this, scene);
+            if (scene.Darkness > 0f)
+            {
+                Rectangle(0f, 0f, VisualStyle.Width, VisualStyle.Height, Fade(SKColors.Black, scene.Darkness));
+            }
         }
         finally
         {

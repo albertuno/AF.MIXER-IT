@@ -22505,6 +22505,129 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Help_VisualizerFullScreen" xml:space="preserve">
     <value>Fills the whole screen. Esc or a double-click ends it, the space bar starts and stops the song. A double-click on the picture also opens it.</value>
   </data>
+  <data name="Visualizer_ExportVideo" xml:space="preserve">
+    <value>Export as video …</value>
+  </data>
+  <data name="Help_ExportVideo" xml:space="preserve">
+    <value>Saves the song as an MP4 video in Full HD, with the style, colours and text of the visualizer. You can keep working meanwhile.</value>
+  </data>
+  <data name="Visualizer_SmoothVideo" xml:space="preserve">
+    <value>60 frames per second</value>
+  </data>
+  <data name="Help_VisualizerSmoothVideo" xml:space="preserve">
+    <value>Smoother motion in the video. The export takes twice as long and the file gets larger.</value>
+  </data>
+  <data name="Visualizer_NoVideoEncoder" xml:space="preserve">
+    <value>Windows has no video encoder here. Install the "Media Feature Pack" from the Windows settings (optional features) or ffmpeg.</value>
+  </data>
+  <data name="Status_ExportingVideo" xml:space="preserve">
+    <value>Exporting video …</value>
+  </data>
+  <data name="Status_VideoProgress" xml:space="preserve">
+    <value>Video {0} %</value>
+  </data>
+  <data name="Status_VideoRemaining" xml:space="preserve">
+    <value>Video {0} %, about {1} left</value>
+  </data>
+  <data name="Status_VideoExported" xml:space="preserve">
+    <value>Video saved: {0} ({1})</value>
+  </data>
+  <data name="Visualizer_Text" xml:space="preserve">
+    <value>Show text</value>
+  </data>
+  <data name="Help_VisualizerText" xml:space="preserve">
+    <value>Shows title, artist and more over the picture, in the preview, in full screen and in the video.</value>
+  </data>
+  <data name="Visualizer_TextTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Visualizer_TextArtist" xml:space="preserve">
+    <value>Artist</value>
+  </data>
+  <data name="Visualizer_TextAlbum" xml:space="preserve">
+    <value>Album</value>
+  </data>
+  <data name="Visualizer_TextExtra" xml:space="preserve">
+    <value>Extra line</value>
+  </data>
+  <data name="Visualizer_TextAnimation" xml:space="preserve">
+    <value>Animation</value>
+  </data>
+  <data name="Visualizer_TextFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Visualizer_TextPlace" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Visualizer_TextMoment" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="Visualizer_TextColor" xml:space="preserve">
+    <value>Title colour</value>
+  </data>
+  <data name="Visualizer_TextPanel" xml:space="preserve">
+    <value>Panel behind the text</value>
+  </data>
+  <data name="Visualizer_TextPreview" xml:space="preserve">
+    <value>Preview text</value>
+  </data>
+  <data name="Help_VisualizerTextPreview" xml:space="preserve">
+    <value>Plays the text animation once on the stage, even while the song is stopped.</value>
+  </data>
+  <data name="Visualizer_TextAnimation_rise" xml:space="preserve">
+    <value>Rise</value>
+  </data>
+  <data name="Visualizer_TextAnimation_wipe" xml:space="preserve">
+    <value>Wipe</value>
+  </data>
+  <data name="Visualizer_TextAnimation_type" xml:space="preserve">
+    <value>Typewriter</value>
+  </data>
+  <data name="Visualizer_TextAnimation_beat" xml:space="preserve">
+    <value>Bounce to the beat</value>
+  </data>
+  <data name="Visualizer_TextAnimation_fly" xml:space="preserve">
+    <value>Fly together</value>
+  </data>
+  <data name="Visualizer_TextAnimation_neon" xml:space="preserve">
+    <value>Neon tube</value>
+  </data>
+  <data name="Visualizer_TextFont_modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Visualizer_TextFont_poster" xml:space="preserve">
+    <value>Poster</value>
+  </data>
+  <data name="Visualizer_TextFont_elegant" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="Visualizer_TextFont_neon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="Visualizer_TextFont_pixel" xml:space="preserve">
+    <value>Pixel</value>
+  </data>
+  <data name="Visualizer_TextFont_hand" xml:space="preserve">
+    <value>Handwriting</value>
+  </data>
+  <data name="Visualizer_TextPlace_bottom" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="Visualizer_TextPlace_center" xml:space="preserve">
+    <value>Centre, large</value>
+  </data>
+  <data name="Visualizer_TextPlace_top" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="Visualizer_TextMoment_start" xml:space="preserve">
+    <value>At the start</value>
+  </data>
+  <data name="Visualizer_TextMoment_startEnd" xml:space="preserve">
+    <value>At the start and end</value>
+  </data>
+  <data name="Visualizer_TextMoment_always" xml:space="preserve">
+    <value>All the time</value>
+  </data>
   <data name="Visualizer_Style_keys" xml:space="preserve">
     <value>Neon keys</value>
   </data>

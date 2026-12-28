@@ -39,6 +39,9 @@ public sealed record VisualPalette(string Identifier, string Dark, string Middle
     public static VisualPalette Find(string? identifier)
         => All.FirstOrDefault(palette => string.Equals(palette.Identifier, identifier, StringComparison.Ordinal)) ?? All[0];
 
+    /// <summary>Leuchtfarbe für einen Stil als Text („#ffff3d9a“).</summary>
+    public string AccentText(VisualStyle style, int index) => ColorsFor(style).Of(index).ToString();
+
     /// <summary>Farben für einen Stil.</summary>
     public VisualColors ColorsFor(VisualStyle style)
     {

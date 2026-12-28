@@ -2330,3 +2330,14 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 226.4 „Schallplatte“ und „Schriftplakat“ zeigen den Songtitel.
 - [ ] 226.6 „Kassette“: Der Songtitel steht auf dem Etikett, das Licht auf dem Band ist vorn in der Mitte, wenn sein Ton klingt. Nach acht Takten dreht sie auf Seite B.
 - [ ] 226.5 Wiedergabe anhalten: Das Bild kommt nach wenigen Sekunden zur Ruhe.
+
+## 227. Visualizer: Video und Texteinblendung
+
+- [ ] 227.1 Visualizer → „Als Video exportieren …“: Es entsteht eine MP4-Datei mit 1920 × 1080. Sie läuft in der Windows-Medienwiedergabe und auf YouTube, Bild und Ton passen vom Anfang bis zum Ende zusammen.
+- [ ] 227.2 Die Farben im Video sehen aus wie auf der Bühne (Schwarz ist schwarz, nichts wirkt ausgewaschen).
+- [ ] 227.3 Während des Exports einen Song abspielen und Noten ändern: AF.MIXER bleibt bedienbar, das Video zeigt den Stand vom Start des Exports.
+- [ ] 227.4 Export abbrechen: Es bleibt keine Datei zurück, eine frühere Fassung ist unverändert.
+- [ ] 227.5 „60 Bilder je Sekunde“ einschalten: Das Video läuft sichtbar flüssiger.
+- [ ] 227.6 „Text einblenden“: Alle Animationen, Schriften und Lagen durchgehen. Jede Änderung ist gleich auf der Bühne zu sehen, auch bei stehendem Song. Tippen in den Feldern löst keine Tastenkürzel aus.
+- [ ] 227.7 Text „Am Anfang und Ende“: Im Video steht er an beiden Stellen, in Vorschau und Vollbild auch.
+- [ ] 227.8 Diagnose-Protokoll nach einem Export: „video export: OpenGL, …, Windows“.

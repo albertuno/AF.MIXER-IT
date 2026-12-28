@@ -34,6 +34,12 @@ public sealed class VisualFrameRequest
     /// <summary>Stärke der Ausschläge (1 = normal).</summary>
     public float Strength { get; set; } = 1f;
 
+    /// <summary>Texteinblendung; null = keine.</summary>
+    public TextOverlay? Overlay { get; set; }
+
+    /// <summary>Uhr der vorgeführten Texteinblendung in Sekunden; null = nach der Songzeit.</summary>
+    public double? OverlayPreviewTime { get; set; }
+
     /// <summary>Breite des Bildes in Pixeln.</summary>
     public int PixelWidth { get; set; }
 
@@ -144,10 +150,7 @@ public sealed class VisualRenderWorker : IDisposable
         while (!_isDisposed)
         {
             _wakeUp.WaitOne(200);
-            if (OperatingSystem.IsWindows() && surface.IsOnGraphicsCard)
-            {
-                OpenGlContext.PumpMessages();
-            }
+            surface.PumpMessages();
 
             if (_isDisposed || Volatile.Read(ref _state) != StateRequested)
             {
@@ -163,7 +166,7 @@ public sealed class VisualRenderWorker : IDisposable
             silentSeconds = analyzer.Frame.IsSilent ? silentSeconds + elapsedSeconds : 0.0;
             previousMeasurement = start;
             (int width, int height) = pictureSize(surface.IsOnGraphicsCard);
-            PictureKey key = new(Request.Song, Request.Time, Request.Title, Request.Style, Request.Palette, Request.Strength, width, height);
+            PictureKey key = new(Request.Song, Request.Time, Request.Title, Request.Style, Request.Palette, Request.Strength, Request.Overlay, Request.OverlayPreviewTime, width, height);
             bool isSettled = silentSeconds >= SettleSeconds;
             bool isUnchanged = key == previous && isSettled;
             if (!isUnchanged)
@@ -206,6 +209,8 @@ public sealed class VisualRenderWorker : IDisposable
         scene.Song = request.Song;
         scene.Time = request.Time;
         scene.Title = request.Title;
+        scene.Overlay = request.Overlay;
+        scene.OverlayPreviewTime = request.OverlayPreviewTime;
         scene.Colors = request.Palette.ColorsFor(request.Style);
         scene.Sound.CopyFrom(sound, request.Strength);
         scene.Prepare(request.Strength);
@@ -221,5 +226,5 @@ public sealed class VisualRenderWorker : IDisposable
     }
 
     // Woraus ein Bild ohne Klang entsteht: Bleibt alles gleich, muss nicht neu gezeichnet werden.
-    private readonly record struct PictureKey(VisualSong? Song, double Time, string? Title, VisualStyle? Style, VisualPalette? Palette, float Strength, int Width, int Height);
+    private readonly record struct PictureKey(VisualSong? Song, double Time, string? Title, VisualStyle? Style, VisualPalette? Palette, float Strength, TextOverlay? Overlay, double? OverlayPreviewTime, int Width, int Height);
 }

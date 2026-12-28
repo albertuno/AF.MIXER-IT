@@ -30,6 +30,15 @@ public sealed class VisualScene
     /// <summary>Titel des Songs.</summary>
     public string Title { get; set; } = string.Empty;
 
+    /// <summary>Texteinblendung; null = keine.</summary>
+    public TextOverlay? Overlay { get; set; }
+
+    /// <summary>Uhr der Texteinblendung in Sekunden, wenn sie unabhängig vom Song vorgeführt wird; sonst null.</summary>
+    public double? OverlayPreviewTime { get; set; }
+
+    /// <summary>Abdunklung des fertigen Bildes (0 = keine, 1 = schwarz), z. B. am Ende eines Videos.</summary>
+    public float Darkness { get; set; }
+
     /// <summary>Bassdrum: 1 beim Schlag, dann abklingend.</summary>
     public float Kick { get; private set; }
 

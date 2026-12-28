@@ -2,6 +2,14 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: Video und Texteinblendung
+
+- **Als Video exportieren:** speichert den Song als MP4 in Full HD (1920 × 1080, H.264 und AAC), mit dem gewählten Stil und dem Ton wie beim Audioexport. 30 oder 60 Bilder je Sekunde. Die Statusleiste zeigt Fortschritt und Restzeit, weiterarbeiten und abbrechen geht jederzeit. Zu finden im Visualizer und im Menü „Projekt“.
+- **Text einblenden:** Titel, Interpret, Album und eine freie Zeile, mit sechs Animationen, sechs Schriften, drei Lagen und den Farben der Farbwelt. Am Anfang, am Anfang und Ende oder die ganze Zeit. Vorschau, Vollbild und Video zeigen dasselbe; jede Änderung führt den Text gleich vor.
+- Den Film schreibt Windows selbst, auf der Grafikkarte, wenn sie es kann. Fehlt der Encoder (N-Editionen ohne „Media Feature Pack“), springt ein installiertes ffmpeg ein.
+- Ein Abbruch oder Fehler lässt eine schon vorhandene Datei unberührt.
+- Neue Schriften (SIL OFL): Inter, Playfair Display (als „AF Elegant“), Monoton, Press Start 2P, Caveat.
+
 ## Visualizer: 21 Stile
 
 - **Achtzehn neue Stile:** Techno (Laserhalle), Rock (Verstärkerwand und Gitarrenhals), Hardrock (Feuer und Blitz), Industrial (Maschinenhalle), Klanggarten, Tiefsee, Kaleidoskop, Tinte und Papier, Umlaufbahnen, Nordlicht, Papiertheater, Schallplatte, Pixel-Held, Murmelbahn, Kirchenfenster, Feuerwerk und Klanggebirge.

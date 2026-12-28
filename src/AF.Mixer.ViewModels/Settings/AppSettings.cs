@@ -580,6 +580,9 @@ public sealed class ExportSettings
     /// <summary>Interpret.</summary>
     public string Artist { get; set; } = string.Empty;
 
+    /// <summary>Bilder je Sekunde im Video des Visualizers (30 oder 60).</summary>
+    public int VideoFramesPerSecond { get; set; } = 30;
+
     /// <summary>Pfad zu ffmpeg (leer = in PATH suchen).</summary>
     public string FfmpegPath { get; set; } = string.Empty;
 }

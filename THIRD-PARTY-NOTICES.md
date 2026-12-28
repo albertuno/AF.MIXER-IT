@@ -67,4 +67,11 @@ SkiaSharp (.NET Foundation and contributors, https://github.com/mono/SkiaSharp, 
 Project Authors, https://github.com/googlefonts/AntonFont, SIL Open Font License 1.1; full text in
 src/AF.Mixer.Visuals/Fonts/Anton-OFL.txt).
 
+The visualizer's text overlays use these typefaces, all under the SIL Open Font License 1.1 (full texts next to the fonts
+in src/AF.Mixer.Visuals/Fonts): Inter (Copyright 2020 The Inter Project Authors, https://github.com/rsms/inter; bold
+instance, subset), Caveat (Copyright 2014 The Caveat Project Authors, https://github.com/googlefonts/caveat; bold
+instance, subset), Monoton (Copyright 2011 Vernon Adams), Press Start 2P (Copyright 2012 The Press Start 2P Project
+Authors) and "AF Elegant", a renamed bold subset of Playfair Display (Copyright 2017 The Playfair Display Project
+Authors, https://github.com/clauseggers/Playfair-Display).
+
 Planned (later stages): Signalsmith Stretch (MIT).

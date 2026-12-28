@@ -113,8 +113,54 @@
           <Slider Style="{StaticResource Slider.Volume}" Minimum="0.4" Maximum="1.6" SmallChange="0.05" LargeChange="0.2" Value="{Binding Strength}"
                   AutomationProperties.Name="{loc:Loc Visualizer_Strength}" loc:ContextHelp.Title="{loc:Loc Visualizer_Strength}" loc:ContextHelp.Key="Help_VisualizerStrength" />
 
+          <!-- Texteinblendung -->
+          <CheckBox Style="{StaticResource CheckBox.Switch}" Content="{loc:Loc Visualizer_Text}" IsChecked="{Binding TextOptions.IsEnabled}" Margin="0,18,0,0"
+                    loc:ContextHelp.Title="{loc:Loc Visualizer_Text}" loc:ContextHelp.Key="Help_VisualizerText" />
+          <StackPanel DataContext="{Binding TextOptions}" Visibility="{Binding IsEnabled, Converter={StaticResource BooleanToVisibility}}">
+            <TextBlock Text="{loc:Loc Visualizer_TextTitle}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{loc:Loc Visualizer_TextTitle}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextArtist}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Artist, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{loc:Loc Visualizer_TextArtist}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextAlbum}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Album, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{loc:Loc Visualizer_TextAlbum}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextExtra}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Extra, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" AutomationProperties.Name="{loc:Loc Visualizer_TextExtra}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextAnimation}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <ComboBox ItemsSource="{Binding Animations}" SelectedItem="{Binding Animation}" DisplayMemberPath="Name" AutomationProperties.Name="{loc:Loc Visualizer_TextAnimation}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextFont}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <ComboBox ItemsSource="{Binding Fonts}" SelectedItem="{Binding Font}" DisplayMemberPath="Name" AutomationProperties.Name="{loc:Loc Visualizer_TextFont}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextPlace}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <ComboBox ItemsSource="{Binding Places}" SelectedItem="{Binding Place}" DisplayMemberPath="Name" AutomationProperties.Name="{loc:Loc Visualizer_TextPlace}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextMoment}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <ComboBox ItemsSource="{Binding Moments}" SelectedItem="{Binding Moment}" DisplayMemberPath="Name" AutomationProperties.Name="{loc:Loc Visualizer_TextMoment}" />
+            <TextBlock Text="{loc:Loc Visualizer_TextColor}" Style="{StaticResource Text.Caption}" Margin="0,10,0,4" />
+            <ItemsControl ItemsSource="{Binding Colors}" Focusable="False" Margin="0,0,-4,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <RadioButton Style="{StaticResource RadioButton.VisualChoice}" Margin="0,0,4,0" IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Color}">
+                    <Rectangle Height="18" Fill="{Binding Color}" />
+                  </RadioButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <CheckBox Style="{StaticResource CheckBox.Switch}" Content="{loc:Loc Visualizer_TextPanel}" IsChecked="{Binding HasPanel}" Margin="0,10,0,0" />
+            <Button Style="{StaticResource Button.Secondary}" Content="{loc:Loc Visualizer_TextPreview}" Command="{Binding PreviewCommand}" Margin="0,8,0,0"
+                    loc:ContextHelp.Title="{loc:Loc Visualizer_TextPreview}" loc:ContextHelp.Key="Help_VisualizerTextPreview" />
+          </StackPanel>
+
           <Button Style="{StaticResource Button.Secondary}" Content="{loc:Loc Visualizer_FullScreen}" Command="{Binding ShowFullScreenCommand}" Margin="0,18,0,0"
                   loc:ContextHelp.Title="{loc:Loc Visualizer_FullScreen}" loc:ContextHelp.Key="Help_VisualizerFullScreen" />
+
+          <!-- Video -->
+          <CheckBox Style="{StaticResource CheckBox.Switch}" Content="{loc:Loc Visualizer_SmoothVideo}" IsChecked="{Binding IsSmoothVideo}" Margin="0,18,0,0"
+                    loc:ContextHelp.Title="{loc:Loc Visualizer_SmoothVideo}" loc:ContextHelp.Key="Help_VisualizerSmoothVideo" />
+          <Button Style="{StaticResource Button.Primary}" Content="{loc:Loc Visualizer_ExportVideo}" Command="{Binding ExportVideoCommand}" Margin="0,6,0,0"
+                  loc:ContextHelp.Title="{loc:Loc Visualizer_ExportVideo}" loc:ContextHelp.Key="Help_ExportVideo" />
         </StackPanel>
       </ScrollViewer>
     </Border>
