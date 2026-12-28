@@ -2360,3 +2360,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 230.1 Stil „CD“ bei laufendem Song: Die Spuren leuchten unten am Laser genau auf ihrem Ton auf. Bewegt sich flüssig, der Ton bleibt ohne Aussetzer.
 - [ ] 230.2 Nach acht Takten dreht sie sich auf die bedruckte Seite, der Songtitel ist gut zu lesen.
 - [ ] 230.3 Stil „Kassette“ sieht aus wie vorher.
+
+## 231. Tippen in Textfeldern
+
+- [ ] 231.1 Visualizer → Texte, Browser-Suche und Spurname: „AF.MIXER Marc Quer rmcq“ lässt sich vollständig tippen, auch im abgedockten Visualizer.
+- [ ] 231.2 Ohne Textfeld wirken die Kürzel wie vorher: M stumm, Umschalt+M Solo, R Aufnahme, C Metronom, Leertaste Wiedergabe, Entf löscht.
+- [ ] 231.3 Bedienkarte offen (Klick auf eine Note): Entf, Strg+Z und Leertaste wirken weiterhin.

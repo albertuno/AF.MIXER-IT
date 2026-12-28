@@ -2,6 +2,14 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Tippen in Textfeldern
+
+- Behoben: In Textfeldern fehlten Buchstaben, die auch Tastenkürzel sind (M, R, C, Q, auch groß geschrieben). Das betraf alle Textfelder im Hauptfenster und in den eigenen Fenstern von Mixer und Visualizer.
+
+## Visualizer: Flackern im Verlauf
+
+- Behoben: In einzelnen Bildern fehlte der jüngste Klang. Klanggebirge, Schallplatte, CD und Strichmännchen konnten dadurch kurz zucken, vor allem im Video.
+
 ## Visualizer: CD
 
 - **Neuer Stil „CD“:** Eine schillernde Scheibe schwebt über Wasser und spiegelt sich darin. Tore aus Licht tragen das Spektrum heran, jeder Bassschlag wirft Ringe ins Wasser. Die Noten liegen als Spuren auf der CD, der Laser liest sie genau auf ihrem Ton. Alle acht Takte dreht sie sich zwischen Regenbogen und bedruckter Seite mit dem Songtitel.

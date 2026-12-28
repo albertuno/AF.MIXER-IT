@@ -33,7 +33,7 @@ public sealed class SoundHistory
     public void Add(SoundFrame frame, double clock)
     {
         ArgumentNullException.ThrowIfNull(frame);
-        long position = (long)Math.Floor(clock / StepSeconds);
+        long position = positionOf(clock);
         if (position < _latest || position - _latest > Capacity)
         {
             Array.Fill(_positions, long.MinValue);
@@ -56,10 +56,14 @@ public sealed class SoundHistory
     /// <summary>Frequenzbänder zu einem Stand der Uhr; Stille außerhalb des Verlaufs.</summary>
     public ReadOnlySpan<float> At(double clock)
     {
-        long position = (long)Math.Floor((clock / StepSeconds) + 1e-6);
+        long position = positionOf(clock);
         int slot = slotOf(position);
         return _positions[slot] == position ? _bands[slot] : _silence;
     }
+
+    // Beim Schreiben und Lesen dieselbe Rundung: 58/30 s ergibt sonst einmal Stelle 57 und einmal 58, und der jüngste
+    // Klang fehlte in einzelnen Bildern.
+    private static long positionOf(double clock) => (long)Math.Floor((clock / StepSeconds) + 1e-6);
 
     private static int slotOf(long position) => (int)(((position % Capacity) + Capacity) % Capacity);
 }

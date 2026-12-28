@@ -115,6 +115,14 @@ public sealed class VisualizerTests
         Assert.Equal(0.5f, history.At(0.0)[3]);
         Assert.Equal(0.8f, history.At(3 * SoundHistory.StepSeconds)[3]);
         Assert.Equal(0f, history.At(-1.0)[3]);
+
+        // Der jüngste Klang ist bei jeder Bildzeit zu lesen, auch wenn sie sich nicht genau darstellen lässt.
+        for (int picture = 6; picture < 20_000; picture++)
+        {
+            history.Add(frame, picture / 30.0);
+            Assert.Equal(0.8f, history.At(history.Clock)[3]);
+        }
+
         history.Add(frame, 1_000.0);
         Assert.Equal(0f, history.At(0.0)[3]);
         history.Add(frame, 0.0);
