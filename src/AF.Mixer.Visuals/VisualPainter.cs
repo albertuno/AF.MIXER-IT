@@ -128,6 +128,27 @@ public sealed class VisualPainter : IDisposable
         fillWith(shader, () => Canvas.DrawRect(left, top, width, height, _paint));
     }
 
+    /// <summary>Pfad als Linie mit runden Enden.</summary>
+    public void Stroke(SKPath shape, SKColor color, float thickness)
+        => roundStroke(() => stroke(color, thickness, () => Canvas.DrawPath(shape, _paint)));
+
+    /// <summary>
+    /// Zeichnet weichgezeichnet (Leuchten ganzer Zeichnungen). Alles entsteht erst auf einer eigenen Ebene und kommt
+    /// dann in der eingestellten Mischung ins Bild.
+    /// </summary>
+    /// <param name="radius">Weite des Verlaufs.</param>
+    /// <param name="area">Bereich, der gebraucht wird.</param>
+    /// <param name="draw">Zeichnung.</param>
+    public void Blurred(float radius, SKRect area, Action draw)
+    {
+        ArgumentNullException.ThrowIfNull(draw);
+        using SKImageFilter filter = SKImageFilter.CreateBlur(radius, radius);
+        using SKPaint layer = new() { ImageFilter = filter, BlendMode = _paint.BlendMode };
+        Canvas.SaveLayer(area, layer);
+        draw();
+        Canvas.Restore();
+    }
+
     /// <summary>Bild, eingepasst in ein Rechteck.</summary>
     public void Picture(SKBitmap picture, SKRect area)
     {

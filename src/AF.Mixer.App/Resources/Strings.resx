@@ -22736,6 +22736,12 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_StyleInfo_android" xml:space="preserve">
     <value>She listens with her eyes closed while the sound hangs in the air: veils of light drift from the headphones, bass hits send out pressure waves, notes burst into sparks.</value>
   </data>
+  <data name="Visualizer_Style_blaster" xml:space="preserve">
+    <value>Neon blaster</value>
+  </data>
+  <data name="Visualizer_StyleInfo_blaster" xml:space="preserve">
+    <value>An 80s boombox made of bent neon tubes floats in space and pulses with the bass. Sound rings, veils and neon shapes fly out of its speakers.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

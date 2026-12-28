@@ -22737,6 +22737,12 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_android" xml:space="preserve">
     <value>Sie hört mit geschlossenen Augen zu, der Klang liegt in der Luft: Schleier aus Licht wandern vom Kopfhörer durch den Raum, Bassschläge werfen Druckwellen, Noten zerstäuben zu Funken.</value>
   </data>
+  <data name="Visualizer_Style_blaster" xml:space="preserve">
+    <value>Neon-Blaster</value>
+  </data>
+  <data name="Visualizer_StyleInfo_blaster" xml:space="preserve">
+    <value>Ein Ghettoblaster der 80er aus gebogenen Neonröhren schwebt im Raum und pulsiert mit dem Bass. Schallringe, Schleier und Neonformen fliegen aus den Boxen.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

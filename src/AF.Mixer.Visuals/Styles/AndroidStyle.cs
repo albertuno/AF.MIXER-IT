@@ -61,16 +61,6 @@ public sealed class AndroidStyle : VisualStyle
         painter.IsAdditive = false;
     }
 
-    // Der Klang vor einer Weile, zwischen zwei Messungen geglättet: So wandert er ruckfrei vom Kopfhörer weg.
-    private static float heard(VisualScene scene, double age, int band)
-    {
-        double clock = scene.History.Clock - age;
-        double steps = clock / SoundHistory.StepSeconds;
-        float share = (float)(steps - Math.Floor(steps));
-        double earlier = Math.Floor(steps) * SoundHistory.StepSeconds;
-        return Between(scene.History.At(earlier)[band], scene.History.At(earlier + SoundHistory.StepSeconds)[band], share);
-    }
-
     private static void drawHead(VisualPainter painter, VisualScene scene)
     {
         VisualColors colors = scene.Colors;
@@ -138,7 +128,7 @@ public sealed class AndroidStyle : VisualStyle
         for (double start = Math.Floor(scene.Time * 2.0) / 2.0; start > scene.Time - WaveSeconds; start -= 0.5)
         {
             double age = scene.Time - start;
-            drawWave(painter, scene, age, heard(scene, age, 6));
+            drawWave(painter, scene, age, SoundTrail.Heard(scene, age, 6));
         }
     }
 
@@ -160,7 +150,7 @@ public sealed class AndroidStyle : VisualStyle
             {
                 float turn = point % PointCount / (float)PointCount;
                 float mirrored = MathF.Abs((turn * 2f) - 1f);
-                float swell = heard(scene, age * 0.5, 4 + (int)(mirrored * 44f));
+                float swell = SoundTrail.Heard(scene, age * 0.5, 4 + (int)(mirrored * 44f));
                 (float sine, float cosine) = MathF.SinCos(turn * MathF.Tau);
                 float reach = radius + (110f * swell * progress) + (10f * Sine((turn * Math.Tau * 9.0) + (scene.Time * 5.0)));
                 points[point] = new SKPoint(CupX + (cosine * reach * 0.94f), CupY + (sine * reach));
@@ -178,7 +168,7 @@ public sealed class AndroidStyle : VisualStyle
     {
         const int BundleCount = 3;
         Span<float> amplitudes = stackalloc float[VeilPoints];
-        float loudest = measureVeil(scene, 3 + (veil * 9), amplitudes);
+        float loudest = SoundTrail.Measure(scene, 3 + (veil * 9), TravelSeconds, amplitudes);
         float opacity = (0.06f + (0.94f * loudest)) * (isFront ? 0.22f : 1f);
         SKColor near = scene.Colors.Of(veil + 1);
         SKColor far = scene.Colors.Of(veil);
@@ -218,37 +208,6 @@ public sealed class AndroidStyle : VisualStyle
 
         painter.Curves(points, VeilPoints, VeilLines / 2, VeilLines / 2 + 1, 1, course, opacity * 0.20f, 52f);
         System.Buffers.ArrayPool<SKPoint>.Shared.Return(points);
-    }
-
-    // Stärke des Klangs entlang des Schleiers, weich verlaufend; gibt die größte zurück.
-    private static float measureVeil(VisualScene scene, int band, Span<float> amplitudes)
-    {
-        const int SmoothingPasses = 6;
-        for (int point = 0; point < VeilPoints; point++)
-        {
-            double age = point / (VeilPoints - 1.0) * TravelSeconds;
-            float amplitude = (heard(scene, age, band) + heard(scene, age, band + 3) + heard(scene, age, band + 6)) / 3f;
-            amplitudes[point] = amplitude * amplitude;
-        }
-
-        for (int pass = 0; pass < SmoothingPasses; pass++)
-        {
-            float before = amplitudes[0];
-            for (int point = 1; point < VeilPoints - 1; point++)
-            {
-                float own = amplitudes[point];
-                amplitudes[point] = (before + own + own + amplitudes[point + 1]) * 0.25f;
-                before = own;
-            }
-        }
-
-        float loudest = 0f;
-        foreach (float amplitude in amplitudes)
-        {
-            loudest = MathF.Max(loudest, amplitude);
-        }
-
-        return loudest;
     }
 
     // Noten: Lichtpunkte in der Luft vor ihr, hoch wie der Ton; beim Anschlag hell, dann zerstäuben sie.
@@ -293,7 +252,7 @@ public sealed class AndroidStyle : VisualStyle
             float startY = 1_150f * Noise(grain, 100 + round);
             float placeX = Between(isFront ? 760f : 1_900f, -80f, progress);
             float placeY = startY + (60f * Sine((scene.Time * 0.7) + grain)) - (90f * progress);
-            float strength = heard(scene, progress * 0.8, (grain * 7) % 60);
+            float strength = SoundTrail.Heard(scene, progress * 0.8, (grain * 7) % 60);
             float visible = MathF.Min(1f, 5f * progress) * MathF.Min(1f, 4f * (1f - progress));
             SKColor color = scene.Colors.Of(grain % 5);
             if (depth > 0.93f && !isFront)

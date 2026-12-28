@@ -2,6 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: Neon-Blaster
+
+- **Neuer Stil „Neon-Blaster“:** Ein Ghettoblaster der 80er, nur aus gebogenen Neonröhren in grellem Gelb, Grün und Rot, schwebt im Raum und pulsiert mit dem Bass. Die Membranen stoßen beim Schlag nach vorn, die Skala zeigt das Spektrum, die Kassette läuft, Regler und Pegel bewegen sich zur Musik. Aus den Boxen kommen Schallringe, Schleier und Funken, jede Note springt als kleine Neonform heraus.
+
 ## Visualizer: Androidin
 
 - **Neuer Stil „Androidin“:** Der fotorealistische Kopf einer Roboterfrau mit Kopfhörern. Sie hört still und mit geschlossenen Augen zu, der Klang liegt in der Luft: Sechs Schleier aus Licht, je Frequenzbereich einer, wandern vom Kopfhörer durch den Raum, Bassschläge werfen Druckwellen, jede Note leuchtet auf und zerstäubt. Der Ring am Kopfhörer zeigt das Spektrum, und das Licht auf ihrem Gesicht folgt der Musik in den Farben der Farbwelt.

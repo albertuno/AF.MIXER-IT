@@ -2378,3 +2378,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 233.1 Stil „Androidin“ bei laufendem Song: Der Kopf steht still, Schleier, Druckwellen und Lichtpunkte folgen der Musik flüssig, auch im Vollbild. Der Ton bleibt ohne Aussetzer.
 - [ ] 233.2 Farbwelten „Ozean“, „Gold“ und „Schwarz-Weiß“: Licht am Kopf und Schleier wechseln die Farbe.
 - [ ] 233.3 Einen Abschnitt als Video exportieren: Das Bild sieht aus wie in der Vorschau, die Ränder des Kopfs sind sauber.
+
+## 234. Visualizer: Neon-Blaster
+
+- [ ] 234.1 Stil „Neon-Blaster“ bei laufendem Song: Gerät und Membranen pulsieren auf der Bassdrum, die Skala folgt dem Spektrum, alles läuft flüssig, auch im Vollbild. Der Ton bleibt ohne Aussetzer.
+- [ ] 234.2 Der Neonschein ist weich, ohne Streifen oder Kanten, auch im exportierten Video.
+- [ ] 234.3 Einige Farbwelten durchklicken: Röhren und Klang wechseln die Farbe.
