@@ -51,12 +51,22 @@ public sealed class HardRockStyle : VisualStyle
     private static void drawLightning(VisualPainter painter, VisualScene scene)
     {
         const float FadeSeconds = 0.45f;
+        const double CalmSeconds = 0.34;
         const int PointCount = 17;
         Span<SKPoint> bolt = stackalloc SKPoint[PointCount];
         Span<SKPoint> branch = stackalloc SKPoint[6];
+        double previous = double.MinValue;
         painter.IsAdditive = true;
-        foreach (VisualHit hit in VisualSong.HitsBetween(scene.Song.Snares, scene.Time - FadeSeconds, scene.Time + 1e-4))
+        foreach (VisualHit hit in VisualSong.HitsBetween(scene.Song.Snares, scene.Time - FadeSeconds - CalmSeconds, scene.Time + 1e-4))
         {
+            // Bei Wirbeln blitzt nur der erste Schlag: Schnelle Blitzfolgen können fotosensitiven Menschen schaden.
+            bool isRoll = hit.Time - previous < CalmSeconds;
+            previous = hit.Time;
+            if (isRoll || scene.Time - hit.Time > FadeSeconds)
+            {
+                continue;
+            }
+
             float age = (float)(scene.Time - hit.Time);
             float light = MathF.Pow(1f - (age / FadeSeconds), 1.6f);
             int seed = (int)(hit.Time * 1_000.0);

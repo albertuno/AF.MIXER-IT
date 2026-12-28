@@ -7,6 +7,10 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 - **Acht neue Stile nur aus Linien, Kurven und Flächen,** die die Musik steuert, alle mit Spiegelung: Spektrum, Wellenband, Ringspektrum, Säulenfeld, Klangkurve, Akkordkreis, Klangkugel und Stimmenlinien.
 - **Acht neue Farbwelten:** Schwarz-Weiß, Arktis, Kupfer, Lavendel, Smaragd, Mitternacht und Bernstein, Bordeaux und Pastell. Sie gelten für alle 31 Stile.
 
+## Visualizer: ruhigere Blitze
+
+- „Hardrock“: Bei Snare-Wirbeln blitzt nur noch der erste Schlag, statt dass sich viele Blitze zu einem Flackern überlagern.
+
 ## Tippen in Textfeldern
 
 - Behoben: In Textfeldern fehlten Buchstaben, die auch Tastenkürzel sind (M, R, C, Q, auch groß geschrieben). Das betraf alle Textfelder im Hauptfenster und in den eigenen Fenstern von Mixer und Visualizer.
