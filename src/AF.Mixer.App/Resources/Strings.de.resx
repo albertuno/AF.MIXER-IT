@@ -22629,6 +22629,30 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_TextMoment_always" xml:space="preserve">
     <value>Die ganze Zeit</value>
   </data>
+  <data name="Visualizer_TabStyle" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Visualizer_TabText" xml:space="preserve">
+    <value>Texte</value>
+  </data>
+  <data name="Visualizer_TabVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Visualizer_VideoFormat" xml:space="preserve">
+    <value>Full HD, 1920 × 1080</value>
+  </data>
+  <data name="Visualizer_VideoInfo" xml:space="preserve">
+    <value>MP4 mit H.264 und AAC, direkt für YouTube geeignet. Das Video zeigt den gewählten Stil und den Text.</value>
+  </data>
+  <data name="Visualizer_VideoFade" xml:space="preserve">
+    <value>Am Ende ausblenden</value>
+  </data>
+  <data name="Help_VisualizerVideoFade" xml:space="preserve">
+    <value>Das Bild wird im letzten Moment des Videos schwarz.</value>
+  </data>
+  <data name="Help_VisualizerPanelWidth" xml:space="preserve">
+    <value>Diesen Trenner ziehen, um die Einstellungen breiter oder schmaler zu machen. Ein Doppelklick stellt die übliche Breite wieder her.</value>
+  </data>
   <data name="Visualizer_Style_keys" xml:space="preserve">
     <value>Neon-Klaviatur</value>
   </data>

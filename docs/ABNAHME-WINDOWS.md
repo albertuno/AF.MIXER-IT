@@ -2341,3 +2341,11 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 227.6 „Text einblenden“: Alle Animationen, Schriften und Lagen durchgehen. Jede Änderung ist gleich auf der Bühne zu sehen, auch bei stehendem Song. Tippen in den Feldern löst keine Tastenkürzel aus.
 - [ ] 227.7 Text „Am Anfang und Ende“: Im Video steht er an beiden Stellen, in Vorschau und Vollbild auch.
 - [ ] 227.8 Diagnose-Protokoll nach einem Export: „video export: OpenGL, …, Windows“.
+
+## 228. Visualizer: Reiter und anpassbare Breite
+
+- [ ] 228.1 Reiter „Stil“, „Texte“, „Video“ wechseln: Jeder zeigt nur seine Einstellungen, das Symbol daneben öffnet das Vollbild.
+- [ ] 228.2 Trenner links vom Einstellbereich ziehen: Der Bereich wird breiter und schmaler, die Bühne passt sich an und bleibt 16:9. Felder ordnen sich in zwei bis vier Spalten.
+- [ ] 228.3 Programm neu starten und Visualizer abdocken: Die Breite ist noch da. Doppelklick auf den Trenner stellt sie zurück. Ein schmales Fenster lässt der Bühne ihren Platz.
+- [ ] 228.4 Video: Bereich „Schleife“ und einen Abschnitt exportieren. Bild und Ton passen zusammen, der Text erscheint am Anfang des Ausschnitts.
+- [ ] 228.5 „Projekt → Als Video exportieren …“ öffnet den Visualizer mit dem Reiter „Video“, auch wenn er im eigenen Fenster steht.

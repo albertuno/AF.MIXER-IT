@@ -140,8 +140,8 @@ public sealed record TextOverlay
             return preview >= 0.0 && preview <= ShownSeconds ? (preview, ShownSeconds - preview) : null;
         }
 
-        double time = scene.Time;
-        double duration = scene.Song.Duration;
+        double time = scene.Time - scene.OverlayStart;
+        double duration = (scene.OverlayEnd ?? scene.Song.Duration) - scene.OverlayStart;
         if (Moment == "always")
         {
             return time >= StartSeconds ? (time - StartSeconds, double.MaxValue) : null;

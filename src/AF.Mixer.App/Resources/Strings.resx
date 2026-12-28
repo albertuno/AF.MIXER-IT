@@ -22628,6 +22628,30 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_TextMoment_always" xml:space="preserve">
     <value>All the time</value>
   </data>
+  <data name="Visualizer_TabStyle" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Visualizer_TabText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Visualizer_TabVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Visualizer_VideoFormat" xml:space="preserve">
+    <value>Full HD, 1920 × 1080</value>
+  </data>
+  <data name="Visualizer_VideoInfo" xml:space="preserve">
+    <value>MP4 with H.264 and AAC, ready for YouTube. The video shows the chosen style and the text.</value>
+  </data>
+  <data name="Visualizer_VideoFade" xml:space="preserve">
+    <value>Fade out at the end</value>
+  </data>
+  <data name="Help_VisualizerVideoFade" xml:space="preserve">
+    <value>The picture fades to black during the last moment of the video.</value>
+  </data>
+  <data name="Help_VisualizerPanelWidth" xml:space="preserve">
+    <value>Drag this divider to make the settings wider or narrower. A double-click restores the usual width.</value>
+  </data>
   <data name="Visualizer_Style_keys" xml:space="preserve">
     <value>Neon keys</value>
   </data>

@@ -36,6 +36,12 @@ public sealed class VisualScene
     /// <summary>Uhr der Texteinblendung in Sekunden, wenn sie unabhängig vom Song vorgeführt wird; sonst null.</summary>
     public double? OverlayPreviewTime { get; set; }
 
+    /// <summary>Songzeit, an der die Texteinblendung den Anfang sieht (Ausschnitt als Video).</summary>
+    public double OverlayStart { get; set; }
+
+    /// <summary>Songzeit, an der die Texteinblendung das Ende sieht; null = Ende des Songs.</summary>
+    public double? OverlayEnd { get; set; }
+
     /// <summary>Abdunklung des fertigen Bildes (0 = keine, 1 = schwarz), z. B. am Ende eines Videos.</summary>
     public float Darkness { get; set; }
 

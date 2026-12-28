@@ -15,6 +15,13 @@ public sealed partial class MainViewModel
     /// <summary>Fragt nach dem Speicherort und schreibt das Video.</summary>
     public IAsyncRelayCommand ExportVideoCommand => field ??= new AsyncRelayCommand(exportVideoAsync);
 
+    /// <summary>Zeigt im Visualizer den Reiter „Video“: Dort stehen Bereich und Einstellungen vor dem Export.</summary>
+    public IRelayCommand ShowVideoExportCommand => field ??= new RelayCommand(() =>
+    {
+        Visualizer.PanelTab = VisualizerPanelTab.Video;
+        ActiveView = WorkspaceView.Visualizer;
+    });
+
     /// <summary>Encoder des Systems; ohne ihn hilft ein installiertes ffmpeg.</summary>
     internal IVideoEncoder VideoEncoder { get; set; } = new MediaFoundationVideoEncoder();
 
@@ -29,12 +36,41 @@ public sealed partial class MainViewModel
         }
     }
 
+    /// <summary>True: Das Video blendet am Ende nach Schwarz (wird gemerkt).</summary>
+    internal bool FadesOutVideo
+    {
+        get => _settings.Export.VideoFadesOut;
+        set
+        {
+            _settings.Export.VideoFadesOut = value;
+            SaveSettings();
+        }
+    }
+
+    /// <summary>Breite des Einstellbereichs im Visualizer (wird gemerkt).</summary>
+    internal double VisualizerPanelWidth
+    {
+        get => _settings.VisualizerPanelWidth;
+        set
+        {
+            _settings.VisualizerPanelWidth = value;
+            SaveSettings();
+        }
+    }
+
+    /// <summary>Bereiche, aus denen ein Video entstehen kann: Song, Schleife, Abschnitte.</summary>
+    internal IReadOnlyList<Export.ExportRangeChoice> VideoRanges() => _project is null ? [] : [.. Export.ExportViewModel.BuildRanges(_project, _localizationService)];
+
     /// <summary>Schreibt das Video mit fertigen Einstellungen (Dialog, Tests).</summary>
     internal async Task RunVideoExportAsync(string outputFilePath, VideoFormat format, bool usesGraphicsCard = true)
     {
         _rondo?.CommitPendingEdit();
         RondoConductor.UpdateIfNeeded();
         ProjectDocument projectSnapshot = ProjectSerializer.FromJson(ProjectSerializer.ToJson(_project));
+
+        // Die Schleife kann sich seit der Auswahl verschoben haben.
+        Visualizer.RefreshVideoRanges();
+        VideoExportRequest request = new(outputFilePath, format, Visualizer.VideoRange?.StartBeat, Visualizer.VideoRange?.EndBeat, FadesOutVideo);
         string ffmpegPath = _settings.Export.FfmpegPath;
         using CancellationTokenSource exportCancellation = new();
         _exportCancellation = exportCancellation;
@@ -52,7 +88,7 @@ public sealed partial class MainViewModel
                     IVideoEncoder encoder = VideoEncoder.IsAvailable ? VideoEncoder
                         : FfmpegAudioEncoder.FindExecutable(ffmpegPath) is string executablePath ? new FfmpegVideoEncoder(executablePath)
                         : throw new NotSupportedException(_localizationService["Visualizer_NoVideoEncoder"]);
-                    return VisualizerVideoExporter.Export(projectSnapshot, outputFilePath, format, encoder, usesGraphicsCard, progress, ResolveAudioPath, exportCancellation.Token);
+                    return VisualizerVideoExporter.Export(projectSnapshot, request, encoder, usesGraphicsCard, progress, ResolveAudioPath, exportCancellation.Token);
                 },
                 exportCancellation.Token,
                 TaskCreationOptions.LongRunning,

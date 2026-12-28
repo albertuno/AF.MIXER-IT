@@ -2,6 +2,12 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: Reiter und anpassbare Breite
+
+- Der Einstellbereich rechts hat jetzt die Reiter **Stil**, **Texte** und **Video**. Vollbild ist ein Symbol daneben.
+- **Breite ziehen:** Der Trenner macht den Bereich breiter oder schmaler, breite Bereiche ordnen Felder und Farbwelten in mehr Spalten. Die Breite wird gemerkt und gilt auch im eigenen Fenster. Doppelklick stellt die übliche wieder her.
+- **Video:** Als Bereich lassen sich der ganze Song, die Schleife oder ein Abschnitt wählen; das Ausblenden am Ende ist abschaltbar. „Projekt → Als Video exportieren …“ führt zu diesem Reiter.
+
 ## Visualizer: Video und Texteinblendung
 
 - **Als Video exportieren:** speichert den Song als MP4 in Full HD (1920 × 1080, H.264 und AAC), mit dem gewählten Stil und dem Ton wie beim Audioexport. 30 oder 60 Bilder je Sekunde. Die Statusleiste zeigt Fortschritt und Restzeit, weiterarbeiten und abbrechen geht jederzeit. Zu finden im Visualizer und im Menü „Projekt“.

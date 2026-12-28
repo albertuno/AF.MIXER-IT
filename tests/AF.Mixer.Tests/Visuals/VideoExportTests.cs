@@ -116,6 +116,65 @@ public sealed class VideoExportTests(Xunit.Abstractions.ITestOutputHelper output
         Assert.True(encoder.BrightestEnd < 40, "Das Ende blendet nicht aus.");
     }
 
+    /// <summary>Ein Ausschnitt ist kürzer als der Song; ohne Ausblenden bleibt das letzte Bild hell.</summary>
+    [Fact]
+    public async Task Export_CanTakeTheLoop()
+    {
+        using TemporaryFolder folder = new();
+        using MainViewModel main = createSong();
+        main.Project.LoopStartBeat = 1.0;
+        main.Project.LoopEndBeat = 2.0;
+        RecordingEncoder encoder = new();
+        main.VideoEncoder = encoder;
+        await main.RunVideoExportAsync(Path.Combine(folder.Path, "Ganz.mp4"), SmallFormat, usesGraphicsCard: false);
+        double whole = encoder.SoundSeconds;
+
+        main.ShowVideoExportCommand.Execute(null);
+        Assert.True(main.IsVisualizerActive);
+        Assert.True(main.Visualizer.IsVideoTabOpen);
+        main.Visualizer.VideoRange = main.Visualizer.VideoRanges.Single(range => range.Key == "loop");
+        main.Visualizer.FadesOutVideo = false;
+        encoder = new RecordingEncoder();
+        main.VideoEncoder = encoder;
+        await main.RunVideoExportAsync(Path.Combine(folder.Path, "Schleife.mp4"), SmallFormat, usesGraphicsCard: false);
+        Assert.InRange(whole - encoder.SoundSeconds, 0.5, 3.0);
+        Assert.True(encoder.BrightestEnd > 60);
+
+        // Ein anderes Projekt beginnt wieder mit dem ganzen Song.
+        main.LoadProject(createProject(), null);
+        main.RefreshFromEngine();
+        Assert.Equal("song", main.Visualizer.VideoRange?.Key);
+    }
+
+    /// <summary>Die Breite des Einstellbereichs bleibt in ihren Grenzen; die Reiter schließen einander aus.</summary>
+    [Fact]
+    public void Panel_RemembersItsWidth()
+    {
+        using MainViewModel main = createMainViewModel();
+        VisualizerViewModel visualizer = main.Visualizer;
+        Assert.Equal(VisualizerViewModel.DefaultPanelWidth, visualizer.PanelWidth);
+        visualizer.PanelWidth = 420.0;
+        Assert.Equal(420.0, main.AppSettings.VisualizerPanelWidth);
+        visualizer.PanelWidth = 9_000.0;
+        Assert.Equal(VisualizerViewModel.MaximumPanelWidth, visualizer.PanelWidth);
+        visualizer.PanelWidth = double.NaN;
+        Assert.Equal(VisualizerViewModel.DefaultPanelWidth, visualizer.PanelWidth);
+
+        Assert.True(visualizer.IsStyleTabOpen);
+        visualizer.PanelTab = VisualizerPanelTab.Text;
+        Assert.True(visualizer.IsTextTabOpen);
+        Assert.False(visualizer.IsStyleTabOpen || visualizer.IsVideoTabOpen);
+    }
+
+    /// <summary>Ein Ausschnitt zeigt den Text an seinem eigenen Anfang.</summary>
+    [Fact]
+    public void Text_StartsWithTheClip()
+    {
+        TextOverlay overlay = new() { Title = "Titel" };
+        Assert.NotEqual(draw(null, 11.0), draw(overlay, 11.0, clipStart: 8.0));
+        Assert.Equal(draw(null, 4.0), draw(overlay, 4.0, clipStart: 8.0));
+    }
+
     /// <summary>Ein Abbruch lässt eine frühere Datei unberührt und räumt auf; ein Fehler des Encoders erscheint als Meldung.</summary>
     [Fact]
     public async Task Export_KeepsTheOldFileWhenItFails()
@@ -160,7 +219,7 @@ public sealed class VideoExportTests(Xunit.Abstractions.ITestOutputHelper output
             ProjectDocument project = createProject();
             project.Visualizer.StyleIdentifier = "pixel";
             string target = Path.Combine(folder.Path, encoder.Name + ".mp4");
-            TimeSpan duration = VisualizerVideoExporter.Export(project, target, new VideoFormat(1_280, 720, 30), encoder, usesGraphicsCard: false, null, null, CancellationToken.None);
+            TimeSpan duration = VisualizerVideoExporter.Export(project, new VideoExportRequest(target, new VideoFormat(1_280, 720, 30)), encoder, usesGraphicsCard: false, null, null, CancellationToken.None);
             Assert.True(duration > TimeSpan.FromSeconds(2.0));
             byte[] content = File.ReadAllBytes(target);
             Assert.True(content.Length > 50_000, encoder.Name + ": " + content.Length);
@@ -172,13 +231,14 @@ public sealed class VideoExportTests(Xunit.Abstractions.ITestOutputHelper output
         }
     }
 
-    private static byte[] draw(TextOverlay? overlay, double time)
+    private static byte[] draw(TextOverlay? overlay, double time, double clipStart = 0.0)
     {
         byte[] pixels = new byte[320 * 180 * 4];
         using VisualSurface surface = new(usesGraphicsCard: false, processorCount: 1);
         VisualStyle style = VisualStyle.Find("pixel");
         VisualScene scene = VisualSamples.CreateScene(style, VisualPalette.All[0], time);
         scene.Overlay = overlay;
+        scene.OverlayStart = clipStart;
         surface.Render(style, scene, 320, 180, pixels);
         return pixels;
     }
