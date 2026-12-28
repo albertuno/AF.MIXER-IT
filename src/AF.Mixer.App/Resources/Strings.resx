@@ -22517,6 +22517,12 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_StyleInfo_city" xml:space="preserve">
     <value>The buildings are frequencies, the sun pumps with the bass, the road moves in time.</value>
   </data>
+  <data name="Visualizer_Style_cassette" xml:space="preserve">
+    <value>Cassette</value>
+  </data>
+  <data name="Visualizer_StyleInfo_cassette" xml:space="preserve">
+    <value>A cassette floats above a mirror-like floor. The notes travel as lights on the tape around it and reach the front exactly on time.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

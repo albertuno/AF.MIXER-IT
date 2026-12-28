@@ -2,9 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
-## Visualizer: 20 Stile
+## Visualizer: 21 Stile
 
-- **Siebzehn neue Stile:** Techno (Laserhalle), Rock (Verstärkerwand und Gitarrenhals), Hardrock (Feuer und Blitz), Industrial (Maschinenhalle), Klanggarten, Tiefsee, Kaleidoskop, Tinte und Papier, Umlaufbahnen, Nordlicht, Papiertheater, Schallplatte, Pixel-Held, Murmelbahn, Kirchenfenster, Feuerwerk und Klanggebirge.
+- **Achtzehn neue Stile:** Techno (Laserhalle), Rock (Verstärkerwand und Gitarrenhals), Hardrock (Feuer und Blitz), Industrial (Maschinenhalle), Klanggarten, Tiefsee, Kaleidoskop, Tinte und Papier, Umlaufbahnen, Nordlicht, Papiertheater, Schallplatte, Pixel-Held, Murmelbahn, Kirchenfenster, Feuerwerk und Klanggebirge.
+- **Kassette:** Eine Compact Cassette schwebt räumlich über spiegelndem Boden, mit Neonkanten und Lichtreflexen. Die Noten laufen auf dem Tonband um sie herum, die Wickel wandern mit der Songposition, alle acht Takte dreht sie auf die andere Seite.
 - Alle folgen den echten Noten und Schlägen des Songs, lassen sich in jeder Farbwelt zeigen und verzichten auf vollflächiges Blitzen.
 - Das Mausrad blättert durch die Reihe der Stile.
 

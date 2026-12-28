@@ -22518,6 +22518,12 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_city" xml:space="preserve">
     <value>Häuser sind Frequenzen, die Sonne pumpt mit dem Bass, die Straße läuft im Takt.</value>
   </data>
+  <data name="Visualizer_Style_cassette" xml:space="preserve">
+    <value>Kassette</value>
+  </data>
+  <data name="Visualizer_StyleInfo_cassette" xml:space="preserve">
+    <value>Eine Kassette schwebt über spiegelndem Boden. Die Noten laufen als Lichter auf dem Band um sie herum und sind vorn genau auf ihrem Ton.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>
