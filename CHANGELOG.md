@@ -2,6 +2,12 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: 20 Stile
+
+- **Siebzehn neue Stile:** Techno (Laserhalle), Rock (Verstärkerwand und Gitarrenhals), Hardrock (Feuer und Blitz), Industrial (Maschinenhalle), Klanggarten, Tiefsee, Kaleidoskop, Tinte und Papier, Umlaufbahnen, Nordlicht, Papiertheater, Schallplatte, Pixel-Held, Murmelbahn, Kirchenfenster, Feuerwerk und Klanggebirge.
+- Alle folgen den echten Noten und Schlägen des Songs, lassen sich in jeder Farbwelt zeigen und verzichten auf vollflächiges Blitzen.
+- Das Mausrad blättert durch die Reihe der Stile.
+
 ## Visualizer, erste Etappe
 
 - **Neuer Reiter „Visualizer“** ganz rechts (Strg+8): zeigt die gerade gespielte Musik als bewegtes Bild im Format 16:9.

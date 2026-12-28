@@ -20,6 +20,13 @@ public partial class VisualizerView : UserControl
                 _source?.ShowFullScreenCommand.Execute(null);
             }
         };
+
+        // Die Stile stehen in einer Reihe: Das Mausrad blättert sie waagerecht.
+        StyleStrip.PreviewMouseWheel += (_, wheelEventArguments) =>
+        {
+            StyleStrip.ScrollToHorizontalOffset(StyleStrip.HorizontalOffset - wheelEventArguments.Delta);
+            wheelEventArguments.Handled = true;
+        };
         DataContextChanged += (_, changeArguments) => attach(changeArguments.NewValue as VisualizerViewModel);
     }
 

@@ -22518,6 +22518,108 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_city" xml:space="preserve">
     <value>Häuser sind Frequenzen, die Sonne pumpt mit dem Bass, die Straße läuft im Takt.</value>
   </data>
+  <data name="Visualizer_Style_techno" xml:space="preserve">
+    <value>Techno</value>
+  </data>
+  <data name="Visualizer_StyleInfo_techno" xml:space="preserve">
+    <value>Laserhalle: Die Leuchtwand wechselt alle vier Takte ihr Muster, die Laser rasten im Takt weiter, die Menge tanzt.</value>
+  </data>
+  <data name="Visualizer_Style_rock" xml:space="preserve">
+    <value>Rock</value>
+  </data>
+  <data name="Visualizer_StyleInfo_rock" xml:space="preserve">
+    <value>Verstärkerwand mit glühenden Röhren. Jede Note leuchtet auf ihrer Saite und ihrem Bund und lässt die Saite schwingen.</value>
+  </data>
+  <data name="Visualizer_Style_hardrock" xml:space="preserve">
+    <value>Hardrock</value>
+  </data>
+  <data name="Visualizer_StyleInfo_hardrock" xml:space="preserve">
+    <value>Feuer und Blitz: Flammen folgen den Frequenzen, die Snare schlägt als Blitz ein, die Melodie sprüht Funken.</value>
+  </data>
+  <data name="Visualizer_Style_industrial" xml:space="preserve">
+    <value>Industrial</value>
+  </data>
+  <data name="Visualizer_StyleInfo_industrial" xml:space="preserve">
+    <value>Maschinenhalle: Zahnräder rücken im Takt, die Presse schmiedet auf jeden Bassschlag, die Snare lässt Dampf ab.</value>
+  </data>
+  <data name="Visualizer_Style_garden" xml:space="preserve">
+    <value>Klanggarten</value>
+  </data>
+  <data name="Visualizer_StyleInfo_garden" xml:space="preserve">
+    <value>Jede Note pflanzt eine Blume. Hohe Töne wachsen hoch, jede Spur hat ihre eigene Blüte.</value>
+  </data>
+  <data name="Visualizer_Style_deepsea" xml:space="preserve">
+    <value>Tiefsee</value>
+  </data>
+  <data name="Visualizer_StyleInfo_deepsea" xml:space="preserve">
+    <value>Jede Spur ist eine Leuchtqualle, die mit ihren Noten schwimmt. Die Snare schickt Luftblasen nach oben.</value>
+  </data>
+  <data name="Visualizer_Style_kaleidoscope" xml:space="preserve">
+    <value>Kaleidoskop</value>
+  </data>
+  <data name="Visualizer_StyleInfo_kaleidoscope" xml:space="preserve">
+    <value>Glasscherben in zwölf gespiegelten Segmenten. Jede Scherbe folgt einer Frequenz.</value>
+  </data>
+  <data name="Visualizer_Style_ink" xml:space="preserve">
+    <value>Tinte und Papier</value>
+  </data>
+  <data name="Visualizer_StyleInfo_ink" xml:space="preserve">
+    <value>Noten tropfen als Aquarellfarbe auf Papier und laufen ineinander. Der Pinselstrich ist die Wellenform.</value>
+  </data>
+  <data name="Visualizer_Style_orbits" xml:space="preserve">
+    <value>Umlaufbahnen</value>
+  </data>
+  <data name="Visualizer_StyleInfo_orbits" xml:space="preserve">
+    <value>Jede Spur ist ein Planet. Seine Noten liegen auf der Bahn und leuchten auf, wenn er sie erreicht.</value>
+  </data>
+  <data name="Visualizer_Style_aurora" xml:space="preserve">
+    <value>Nordlicht</value>
+  </data>
+  <data name="Visualizer_StyleInfo_aurora" xml:space="preserve">
+    <value>Lichtvorhänge aus dem Spektrum über Bergen und einem See. Die Melodie fällt als Sternschnuppen.</value>
+  </data>
+  <data name="Visualizer_Style_paper" xml:space="preserve">
+    <value>Papiertheater</value>
+  </data>
+  <data name="Visualizer_StyleInfo_paper" xml:space="preserve">
+    <value>Ausgeschnittene Hügel wiegen sich im Klang, Häuser und Bäume hüpfen im Takt. Spielt eine Spur, brennt in ihrem Haus Licht.</value>
+  </data>
+  <data name="Visualizer_Style_record" xml:space="preserve">
+    <value>Schallplatte</value>
+  </data>
+  <data name="Visualizer_StyleInfo_record" xml:space="preserve">
+    <value>Der Songtitel steht auf dem Etikett, das Spektrum schlägt aus der Rille, der Tonarm zeigt die Songposition.</value>
+  </data>
+  <data name="Visualizer_Style_pixel" xml:space="preserve">
+    <value>Pixel-Held</value>
+  </data>
+  <data name="Visualizer_StyleInfo_pixel" xml:space="preserve">
+    <value>Ein Videospiel, das der Song spielt: Der kleine Roboter springt die Melodie entlang und sammelt ihre Noten ein.</value>
+  </data>
+  <data name="Visualizer_Style_marbles" xml:space="preserve">
+    <value>Murmelbahn</value>
+  </data>
+  <data name="Visualizer_StyleInfo_marbles" xml:space="preserve">
+    <value>Jede Note ist eine Murmel, die genau auf den Ton ihren Klangstab trifft. Bass und Snare schlagen die Trommeln.</value>
+  </data>
+  <data name="Visualizer_Style_glass" xml:space="preserve">
+    <value>Kirchenfenster</value>
+  </data>
+  <data name="Visualizer_StyleInfo_glass" xml:space="preserve">
+    <value>Eine Fensterrose aus Buntglas: Jede Note lässt ihre Scheibe leuchten und wirft farbiges Licht in den Raum.</value>
+  </data>
+  <data name="Visualizer_Style_fireworks" xml:space="preserve">
+    <value>Feuerwerk</value>
+  </data>
+  <data name="Visualizer_StyleInfo_fireworks" xml:space="preserve">
+    <value>Snare, erster Schlag und Melodie zünden Raketen, die genau auf dem Ton aufgehen und sich im Wasser spiegeln.</value>
+  </data>
+  <data name="Visualizer_Style_ridges" xml:space="preserve">
+    <value>Klanggebirge</value>
+  </data>
+  <data name="Visualizer_StyleInfo_ridges" xml:space="preserve">
+    <value>Das Spektrum der letzten Sekunden zieht als Gebirge aus Lichtlinien in die Ferne.</value>
+  </data>
   <data name="Visualizer_Style_poster" xml:space="preserve">
     <value>Schriftplakat</value>
   </data>

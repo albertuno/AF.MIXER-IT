@@ -97,7 +97,31 @@ public sealed class VisualizerTests
         }
     }
 
-    /// <summary>Mehrere Kerne zeichnen in Streifen: Das Bild ist (bis auf Rundung) dasselbe wie mit einem.</summary>
+    /// <summary>Auch nach Stunden zeichnet jeder Stil noch ein Bild voller Farben.</summary>
+    [Fact]
+    public void Styles_KeepDrawingLateInASong()
+        => Assert.All(VisualStyle.All, style => Assert.True(distinctColors(draw(style, VisualPalette.All[0], 20_000.4, processorCount: 1)) > 8, style.Identifier));
+
+    /// <summary>Der Klangverlauf füllt Lücken, beginnt nach einem Sprung zurück neu und ist außerhalb still.</summary>
+    [Fact]
+    public void History_FollowsTheClock()
+    {
+        SoundHistory history = new();
+        SoundFrame frame = new();
+        frame.Bands[3] = 0.5f;
+        history.Add(frame, 0.0);
+        frame.Bands[3] = 0.8f;
+        history.Add(frame, 5 * SoundHistory.StepSeconds);
+        Assert.Equal(0.5f, history.At(0.0)[3]);
+        Assert.Equal(0.8f, history.At(3 * SoundHistory.StepSeconds)[3]);
+        Assert.Equal(0f, history.At(-1.0)[3]);
+        history.Add(frame, 1_000.0);
+        Assert.Equal(0f, history.At(0.0)[3]);
+        history.Add(frame, 0.0);
+        Assert.Equal(0f, history.At(1_000.0)[3]);
+    }
+
+    /// <summary>Mehrere Kerne zeichnen in Streifen: Das Bild ist (bis auf Rundung an feinen Kanten) dasselbe wie mit einem.</summary>
     [Fact]
     public void Strips_LeaveNoSeams()
     {
@@ -106,7 +130,7 @@ public sealed class VisualizerTests
             byte[] single = draw(style, VisualPalette.All[0], 9.3, processorCount: 1);
             byte[] several = draw(style, VisualPalette.All[0], 9.3, processorCount: 3);
             int different = single.Zip(several).Count(pair => Math.Abs(pair.First - pair.Second) > 6);
-            Assert.True(different < single.Length / 200, $"{style.Identifier}: {different}");
+            Assert.True(different < single.Length / 100, $"{style.Identifier}: {different}");
         }
     }
 

@@ -2321,3 +2321,11 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 225.6 Doppelklick auf das Bild: Vollbild auf demselben Bildschirm. Leertaste startet und stoppt, der Mauszeiger verschwindet, Esc schließt.
 - [ ] 225.7 Einstellungen → Diagnose-Protokoll einschalten, Visualizer öffnen: Im Protokoll steht „visualizer: OpenGL, …“ mit dem Namen der Grafikkarte.
 - [ ] 225.8 Mixer-Fenster abdocken, verschieben, schließen: verhält sich wie vorher.
+
+## 226. Visualizer: 20 Stile
+
+- [ ] 226.1 Alle 20 Stile bei laufendem Song durchklicken: Jeder bewegt sich flüssig mit der Musik, der Ton bleibt ohne Aussetzer. Das Mausrad blättert durch die Reihe.
+- [ ] 226.2 „Rock“: Eine Melodie leuchtet auf den richtigen Saiten und Bünden. „Murmelbahn“: Die Murmeln treffen ihren Klangstab genau, wenn der Ton zu hören ist.
+- [ ] 226.3 „Industrial“: Die Presse schlägt auf jeden Bassschlag zu. „Hardrock“: Jeder Snare-Schlag ist ein Blitz.
+- [ ] 226.4 „Schallplatte“ und „Schriftplakat“ zeigen den Songtitel.
+- [ ] 226.5 Wiedergabe anhalten: Das Bild kommt nach wenigen Sekunden zur Ruhe.

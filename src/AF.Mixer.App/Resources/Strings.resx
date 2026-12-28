@@ -22517,6 +22517,108 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_StyleInfo_city" xml:space="preserve">
     <value>The buildings are frequencies, the sun pumps with the bass, the road moves in time.</value>
   </data>
+  <data name="Visualizer_Style_techno" xml:space="preserve">
+    <value>Techno</value>
+  </data>
+  <data name="Visualizer_StyleInfo_techno" xml:space="preserve">
+    <value>Laser hall: the light wall changes its pattern every four bars, the lasers step in time, the crowd dances.</value>
+  </data>
+  <data name="Visualizer_Style_rock" xml:space="preserve">
+    <value>Rock</value>
+  </data>
+  <data name="Visualizer_StyleInfo_rock" xml:space="preserve">
+    <value>A wall of amps with glowing tubes. Every note lights up on its string and fret and makes the string vibrate.</value>
+  </data>
+  <data name="Visualizer_Style_hardrock" xml:space="preserve">
+    <value>Hard rock</value>
+  </data>
+  <data name="Visualizer_StyleInfo_hardrock" xml:space="preserve">
+    <value>Fire and lightning: flames follow the frequencies, the snare strikes as lightning, the melody throws sparks.</value>
+  </data>
+  <data name="Visualizer_Style_industrial" xml:space="preserve">
+    <value>Industrial</value>
+  </data>
+  <data name="Visualizer_StyleInfo_industrial" xml:space="preserve">
+    <value>Machine hall: gears turn in time, the press forges on every kick, the snare lets off steam.</value>
+  </data>
+  <data name="Visualizer_Style_garden" xml:space="preserve">
+    <value>Sound garden</value>
+  </data>
+  <data name="Visualizer_StyleInfo_garden" xml:space="preserve">
+    <value>Every note plants a flower. High notes grow tall, each track has its own blossom.</value>
+  </data>
+  <data name="Visualizer_Style_deepsea" xml:space="preserve">
+    <value>Deep sea</value>
+  </data>
+  <data name="Visualizer_StyleInfo_deepsea" xml:space="preserve">
+    <value>Every track is a glowing jellyfish swimming with its notes. The snare sends bubbles upwards.</value>
+  </data>
+  <data name="Visualizer_Style_kaleidoscope" xml:space="preserve">
+    <value>Kaleidoscope</value>
+  </data>
+  <data name="Visualizer_StyleInfo_kaleidoscope" xml:space="preserve">
+    <value>Shards of glass in twelve mirrored segments. Each shard follows a frequency.</value>
+  </data>
+  <data name="Visualizer_Style_ink" xml:space="preserve">
+    <value>Ink and paper</value>
+  </data>
+  <data name="Visualizer_StyleInfo_ink" xml:space="preserve">
+    <value>Notes drip onto paper as watercolour and run into each other. The brush stroke is the waveform.</value>
+  </data>
+  <data name="Visualizer_Style_orbits" xml:space="preserve">
+    <value>Orbits</value>
+  </data>
+  <data name="Visualizer_StyleInfo_orbits" xml:space="preserve">
+    <value>Every track is a planet. Its notes lie on the orbit and light up when the planet reaches them.</value>
+  </data>
+  <data name="Visualizer_Style_aurora" xml:space="preserve">
+    <value>Northern lights</value>
+  </data>
+  <data name="Visualizer_StyleInfo_aurora" xml:space="preserve">
+    <value>Curtains of light from the spectrum above mountains and a lake. The melody falls as shooting stars.</value>
+  </data>
+  <data name="Visualizer_Style_paper" xml:space="preserve">
+    <value>Paper theatre</value>
+  </data>
+  <data name="Visualizer_StyleInfo_paper" xml:space="preserve">
+    <value>Cut-out hills sway with the sound, houses and trees hop in time. When a track plays, the light is on in its house.</value>
+  </data>
+  <data name="Visualizer_Style_record" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="Visualizer_StyleInfo_record" xml:space="preserve">
+    <value>The song title is on the label, the spectrum bursts from the groove, the tone arm shows the song position.</value>
+  </data>
+  <data name="Visualizer_Style_pixel" xml:space="preserve">
+    <value>Pixel hero</value>
+  </data>
+  <data name="Visualizer_StyleInfo_pixel" xml:space="preserve">
+    <value>A video game played by the song: the little robot jumps along the melody and collects its notes.</value>
+  </data>
+  <data name="Visualizer_Style_marbles" xml:space="preserve">
+    <value>Marble run</value>
+  </data>
+  <data name="Visualizer_StyleInfo_marbles" xml:space="preserve">
+    <value>Every note is a marble that hits its chime bar exactly on time. Kick and snare play the drums.</value>
+  </data>
+  <data name="Visualizer_Style_glass" xml:space="preserve">
+    <value>Stained glass</value>
+  </data>
+  <data name="Visualizer_StyleInfo_glass" xml:space="preserve">
+    <value>A rose window: every note lights up its pane and throws coloured light into the room.</value>
+  </data>
+  <data name="Visualizer_Style_fireworks" xml:space="preserve">
+    <value>Fireworks</value>
+  </data>
+  <data name="Visualizer_StyleInfo_fireworks" xml:space="preserve">
+    <value>Snare, downbeat and melody launch rockets that burst exactly on time and are mirrored in the water.</value>
+  </data>
+  <data name="Visualizer_Style_ridges" xml:space="preserve">
+    <value>Sound ridges</value>
+  </data>
+  <data name="Visualizer_StyleInfo_ridges" xml:space="preserve">
+    <value>The spectrum of the last seconds drifts into the distance as mountains made of lines of light.</value>
+  </data>
   <data name="Visualizer_Style_poster" xml:space="preserve">
     <value>Type poster</value>
   </data>

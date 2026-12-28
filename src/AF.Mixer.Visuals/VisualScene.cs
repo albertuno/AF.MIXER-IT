@@ -21,6 +21,9 @@ public sealed class VisualScene
     /// <summary>Klang des Augenblicks.</summary>
     public SoundFrame Sound { get; } = new();
 
+    /// <summary>Klang der letzten Sekunden.</summary>
+    public SoundHistory History { get; set; } = new();
+
     /// <summary>Farben.</summary>
     public VisualColors Colors { get; set; } = VisualColors.Parse("#000000", "#000000", "#ffffff");
 

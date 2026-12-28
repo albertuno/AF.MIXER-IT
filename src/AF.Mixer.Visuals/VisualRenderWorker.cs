@@ -57,6 +57,9 @@ public sealed class VisualRenderWorker : IDisposable
     private const double MaximumProcessorPauseMilliseconds = 60.0;
     private const int MaximumFailures = 3;
 
+    // So lange bewegt sich das Bild nach dem letzten Ton noch (der Klangverlauf läuft aus).
+    private const double SettleSeconds = 4.5;
+
     private readonly AutoResetEvent _wakeUp = new(false);
     private readonly Thread _thread;
     private readonly bool _usesGraphicsCard;
@@ -134,6 +137,8 @@ public sealed class VisualRenderWorker : IDisposable
         DiagnosticsLog.Write("visualizer: " + surface.Description);
         SoundAnalyzer analyzer = new();
         VisualScene scene = new();
+        double clock = 0.0;
+        double silentSeconds = SettleSeconds;
         PictureKey previous = default;
         long previousMeasurement = Stopwatch.GetTimestamp();
         while (!_isDisposed)
@@ -151,11 +156,16 @@ public sealed class VisualRenderWorker : IDisposable
 
             long start = Stopwatch.GetTimestamp();
             int audible = Math.Clamp(Request.Samples.Length - Request.InaudibleSampleCount, SoundAnalyzer.SampleCount, Request.Samples.Length);
-            analyzer.Measure(Request.Samples.AsSpan(audible - SoundAnalyzer.SampleCount, SoundAnalyzer.SampleCount), Request.SampleRate, Stopwatch.GetElapsedTime(previousMeasurement, start).TotalSeconds);
+            double elapsedSeconds = Math.Min(0.25, Stopwatch.GetElapsedTime(previousMeasurement, start).TotalSeconds);
+            analyzer.Measure(Request.Samples.AsSpan(audible - SoundAnalyzer.SampleCount, SoundAnalyzer.SampleCount), Request.SampleRate, elapsedSeconds);
+            clock += elapsedSeconds;
+            scene.History.Add(analyzer.Frame, clock);
+            silentSeconds = analyzer.Frame.IsSilent ? silentSeconds + elapsedSeconds : 0.0;
             previousMeasurement = start;
             (int width, int height) = pictureSize(surface.IsOnGraphicsCard);
             PictureKey key = new(Request.Song, Request.Time, Request.Title, Request.Style, Request.Palette, Request.Strength, width, height);
-            bool isUnchanged = key == previous && analyzer.Frame.IsSilent;
+            bool isSettled = silentSeconds >= SettleSeconds;
+            bool isUnchanged = key == previous && isSettled;
             if (!isUnchanged)
             {
                 if (_pixels.Length < width * height * 4)
@@ -165,7 +175,7 @@ public sealed class VisualRenderWorker : IDisposable
 
                 Fill(scene, Request, analyzer.Frame);
                 bool isDrawn = surface.Render(Request.Style, scene, width, height, _pixels);
-                previous = analyzer.Frame.IsSilent && isDrawn ? key : default;
+                previous = isSettled && isDrawn ? key : default;
                 FrameWidth = width;
                 FrameHeight = height;
                 isUnchanged = !isDrawn;

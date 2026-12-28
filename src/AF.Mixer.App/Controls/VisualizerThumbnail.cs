@@ -19,6 +19,9 @@ public sealed class VisualizerThumbnail : FrameworkElement
     private const int PixelWidth = 320;
     private const int PixelHeight = 180;
 
+    // Nur ein Bild zur Zeit: Beim ersten Öffnen stehen viele an, und die Musik hat Vorrang.
+    private static readonly SemaphoreSlim s_drawingTurn = new(1);
+
     private static readonly Dictionary<(string Style, string Palette), Task<byte[]>> s_pictures = [];
 
     private BitmapSource? _picture;
@@ -52,6 +55,19 @@ public sealed class VisualizerThumbnail : FrameworkElement
         }
     }
 
+    private static async Task<byte[]> drawAsync(VisualStyle style, VisualPalette palette)
+    {
+        await s_drawingTurn.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            return VisualSamples.CreateThumbnail(style, palette, PixelWidth, PixelHeight);
+        }
+        finally
+        {
+            s_drawingTurn.Release();
+        }
+    }
+
     private async void request()
     {
         if (!IsVisible || VisualStyleSource is not VisualStyle style || Palette is not VisualPalette palette)
@@ -61,7 +77,7 @@ public sealed class VisualizerThumbnail : FrameworkElement
 
         if (!s_pictures.TryGetValue((style.Identifier, palette.Identifier), out Task<byte[]>? drawing))
         {
-            drawing = Task.Run(() => VisualSamples.CreateThumbnail(style, palette, PixelWidth, PixelHeight));
+            drawing = Task.Run(() => drawAsync(style, palette));
             s_pictures[(style.Identifier, palette.Identifier)] = drawing;
         }
 
