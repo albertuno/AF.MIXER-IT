@@ -2300,3 +2300,13 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 223.2 „Laden“ öffnet das Setup im Browser, „Auf GitHub ansehen“ die Seite der Version.
 - [ ] 223.3 „Hilfe → Nach Updates suchen …“ mit der neuesten Version meldet „Du hast die neueste Version“, ohne Internet „nicht erreichbar“.
 - [ ] 223.4 Schalter aus (Karte oder Einstellungen): Beim nächsten Start wird nicht gesucht.
+
+## 224. Anspielen im Browser, WaveShell
+
+- [ ] 224.1 Browser: Zehn Instrumente und zehn Loops nacheinander anspielen. Die Taste zeigt jedes Mal Stop, bis der Klang endet oder gestoppt wird.
+- [ ] 224.2 Nicht stoppen: Instrument und Loop enden nach drei Durchläufen, die Taste zeigt danach Play.
+- [ ] 224.3 Loop anspielen, während der Song läuft: Er liegt im Takt, der angefangene Durchlauf zählt nicht mit.
+- [ ] 224.4 Einstellungen → Plugins neu prüfen, mit WaveShell: Die Anzeige zählt die Plugins der Datei hoch, am Ende stehen alle im Browser. Andere Plugins sind schon vorher da.
+- [ ] 224.5 Ein Waves-Plugin auf eine Spur legen: „lädt …“, dann läuft es, die eigene Oberfläche öffnet sich.
+- [ ] 224.6 Plugin entfernen, während es noch lädt: AF.MIXER bleibt nicht stehen.
+- [ ] 224.7 Projekt mit mehreren Waves-Plugins speichern, schließen, öffnen: Alle laden mit ihren Einstellungen.

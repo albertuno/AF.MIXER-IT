@@ -3742,7 +3742,10 @@
     <value>Crashed while loading (sandbox protected AF.MIXER).</value>
   </data>
   <data name="PluginProblem_timeout" xml:space="preserve">
-    <value>Did not respond within 30 seconds.</value>
+    <value>Did not respond.</value>
+  </data>
+  <data name="PluginProblem_partial" xml:space="preserve">
+    <value>Some plug-ins in this file could not be loaded:</value>
   </data>
   <data name="PluginProblem_failed" xml:space="preserve">
     <value>Not a usable plug-in or missing files.</value>
