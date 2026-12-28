@@ -22683,6 +22683,54 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_disc" xml:space="preserve">
     <value>Eine schillernde Scheibe schwebt über Wasser, Tore aus Licht ziehen heran. Die Noten liegen als Spuren darauf, der Laser liest sie genau auf ihrem Ton.</value>
   </data>
+  <data name="Visualizer_Style_spectrum" xml:space="preserve">
+    <value>Spektrum</value>
+  </data>
+  <data name="Visualizer_StyleInfo_spectrum" xml:space="preserve">
+    <value>Eine Säule je Frequenzbereich. Die Spitzenwerte bleiben kurz stehen und fallen dann langsam.</value>
+  </data>
+  <data name="Visualizer_Style_waveband" xml:space="preserve">
+    <value>Wellenband</value>
+  </data>
+  <data name="Visualizer_StyleInfo_waveband" xml:space="preserve">
+    <value>Eine Kurve aus sieben Schwingungen, je eine für einen Frequenzbereich. Die Augenblicke davor laufen als feine Linien nach.</value>
+  </data>
+  <data name="Visualizer_Style_ring" xml:space="preserve">
+    <value>Ringspektrum</value>
+  </data>
+  <data name="Visualizer_StyleInfo_ring" xml:space="preserve">
+    <value>Das Spektrum als Kranz: unten der Bass, oben die Höhen, innen die Wellenform.</value>
+  </data>
+  <data name="Visualizer_Style_columns" xml:space="preserve">
+    <value>Säulenfeld</value>
+  </data>
+  <data name="Visualizer_StyleInfo_columns" xml:space="preserve">
+    <value>Das Spektrum der letzten Augenblicke als Feld im Raum. Vorn steht die Gegenwart, nach hinten zieht die Vergangenheit.</value>
+  </data>
+  <data name="Visualizer_Style_curve" xml:space="preserve">
+    <value>Klangkurve</value>
+  </data>
+  <data name="Visualizer_StyleInfo_curve" xml:space="preserve">
+    <value>Eine geschlossene Kurve: Der Bass bestimmt die Größe, die Mitten legen Schleifen hinein, die Höhen feine Wellen.</value>
+  </data>
+  <data name="Visualizer_Style_chords" xml:space="preserve">
+    <value>Akkordkreis</value>
+  </data>
+  <data name="Visualizer_StyleInfo_chords" xml:space="preserve">
+    <value>Die zwölf Töne im Quintenkreis. Klingende Töne leuchten, Akkorde werden zu Flächen.</value>
+  </data>
+  <data name="Visualizer_Style_sphere" xml:space="preserve">
+    <value>Klangkugel</value>
+  </data>
+  <data name="Visualizer_StyleInfo_sphere" xml:space="preserve">
+    <value>Eine Kugel aus Linien: Der Bass bewegt den Äquator, die Höhen die Pole.</value>
+  </data>
+  <data name="Visualizer_Style_voices" xml:space="preserve">
+    <value>Stimmenlinien</value>
+  </data>
+  <data name="Visualizer_StyleInfo_voices" xml:space="preserve">
+    <value>Jede Spur ist eine Kurve durch ihre Noten und zieht an der Abspiellinie vorbei. Aufnahmen zeigen stattdessen Bass, Mitten und Höhen.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>
@@ -22805,6 +22853,30 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   </data>
   <data name="Visualizer_Palette_forest" xml:space="preserve">
     <value>Wald</value>
+  </data>
+  <data name="Visualizer_Palette_mono" xml:space="preserve">
+    <value>Schwarz-Weiß</value>
+  </data>
+  <data name="Visualizer_Palette_arctic" xml:space="preserve">
+    <value>Arktis</value>
+  </data>
+  <data name="Visualizer_Palette_copper" xml:space="preserve">
+    <value>Kupfer</value>
+  </data>
+  <data name="Visualizer_Palette_lavender" xml:space="preserve">
+    <value>Lavendel</value>
+  </data>
+  <data name="Visualizer_Palette_emerald" xml:space="preserve">
+    <value>Smaragd</value>
+  </data>
+  <data name="Visualizer_Palette_amber" xml:space="preserve">
+    <value>Mitternacht und Bernstein</value>
+  </data>
+  <data name="Visualizer_Palette_bordeaux" xml:space="preserve">
+    <value>Bordeaux</value>
+  </data>
+  <data name="Visualizer_Palette_pastel" xml:space="preserve">
+    <value>Pastell</value>
   </data>
   <data name="Visualizer_Palette_gold" xml:space="preserve">
     <value>Schwarz und Gold</value>

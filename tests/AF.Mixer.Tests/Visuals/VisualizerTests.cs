@@ -92,7 +92,23 @@ public sealed class VisualizerTests
                 byte[] picture = draw(style, palette, 9.3, processorCount: 1);
                 Assert.True(distinctColors(picture) > 8, style.Identifier + "/" + palette.Identifier);
                 Assert.Equal(picture, draw(style, palette, 9.3, processorCount: 1));
-                Assert.NotEqual(picture, draw(style, palette, 12.05, processorCount: 1));
+
+                // Manche Stile folgen nur dem Klang: Zur anderen Zeit gehört deshalb auch eine andere Lautstärke.
+                Assert.NotEqual(picture, draw(style, palette, 12.05, processorCount: 1, loudness: 0.5f));
+            }
+        }
+    }
+
+    /// <summary>Die Farbwelt „Schwarz-Weiß“ bleibt in den sachlichen Stilen frei von Farbe.</summary>
+    [Fact]
+    public void BlackAndWhite_HasNoColour()
+    {
+        foreach (VisualStyle style in VisualStyle.All.OfType<AF.Mixer.Visuals.Styles.Graphs.GraphStyle>())
+        {
+            byte[] picture = draw(style, VisualPalette.Find("mono"), 9.3, processorCount: 1);
+            for (int pixel = 0; pixel < picture.Length; pixel += 4)
+            {
+                Assert.True(Math.Abs(picture[pixel] - picture[pixel + 1]) <= 1 && Math.Abs(picture[pixel + 1] - picture[pixel + 2]) <= 1, style.Identifier);
             }
         }
     }
@@ -297,11 +313,17 @@ public sealed class VisualizerTests
         return definition;
     }
 
-    private static byte[] draw(VisualStyle style, VisualPalette palette, double time, int processorCount)
+    private static byte[] draw(VisualStyle style, VisualPalette palette, double time, int processorCount, float loudness = 1f)
     {
         byte[] pixels = new byte[PictureWidth * PictureHeight * 4];
         using VisualSurface surface = new(usesGraphicsCard: false, processorCount);
-        Assert.True(surface.Render(style, VisualSamples.CreateScene(style, palette, time), PictureWidth, PictureHeight, pixels));
+        VisualScene scene = VisualSamples.CreateScene(style, palette, time);
+        for (int band = 0; band < SoundFrame.BandCount; band++)
+        {
+            scene.Sound.Bands[band] *= loudness;
+        }
+
+        Assert.True(surface.Render(style, scene, PictureWidth, PictureHeight, pixels));
         return pixels;
     }
 

@@ -22682,6 +22682,54 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_StyleInfo_disc" xml:space="preserve">
     <value>An iridescent disc floats above water while gates of light rush in. The notes lie on it as tracks, and the laser reads them exactly on time.</value>
   </data>
+  <data name="Visualizer_Style_spectrum" xml:space="preserve">
+    <value>Spectrum</value>
+  </data>
+  <data name="Visualizer_StyleInfo_spectrum" xml:space="preserve">
+    <value>One column per frequency range. The peaks hold for a moment and then fall slowly.</value>
+  </data>
+  <data name="Visualizer_Style_waveband" xml:space="preserve">
+    <value>Wave band</value>
+  </data>
+  <data name="Visualizer_StyleInfo_waveband" xml:space="preserve">
+    <value>A curve made of seven waves, one per frequency range. The moments before follow as fine lines.</value>
+  </data>
+  <data name="Visualizer_Style_ring" xml:space="preserve">
+    <value>Ring spectrum</value>
+  </data>
+  <data name="Visualizer_StyleInfo_ring" xml:space="preserve">
+    <value>The spectrum as a ring: bass at the bottom, treble at the top, the waveform inside.</value>
+  </data>
+  <data name="Visualizer_Style_columns" xml:space="preserve">
+    <value>Column field</value>
+  </data>
+  <data name="Visualizer_StyleInfo_columns" xml:space="preserve">
+    <value>The spectrum of the last moments as a field in space. The present is in front, the past moves back.</value>
+  </data>
+  <data name="Visualizer_Style_curve" xml:space="preserve">
+    <value>Sound curve</value>
+  </data>
+  <data name="Visualizer_StyleInfo_curve" xml:space="preserve">
+    <value>A closed curve: the bass sets its size, the mids add loops, the treble fine waves.</value>
+  </data>
+  <data name="Visualizer_Style_chords" xml:space="preserve">
+    <value>Chord circle</value>
+  </data>
+  <data name="Visualizer_StyleInfo_chords" xml:space="preserve">
+    <value>The twelve notes in the circle of fifths. Sounding notes light up, chords become shapes.</value>
+  </data>
+  <data name="Visualizer_Style_sphere" xml:space="preserve">
+    <value>Sound sphere</value>
+  </data>
+  <data name="Visualizer_StyleInfo_sphere" xml:space="preserve">
+    <value>A sphere made of lines: the bass moves the equator, the treble the poles.</value>
+  </data>
+  <data name="Visualizer_Style_voices" xml:space="preserve">
+    <value>Voice lines</value>
+  </data>
+  <data name="Visualizer_StyleInfo_voices" xml:space="preserve">
+    <value>Every track is a curve through its notes and passes the playhead. Recordings show bass, mids and treble instead.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>
@@ -22804,6 +22852,30 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   </data>
   <data name="Visualizer_Palette_forest" xml:space="preserve">
     <value>Forest</value>
+  </data>
+  <data name="Visualizer_Palette_mono" xml:space="preserve">
+    <value>Black and white</value>
+  </data>
+  <data name="Visualizer_Palette_arctic" xml:space="preserve">
+    <value>Arctic</value>
+  </data>
+  <data name="Visualizer_Palette_copper" xml:space="preserve">
+    <value>Copper</value>
+  </data>
+  <data name="Visualizer_Palette_lavender" xml:space="preserve">
+    <value>Lavender</value>
+  </data>
+  <data name="Visualizer_Palette_emerald" xml:space="preserve">
+    <value>Emerald</value>
+  </data>
+  <data name="Visualizer_Palette_amber" xml:space="preserve">
+    <value>Midnight and amber</value>
+  </data>
+  <data name="Visualizer_Palette_bordeaux" xml:space="preserve">
+    <value>Burgundy</value>
+  </data>
+  <data name="Visualizer_Palette_pastel" xml:space="preserve">
+    <value>Pastel</value>
   </data>
   <data name="Visualizer_Palette_gold" xml:space="preserve">
     <value>Black and gold</value>

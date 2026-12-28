@@ -2366,3 +2366,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 231.1 Visualizer → Texte, Browser-Suche und Spurname: „AF.MIXER Marc Quer rmcq“ lässt sich vollständig tippen, auch im abgedockten Visualizer.
 - [ ] 231.2 Ohne Textfeld wirken die Kürzel wie vorher: M stumm, Umschalt+M Solo, R Aufnahme, C Metronom, Leertaste Wiedergabe, Entf löscht.
 - [ ] 231.3 Bedienkarte offen (Klick auf eine Note): Entf, Strg+Z und Leertaste wirken weiterhin.
+
+## 232. Visualizer: sachliche Stile, neue Farbwelten
+
+- [ ] 232.1 Die acht Stile am Ende der Reihe bei laufendem Song durchklicken: Jeder folgt der Musik flüssig, auch bei einem Song nur aus Aufnahmen.
+- [ ] 232.2 „Akkordkreis“: Ein C-Dur-Akkord spannt ein Dreieck zwischen C, G und E auf. „Stimmenlinien“: Die Punkte sitzen an der Abspiellinie, wenn der Ton klingt.
+- [ ] 232.3 Alle 14 Farbwelten mit einem hellen und einem dunklen Stil ansehen. „Schwarz-Weiß“ enthält keine Farbe.

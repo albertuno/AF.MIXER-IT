@@ -1,4 +1,5 @@
 using AF.Mixer.Visuals.Styles;
+using AF.Mixer.Visuals.Styles.Graphs;
 
 namespace AF.Mixer.Visuals;
 
@@ -27,6 +28,8 @@ public abstract class VisualStyle
         new SoundGardenStyle(), new DeepSeaStyle(), new KaleidoscopeStyle(), new InkStyle(), new OrbitsStyle(), new AuroraStyle(),
         new PaperStyle(), new RecordStyle(), new PixelHeroStyle(), new MarblesStyle(), new StainedGlassStyle(), new FireworksStyle(),
         new SoundRidgesStyle(), new TypePosterStyle(),
+        new SpectrumStyle(), new WaveBandStyle(), new RingSpectrumStyle(), new ColumnFieldStyle(),
+        new SoundCurveStyle(), new ChordCircleStyle(), new SoundSphereStyle(), new VoiceLinesStyle(),
     ];
 
     /// <summary>Stil zu einer Kennung (unbekannt: der erste).</summary>
