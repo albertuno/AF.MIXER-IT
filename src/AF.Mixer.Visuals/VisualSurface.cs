@@ -34,7 +34,7 @@ public sealed class VisualSurface : IDisposable
         _painters = new VisualPainter[painterCount];
         for (int index = 0; index < painterCount; index++)
         {
-            _painters[index] = new VisualPainter();
+            _painters[index] = new VisualPainter { IsOnGraphicsCard = _openGl is not null };
         }
     }
 

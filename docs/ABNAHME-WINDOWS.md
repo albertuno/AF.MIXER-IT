@@ -2372,3 +2372,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 232.1 Die acht Stile am Ende der Reihe bei laufendem Song durchklicken: Jeder folgt der Musik flüssig, auch bei einem Song nur aus Aufnahmen.
 - [ ] 232.2 „Akkordkreis“: Ein C-Dur-Akkord spannt ein Dreieck zwischen C, G und E auf. „Stimmenlinien“: Die Punkte sitzen an der Abspiellinie, wenn der Ton klingt.
 - [ ] 232.3 Alle 14 Farbwelten mit einem hellen und einem dunklen Stil ansehen. „Schwarz-Weiß“ enthält keine Farbe.
+
+## 233. Visualizer: Androidin
+
+- [ ] 233.1 Stil „Androidin“ bei laufendem Song: Der Kopf steht still, Schleier, Druckwellen und Lichtpunkte folgen der Musik flüssig, auch im Vollbild. Der Ton bleibt ohne Aussetzer.
+- [ ] 233.2 Farbwelten „Ozean“, „Gold“ und „Schwarz-Weiß“: Licht am Kopf und Schleier wechseln die Farbe.
+- [ ] 233.3 Einen Abschnitt als Video exportieren: Das Bild sieht aus wie in der Vorschau, die Ränder des Kopfs sind sauber.

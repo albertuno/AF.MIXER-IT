@@ -20,6 +20,9 @@
     <EmbeddedResource Include="Fonts\Caveat-Bold.ttf" LogicalName="AF.Mixer.Visuals.Fonts.Caveat.ttf" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Android\*.*" LogicalName="AF.Mixer.Visuals.Android.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="AF.Mixer.Tests" />
   </ItemGroup>
 </Project>

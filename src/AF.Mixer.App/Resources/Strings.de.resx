@@ -22731,6 +22731,12 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_voices" xml:space="preserve">
     <value>Jede Spur ist eine Kurve durch ihre Noten und zieht an der Abspiellinie vorbei. Aufnahmen zeigen stattdessen Bass, Mitten und Höhen.</value>
   </data>
+  <data name="Visualizer_Style_android" xml:space="preserve">
+    <value>Androidin</value>
+  </data>
+  <data name="Visualizer_StyleInfo_android" xml:space="preserve">
+    <value>Sie hört mit geschlossenen Augen zu, der Klang liegt in der Luft: Schleier aus Licht wandern vom Kopfhörer durch den Raum, Bassschläge werfen Druckwellen, Noten zerstäuben zu Funken.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

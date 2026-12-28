@@ -113,6 +113,27 @@ public sealed class VisualizerTests
         }
     }
 
+    /// <summary>Der gerenderte Kopf sieht mit und ohne Grafikkarte gleich aus: Shader und Tabellen mischen dasselbe Licht.</summary>
+    [Fact]
+    public void AndroidPortrait_ShaderAndProcessorAgree()
+    {
+        byte[] byTable = drawPortrait(isOnGraphicsCard: false);
+        byte[] byShader = drawPortrait(isOnGraphicsCard: true);
+        Assert.True(distinctColors(byTable) > 500);
+        int different = byTable.Zip(byShader).Count(pair => Math.Abs(pair.First - pair.Second) > 6);
+        Assert.True(different < byTable.Length / 200, different.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+        static byte[] drawPortrait(bool isOnGraphicsCard)
+        {
+            using SkiaSharp.SKBitmap picture = new(new SkiaSharp.SKImageInfo(1_920, 1_080, SkiaSharp.SKColorType.Bgra8888, SkiaSharp.SKAlphaType.Premul));
+            using SkiaSharp.SKCanvas canvas = new(picture);
+            using VisualPainter painter = new() { IsOnGraphicsCard = isOnGraphicsCard };
+            VisualStyle style = VisualStyle.Find("android");
+            painter.Render(canvas, picture.Width, picture.Height, style, VisualSamples.CreateScene(style, VisualPalette.All[0]));
+            return picture.Bytes;
+        }
+    }
+
     /// <summary>Auch nach Stunden zeichnet jeder Stil noch ein Bild voller Farben.</summary>
     [Fact]
     public void Styles_KeepDrawingLateInASong()

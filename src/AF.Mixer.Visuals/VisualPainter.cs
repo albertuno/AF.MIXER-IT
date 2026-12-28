@@ -21,6 +21,9 @@ public sealed class VisualPainter : IDisposable
     /// <summary>Fläche; nur während eines Bildes gesetzt.</summary>
     public SKCanvas Canvas => _canvas ?? throw new InvalidOperationException("Painter has no canvas.");
 
+    /// <summary>True, wenn die Grafikkarte zeichnet.</summary>
+    public bool IsOnGraphicsCard { get; init; }
+
     /// <summary>True: Farben addieren sich wie Licht.</summary>
     public bool IsAdditive
     {
@@ -125,6 +128,18 @@ public sealed class VisualPainter : IDisposable
         fillWith(shader, () => Canvas.DrawRect(left, top, width, height, _paint));
     }
 
+    /// <summary>Bild, eingepasst in ein Rechteck.</summary>
+    public void Picture(SKBitmap picture, SKRect area)
+    {
+        _paint.Color = SKColors.White;
+        _paint.IsAntialias = false;
+        Canvas.DrawBitmap(picture, area, Smooth, _paint);
+        _paint.IsAntialias = true;
+    }
+
+    /// <summary>Rechteck mit einer fertigen Füllung (gemischte Bilder).</summary>
+    public void Fill(SKShader shader, SKRect area) => fillWith(shader, () => Canvas.DrawRect(area, _paint));
+
     /// <summary>Gefüllter Kreis.</summary>
     public void Disc(float centerX, float centerY, float radius, SKColor color)
     {
@@ -218,6 +233,37 @@ public sealed class VisualPainter : IDisposable
         using SKShader shader = SKShader.CreateLinearGradient(new SKPoint(points[0].X, 0f), new SKPoint(points[^1].X, 0f), colors.ToArray(), SKShaderTileMode.Clamp);
         _paint.Shader = shader;
         roundStroke(() => stroke(Fade(SKColors.Black, opacity), thickness, () => Canvas.DrawPath(shape, _paint)));
+        _paint.Shader = null;
+    }
+
+    /// <summary>
+    /// Mehrere weiche Kurven auf einmal, mit Farbverlauf von links nach rechts. Die Punkte liegen Kurve an Kurve; sie
+    /// laufen von rechts nach links und werden als Bögen verbunden.
+    /// </summary>
+    /// <param name="points">Punkte aller Kurven.</param>
+    /// <param name="pointCount">Punkte je Kurve.</param>
+    /// <param name="firstCurve">Erste gezeichnete Kurve.</param>
+    /// <param name="endCurve">Ende (ausschließlich).</param>
+    /// <param name="step">Abstand zur nächsten gezeichneten Kurve.</param>
+    /// <param name="colors">Farben von links nach rechts.</param>
+    /// <param name="opacity">Deckkraft.</param>
+    /// <param name="thickness">Strichstärke.</param>
+    public void Curves(ReadOnlySpan<SKPoint> points, int pointCount, int firstCurve, int endCurve, int step, ReadOnlySpan<SKColor> colors, float opacity, float thickness)
+    {
+        for (int curve = firstCurve; curve < endCurve; curve += step)
+        {
+            ReadOnlySpan<SKPoint> own = points.Slice(curve * pointCount, pointCount);
+            _path.MoveTo(own[0]);
+            for (int point = 1; point < pointCount - 1; point++)
+            {
+                _path.QuadTo(own[point], new SKPoint((own[point].X + own[point + 1].X) / 2f, (own[point].Y + own[point + 1].Y) / 2f));
+            }
+        }
+
+        using SKPath shape = _path.Detach();
+        using SKShader shader = SKShader.CreateLinearGradient(new SKPoint(points[pointCount - 1].X, 0f), new SKPoint(points[0].X, 0f), colors.ToArray(), SKShaderTileMode.Clamp);
+        _paint.Shader = shader;
+        stroke(Fade(SKColors.Black, opacity), thickness, () => Canvas.DrawPath(shape, _paint));
         _paint.Shader = null;
     }
 

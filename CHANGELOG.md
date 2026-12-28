@@ -2,6 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: Androidin
+
+- **Neuer Stil „Androidin“:** Der fotorealistische Kopf einer Roboterfrau mit Kopfhörern. Sie hört still und mit geschlossenen Augen zu, der Klang liegt in der Luft: Sechs Schleier aus Licht, je Frequenzbereich einer, wandern vom Kopfhörer durch den Raum, Bassschläge werfen Druckwellen, jede Note leuchtet auf und zerstäubt. Der Ring am Kopfhörer zeigt das Spektrum, und das Licht auf ihrem Gesicht folgt der Musik in den Farben der Farbwelt.
+
 ## Visualizer: acht sachliche Stile, acht Farbwelten
 
 - **Acht neue Stile nur aus Linien, Kurven und Flächen,** die die Musik steuert, alle mit Spiegelung: Spektrum, Wellenband, Ringspektrum, Säulenfeld, Klangkurve, Akkordkreis, Klangkugel und Stimmenlinien.
