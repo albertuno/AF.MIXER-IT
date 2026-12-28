@@ -2384,3 +2384,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 234.1 Stil „Neon-Blaster“ bei laufendem Song: Gerät und Membranen pulsieren auf der Bassdrum, die Skala folgt dem Spektrum, alles läuft flüssig, auch im Vollbild. Der Ton bleibt ohne Aussetzer.
 - [ ] 234.2 Der Neonschein ist weich, ohne Streifen oder Kanten, auch im exportierten Video.
 - [ ] 234.3 Einige Farbwelten durchklicken: Röhren und Klang wechseln die Farbe.
+
+## 235. Visualizer: Neon-Racer
+
+- [ ] 235.1 Stil „Neon-Racer“ bei laufendem Song: Noten erreichen den Bug genau auf ihrem Ton, der Wagen durchfährt die Tore auf der Bassdrum. Die Fahrt läuft flüssig, auch im Vollbild, der Ton bleibt ohne Aussetzer.
+- [ ] 235.2 Ein Song nur aus Aufnahmen: Tore kommen im Takt, Häuser und Klangbänder folgen dem Klang.
+- [ ] 235.3 Einige Farbwelten durchklicken: Wagen, Stadt und Straße wechseln die Farbe.

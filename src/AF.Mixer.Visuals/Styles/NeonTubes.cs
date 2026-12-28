@@ -137,7 +137,7 @@ internal sealed class TubeBuilder(TiltedSpace space, SKPathBuilder path)
 /// Leuchtröhren eines Bildes: erst gesammelt, dann gemeinsam gezeichnet. Der Schein aller Röhren entsteht in einem Zug
 /// aus einem weichgezeichneten Abbild, statt für jede einzeln.
 /// </summary>
-internal sealed class NeonTubes(TiltedSpace space) : IDisposable
+internal sealed class NeonTubes(TiltedSpace space = default) : IDisposable
 {
     private readonly List<Tube> _tubes = [];
     private readonly SKPathBuilder _path = new();
@@ -149,7 +149,13 @@ internal sealed class NeonTubes(TiltedSpace space) : IDisposable
     /// <param name="build">Formen.</param>
     public void Add(SKColor color, float power, float thickness, Action<TubeBuilder> build)
     {
-        build(new TubeBuilder(space, _path));
+        AddPath(color, power, thickness, path => build(new TubeBuilder(space, path)));
+    }
+
+    /// <summary>Nimmt Röhren entlang eines fertig ins Bild gerechneten Pfads auf.</summary>
+    public void AddPath(SKColor color, float power, float thickness, Action<SKPathBuilder> build)
+    {
+        build(_path);
         _tubes.Add(new Tube(_path.Detach(), color, power, thickness));
     }
 

@@ -22742,6 +22742,12 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_StyleInfo_blaster" xml:space="preserve">
     <value>An 80s boombox made of bent neon tubes floats in space and pulses with the bass. Sound rings, veils and neon shapes fly out of its speakers.</value>
   </data>
+  <data name="Visualizer_Style_racer" xml:space="preserve">
+    <value>Neon racer</value>
+  </data>
+  <data name="Visualizer_StyleInfo_racer" xml:space="preserve">
+    <value>A sports car made of neon lines races through the city at night. Notes come at it along the road, every bass hit is a gate, and the towers light up with the spectrum.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

@@ -2,6 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: Neon-Racer
+
+- **Neuer Stil „Neon-Racer“:** Ein futuristischer Sportwagen aus Neonlinien rast nachts durch die Stadt, und die Musik kommt ihm entgegen. Jede Note liegt als Licht auf der Straße und zerspringt genau auf ihrem Ton am Bug, jeder Bassschlag ist ein Neontor, durch das er schießt. In den Hochhäusern leuchten so viele Stockwerke, wie ihr Frequenzbereich laut ist, Klangbänder laufen über den Leitplanken. Der Wagen spiegelt sich auf der nassen Straße, die Rücklichter leuchten mit dem Bass.
+
 ## Visualizer: Neon-Blaster
 
 - **Neuer Stil „Neon-Blaster“:** Ein Ghettoblaster der 80er, nur aus gebogenen Neonröhren in grellem Gelb, Grün und Rot, schwebt im Raum und pulsiert mit dem Bass. Die Membranen stoßen beim Schlag nach vorn, die Skala zeigt das Spektrum, die Kassette läuft, Regler und Pegel bewegen sich zur Musik. Aus den Boxen kommen Schallringe, Schleier und Funken, jede Note springt als kleine Neonform heraus.
