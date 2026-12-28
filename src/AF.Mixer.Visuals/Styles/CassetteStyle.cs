@@ -10,12 +10,8 @@ namespace AF.Mixer.Visuals.Styles;
 /// </summary>
 public sealed class CassetteStyle : VisualStyle
 {
-    // Raum: Ursprung in der Mitte der Kassette, Einheiten wie Pixel in dieser Tiefe. Y zeigt nach unten, Z in die Tiefe.
-    private const float Focus = 1_900f;
-    private const float EyeX = 960f;
-    private const float EyeY = 440f;
-    private const float FloorY = 322f;
-
+    private const float Focus = FloatingPose.Focus;
+    private const float FloorY = FloatingPose.FloorY;
     private const float HalfWidth = 390f;
     private const float HalfHeight = 246f;
     private const float HalfDepth = 44f;
@@ -44,7 +40,7 @@ public sealed class CassetteStyle : VisualStyle
         float wallFoot = project(0f, FloorY, 1_300f, isMirrored: false).Y;
         painter.Gradient(0f, 0f, Width, wallFoot, colors.Dark, Mix(colors.Dark, colors.Middle, 0.6f), colors.Middle);
         painter.Rectangle(0f, wallFoot, Width, Height - wallFoot, colors.Dark);
-        Pose pose = Pose.At(scene);
+        FloatingPose pose = FloatingPose.At(scene, height: -34f, depth: 90f);
 
         // Erst alles gespiegelt, darüber der Boden, dann alles noch einmal wirklich.
         drawRoom(painter, scene, pose, isMirrored: true);
@@ -54,13 +50,9 @@ public sealed class CassetteStyle : VisualStyle
         drawDust(painter, scene);
     }
 
-    private static SKPoint project(float x, float y, float z, bool isMirrored)
-    {
-        float scale = Focus / (Focus + z);
-        return new SKPoint(EyeX + (x * scale), EyeY + ((isMirrored ? (2f * FloorY) - y : y) * scale));
-    }
+    private static SKPoint project(float x, float y, float z, bool isMirrored) => FloatingPose.Project(x, y, z, isMirrored);
 
-    private static void drawRoom(VisualPainter painter, VisualScene scene, Pose pose, bool isMirrored)
+    private static void drawRoom(VisualPainter painter, VisualScene scene, FloatingPose pose, bool isMirrored)
     {
         drawNeonWall(painter, scene, isMirrored);
         drawTapeRing(painter, scene, isMirrored, isFront: false);
@@ -159,7 +151,7 @@ public sealed class CassetteStyle : VisualStyle
         return project(sine * RingRadius * 1.12f, 196f + wave + offset + (sine * 26f), -cosine * RingRadius, isMirrored);
     }
 
-    private static void drawCassette(VisualPainter painter, VisualScene scene, Pose pose, bool isMirrored)
+    private static void drawCassette(VisualPainter painter, VisualScene scene, FloatingPose pose, bool isMirrored)
     {
         const int SlabCount = 14;
         VisualColors colors = scene.Colors;
@@ -220,7 +212,7 @@ public sealed class CassetteStyle : VisualStyle
 
     private static void bodyOutline(SKPathBuilder path) => path.AddRoundRect(new SKRect(-HalfWidth, -HalfHeight, HalfWidth, HalfHeight), 24f, 24f);
 
-    private static void drawFace(VisualPainter painter, VisualScene scene, Pose pose)
+    private static void drawFace(VisualPainter painter, VisualScene scene, FloatingPose pose)
     {
         VisualColors colors = scene.Colors;
         painter.Polygon(
@@ -254,7 +246,7 @@ public sealed class CassetteStyle : VisualStyle
         }
     }
 
-    private static void drawWindow(VisualPainter painter, VisualScene scene, Pose pose)
+    private static void drawWindow(VisualPainter painter, VisualScene scene, FloatingPose pose)
     {
         const float WindowHalfWidth = 254f;
         const float WindowHalfHeight = 74f;
@@ -356,7 +348,7 @@ public sealed class CassetteStyle : VisualStyle
     }
 
     // Spiegelungen des Raums auf dem Gehäuse: Lichtbahnen, die beim Drehen über die Fläche wandern.
-    private static void drawGleam(VisualPainter painter, VisualScene scene, Pose pose)
+    private static void drawGleam(VisualPainter painter, VisualScene scene, FloatingPose pose)
     {
         VisualColors colors = scene.Colors;
         SKCanvas canvas = painter.Canvas;
@@ -410,86 +402,5 @@ public sealed class CassetteStyle : VisualStyle
         }
 
         painter.IsAdditive = false;
-    }
-
-    /// <summary>Lage der Kassette im Raum: Mittelpunkt und gedrehte Achsen.</summary>
-    private readonly struct Pose
-    {
-        private readonly (float X, float Y, float Z) _across;
-        private readonly (float X, float Y, float Z) _down;
-        private readonly (float X, float Y, float Z) _inward;
-
-        private Pose(float turn, float nod, float lean, float height, float depth, bool isSideB)
-        {
-            (float turnSine, float turnCosine) = MathF.SinCos(turn);
-            (float nodSine, float nodCosine) = MathF.SinCos(nod);
-            (float leanSine, float leanCosine) = MathF.SinCos(lean);
-            _across = rotate(leanCosine, leanSine, 0f);
-            _down = rotate(-leanSine, leanCosine, 0f);
-            _inward = rotate(0f, 0f, 1f);
-            X = 0f;
-            Y = height;
-            Z = depth;
-            ParallaxX = _inward.X;
-            ParallaxY = _inward.Y;
-            IsSideB = isSideB;
-
-            (float, float, float) rotate(float x, float y, float z)
-            {
-                (float noddedY, float noddedZ) = ((y * nodCosine) - (z * nodSine), (y * nodSine) + (z * nodCosine));
-                return ((x * turnCosine) + (noddedZ * turnSine), noddedY, (noddedZ * turnCosine) - (x * turnSine));
-            }
-        }
-
-        public float X { get; }
-
-        public float Y { get; }
-
-        public float Z { get; }
-
-        /// <summary>Wie weit sich Tieferliegendes seitlich verschiebt.</summary>
-        public float ParallaxX { get; }
-
-        /// <summary>Wie weit sich Tieferliegendes senkrecht verschiebt.</summary>
-        public float ParallaxY { get; }
-
-        /// <summary>Ob die zweite Seite zu sehen ist.</summary>
-        public bool IsSideB { get; }
-
-        public static Pose At(VisualScene scene)
-        {
-            const double SideBeats = 32.0;
-            const double TurnBeats = 4.0;
-            double side = Math.Floor(scene.Beat / SideBeats);
-            float turning = (float)Math.Clamp(((scene.Beat - (side * SideBeats)) - (SideBeats - TurnBeats)) / TurnBeats, 0.0, 1.0);
-            turning = turning * turning * (3f - (2f * turning));
-            float turn = turning * MathF.PI;
-            bool isSideB = (long)side % 2 == 1;
-            if (turning > 0.5f)
-            {
-                turn -= MathF.PI;
-                isSideB = !isSideB;
-            }
-
-            // Beim Wenden ruht das Pendeln kurz, damit immer eine der beiden Seiten vorn liegt.
-            float calm = 1f - MathF.Sin(turning * MathF.PI);
-            return new Pose(
-                turn + (Sine(scene.Time * 0.55) * 0.52f * calm), 0.09f + (Sine(scene.Time * 0.41) * 0.13f), Sine((scene.Time * 0.33) + 1.0) * 0.07f,
-                -34f + (Sine(scene.Time * 0.9) * 14f), 90f - (46f * scene.Kick), isSideB);
-        }
-
-        /// <summary>Abbildung einer Ebene der Kassette (Tiefe entlang ihrer Dicke) auf das Bild.</summary>
-        public SKMatrix Plane(float depth, bool isMirrored)
-        {
-            float originX = X + (_inward.X * depth);
-            float originY = Y + (_inward.Y * depth);
-            float originZ = Z + (_inward.Z * depth);
-            float direction = isMirrored ? -1f : 1f;
-            originY = isMirrored ? (2f * FloorY) - originY : originY;
-            return new SKMatrix(
-                _across.X + (EyeX * _across.Z / Focus), _down.X + (EyeX * _down.Z / Focus), originX + (EyeX * (1f + (originZ / Focus))),
-                (_across.Y * direction) + (EyeY * _across.Z / Focus), (_down.Y * direction) + (EyeY * _down.Z / Focus), originY + (EyeY * (1f + (originZ / Focus))),
-                _across.Z / Focus, _down.Z / Focus, 1f + (originZ / Focus));
-        }
     }
 }

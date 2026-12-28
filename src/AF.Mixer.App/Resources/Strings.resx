@@ -22676,6 +22676,12 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Visualizer_StyleInfo_dancers" xml:space="preserve">
     <value>Three stick figures dance on the beat. Every two bars bring a new dance, in turns solo and all together. The louder the music, the bigger the moves.</value>
   </data>
+  <data name="Visualizer_Style_disc" xml:space="preserve">
+    <value>CD</value>
+  </data>
+  <data name="Visualizer_StyleInfo_disc" xml:space="preserve">
+    <value>An iridescent disc floats above water while gates of light rush in. The notes lie on it as tracks, and the laser reads them exactly on time.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

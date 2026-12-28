@@ -279,6 +279,13 @@ public sealed class VisualPainter : IDisposable
         fillWith(shader, () => Canvas.DrawRoundRect(left, top, width, height, corner, corner, _paint));
     }
 
+    /// <summary>Scheibe, deren Farben rundherum laufen (die erste steht rechts, die letzte schließt an sie an).</summary>
+    public void SweepDisc(float centerX, float centerY, float radius, params ReadOnlySpan<SKColor> colors)
+    {
+        using SKShader shader = SKShader.CreateSweepGradient(new SKPoint(centerX, centerY), colors.ToArray());
+        fillWith(shader, () => Canvas.DrawCircle(centerX, centerY, radius, _paint));
+    }
+
     /// <summary>Text in der Plakatschrift, waagerecht um einen Punkt zentriert und höchstens so breit wie angegeben.</summary>
     public void Text(string text, float centerX, float baseline, float size, float maximumWidth, SKColor color)
     {

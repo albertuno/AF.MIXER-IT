@@ -22677,6 +22677,12 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_StyleInfo_dancers" xml:space="preserve">
     <value>Drei Strichmännchen tanzen auf dem Schlag. Alle zwei Takte kommt ein neuer Tanz, mal jeder für sich, mal alle gemeinsam. Je lauter die Musik, desto größer die Schritte.</value>
   </data>
+  <data name="Visualizer_Style_disc" xml:space="preserve">
+    <value>CD</value>
+  </data>
+  <data name="Visualizer_StyleInfo_disc" xml:space="preserve">
+    <value>Eine schillernde Scheibe schwebt über Wasser, Tore aus Licht ziehen heran. Die Noten liegen als Spuren darauf, der Laser liest sie genau auf ihrem Ton.</value>
+  </data>
   <data name="Visualizer_Style_techno" xml:space="preserve">
     <value>Techno</value>
   </data>

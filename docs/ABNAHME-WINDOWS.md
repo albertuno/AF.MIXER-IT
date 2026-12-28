@@ -2354,3 +2354,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 
 - [ ] 229.1 Stil „Strichmännchen“ bei laufendem Song: Die drei tanzen auf dem Schlag, alle zwei Takte wechselt der Tanz, jeder zweite ist gemeinsam.
 - [ ] 229.2 Eine ruhige und eine laute Stelle vergleichen: Die Schritte werden mit der Lautstärke größer. Beim Anhalten bleiben sie stehen.
+
+## 230. Visualizer: CD
+
+- [ ] 230.1 Stil „CD“ bei laufendem Song: Die Spuren leuchten unten am Laser genau auf ihrem Ton auf. Bewegt sich flüssig, der Ton bleibt ohne Aussetzer.
+- [ ] 230.2 Nach acht Takten dreht sie sich auf die bedruckte Seite, der Songtitel ist gut zu lesen.
+- [ ] 230.3 Stil „Kassette“ sieht aus wie vorher.

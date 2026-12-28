@@ -2,6 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Visualizer: CD
+
+- **Neuer Stil „CD“:** Eine schillernde Scheibe schwebt über Wasser und spiegelt sich darin. Tore aus Licht tragen das Spektrum heran, jeder Bassschlag wirft Ringe ins Wasser. Die Noten liegen als Spuren auf der CD, der Laser liest sie genau auf ihrem Ton. Alle acht Takte dreht sie sich zwischen Regenbogen und bedruckter Seite mit dem Songtitel.
+
 ## Visualizer: Strichmännchen
 
 - **Neuer Stil „Strichmännchen“:** Drei Figuren tanzen unter der Discokugel auf einer leuchtenden Tanzfläche, jeder Schritt sitzt auf dem Schlag. Zehn Tänze, von der Luftgitarre bis zur Drehung, wechseln alle zwei Takte: mal jeder für sich, mal alle gemeinsam. Laute Musik macht die Schritte größer, die Mitten bewegen den Mund.
