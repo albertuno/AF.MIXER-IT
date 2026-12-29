@@ -679,7 +679,7 @@ public sealed class MateriaVoice : PolyphonicVoice
         _filter.Process(left, right, settings.Type, start, cutoff, resonance, filterDrive, settings.Morph, settings.Mix);
     }
 
-    private void applyAmplifier(MateriaParameters parameters, Span<float> left, Span<float> right, Span<float> leftOutput, Span<float> rightOutput)
+    private void applyAmplifier(MateriaParameters parameters, ReadOnlySpan<float> left, ReadOnlySpan<float> right, Span<float> leftOutput, Span<float> rightOutput)
     {
         double pan = Math.Clamp(_pan + modulated(MateriaModDestination.Pan), -1.0, 1.0);
         double angle = (pan + 1.0) * Math.PI / 4.0;

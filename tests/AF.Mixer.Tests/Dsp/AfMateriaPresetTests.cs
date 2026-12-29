@@ -1,3 +1,5 @@
+using AF.Mixer.Dsp;
+using AF.Mixer.Dsp.Analysis;
 using AF.Mixer.Dsp.Instruments;
 using AF.Mixer.Dsp.Instruments.Materia;
 using AF.Mixer.Engine.Playback;
@@ -45,17 +47,59 @@ public sealed class AfMateriaPresetTests
         List<string> off = [];
         foreach (InstrumentPreset<MateriaParameters> preset in MateriaPresets.All)
         {
-            double measured = InstrumentLevelCalibration.MeasurePhraseLoudness(InstrumentKind.Materia, preset.Identifier);
-            double difference = measured - InstrumentLevelCalibration.TargetLufs;
+            // Gezupftes ist am Anfang am lautesten, Gestrichenes schwillt an: Es zählt der lautere von kurzem und gehaltenem Akkord.
+            (double shortLufs, double shortPeak) = measureChord(preset, 1.0);
+            (double heldLufs, double heldPeak) = measureChord(preset, 4.0);
+            double loudness = Math.Max(shortLufs, heldLufs);
+            double peak = Math.Max(shortPeak, heldPeak);
 
-            // Langsam anschwellende Klänge und sehr kurze Schläge (deren Spitze den Abgleich begrenzt) dürfen leiser sein.
-            if (difference is > 2.0 or < -9.0)
+            // Sehr kurze Schläge begrenzt ihre Spitze: Sie dürfen leiser sein, aber nicht übersteuern.
+            bool isPeakLimited = peak > -4.0;
+            double difference = loudness - InstrumentLevelCalibration.TargetLufs;
+            if (difference > 1.0 || peak > -2.0 || (difference < -1.0 && !isPeakLimited))
             {
-                off.Add($"{preset.Identifier}: {measured:F1} LUFS");
+                off.Add($"{preset.Identifier}: {loudness:F1} LUFS, Spitze {peak:F1} dBFS");
             }
         }
 
         Assert.True(off.Count == 0, string.Join("; ", off));
+    }
+
+    // Lautheit (momentan, höchster Wert) und Spitze eines C-Dur-Akkords, gehalten für die angegebene Zeit.
+    private static (double Lufs, double PeakDecibels) measureChord(InstrumentPreset<MateriaParameters> preset, double heldSeconds)
+    {
+        const int sampleRate = 48_000;
+        const int blockSize = 480;
+        MateriaSynthesizer synthesizer = new(preset.CreateParameters());
+        synthesizer.Prepare(sampleRate, blockSize);
+        LoudnessMeter meter = new();
+        meter.Prepare(sampleRate);
+        float[] left = new float[blockSize];
+        float[] right = new float[blockSize];
+        (double loudest, float peak) = (-99.0, 1e-9f);
+        int releaseBlock = (int)(heldSeconds * sampleRate / blockSize);
+        for (int block = 0; block < releaseBlock + 100; block++)
+        {
+            if (block == 0 || block == releaseBlock)
+            {
+                foreach (int note in (int[])[60, 64, 67])
+                {
+                    synthesizer.HandleEvent(new MidiEvent(0, block == 0 ? MidiEventType.NoteOn : MidiEventType.NoteOff, note, block == 0 ? 0.8f : 0f));
+                }
+            }
+
+            Array.Clear(left);
+            Array.Clear(right);
+            synthesizer.Render(left, right);
+            meter.Process(left, right);
+            loudest = Math.Max(loudest, meter.MomentaryLufs);
+            for (int frame = 0; frame < blockSize; frame++)
+            {
+                peak = Math.Max(peak, Math.Max(Math.Abs(left[frame]), Math.Abs(right[frame])));
+            }
+        }
+
+        return (loudest, 20.0 * Math.Log10(peak));
     }
 
     [Fact]
