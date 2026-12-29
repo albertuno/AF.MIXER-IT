@@ -415,6 +415,8 @@ public sealed partial class InstrumentCardViewModel : ObservableObject
             && Dsp.Instruments.Materia.MateriaPresets.FindByIdentifier(TrackDefinition.PresetIdentifier) is not null,
         InstrumentKind.Vector => TrackDefinition.InstrumentData.StartsWith(Dsp.Instruments.Vectors.VectorSerializer.Prefix, StringComparison.Ordinal)
             && Dsp.Instruments.Vectors.VectorPresets.FindByIdentifier(TrackDefinition.PresetIdentifier) is not null,
+        InstrumentKind.Nebula => TrackDefinition.InstrumentData.StartsWith(Dsp.Instruments.Nebula.NebulaSerializer.Prefix, StringComparison.Ordinal)
+            && Dsp.Instruments.Nebula.NebulaPresets.FindByIdentifier(TrackDefinition.PresetIdentifier) is not null,
         InstrumentKind.Pads => TrackDefinition.InstrumentData.StartsWith(Dsp.Instruments.Pads.PadsSerializer.Prefix, StringComparison.Ordinal)
             && Dsp.Instruments.Pads.PadsKits.FindByIdentifier(TrackDefinition.PresetIdentifier) is not null,
         InstrumentKind.Sampler => TrackDefinition.InstrumentData.StartsWith(Dsp.Instruments.Sampler.SamplerSerializer.Prefix, StringComparison.Ordinal)

@@ -70,9 +70,8 @@ internal static class VectorModuleVisuals
     }
 
     /// <summary>Frequenzgang des Filters (ausgeschaltet: gerade Linie).</summary>
-    internal static ModuleVisualData Filter(VectorParameters sound)
+    internal static ModuleVisualData Filter(WaveFilterSettings filter)
     {
-        WaveFilterSettings filter = sound.Filter;
         List<VisualPoint> points = new(LinePoints);
         for (int index = 0; index < LinePoints; index++)
         {

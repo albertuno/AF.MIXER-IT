@@ -182,7 +182,7 @@ public sealed partial class VectorEditorViewModel : ISoundModulationHost
             Module("path", "Vector_ModulePath", "Vector_Path", ["Vector_Smoothness", "Vector_Spread"], () => VectorModuleVisuals.Path(Layer.Path), () => string.Empty, [VectorModDestination.PathSpeed]),
             Module("orbit", "Vector_ModuleOrbit", "Vector_Orbit", ["Vector_OrbitSize", "Vector_OrbitRate"], () => VectorModuleVisuals.Orbit(Layer.Orbit), () => Text("Vector_DescOrbit"),
                 [VectorModDestination.OrbitSize, VectorModDestination.OrbitSpeed]),
-            Module("filter", "Poly_ModuleFilter", "Mono_Filter", ["Mono_Cutoff", "Mono_Resonance"], () => VectorModuleVisuals.Filter(Layer), () => Text("Vector_DescFilter"),
+            Module("filter", "Poly_ModuleFilter", "Mono_Filter", ["Mono_Cutoff", "Mono_Resonance"], () => VectorModuleVisuals.Filter(Layer.Filter), () => Text("Vector_DescFilter"),
                 [VectorModDestination.Cutoff, VectorModDestination.Resonance, VectorModDestination.FilterDrive]),
             Module("amplifier", "Vector_ModuleAmplifier", "Mono_AmplitudeEnvelope", ["Mono_Attack", "Mono_Release"], () => PolyModuleVisuals.Envelope(Layer.AmplitudeEnvelope),
                 () => Text("Vector_DescAmplifier"), [], VectorModSource.AmplitudeEnvelope),

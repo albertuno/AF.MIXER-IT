@@ -5,6 +5,7 @@ using AF.Mixer.Dsp.Instruments.Organ;
 using AF.Mixer.Dsp.Instruments.Poly;
 using AF.Mixer.Dsp.Instruments.Materia;
 using AF.Mixer.Dsp.Instruments.Vectors;
+using AF.Mixer.Dsp.Instruments.Nebula;
 using AF.Mixer.Dsp.Instruments.Saw;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Engine.Playback;
@@ -464,7 +465,7 @@ internal static class MorphCornerTransfer
 {
     /// <summary>Instrumente mit Morph-Ecken.</summary>
     internal static bool Supports(InstrumentKind kind)
-        => kind is InstrumentKind.Poly or InstrumentKind.Supersaw or InstrumentKind.Materia or InstrumentKind.Vector or InstrumentKind.Wavetable or InstrumentKind.MonoSynth or InstrumentKind.FmSynth or InstrumentKind.Keys or InstrumentKind.Organ;
+        => kind is InstrumentKind.Poly or InstrumentKind.Supersaw or InstrumentKind.Materia or InstrumentKind.Vector or InstrumentKind.Nebula or InstrumentKind.Wavetable or InstrumentKind.MonoSynth or InstrumentKind.FmSynth or InstrumentKind.Keys or InstrumentKind.Organ;
 
     /// <summary>Ergebnis: der tatsächlich geladene Klang, Schlüssel des Hinweises (oder null) und der Name des neuen Klangs.</summary>
     internal readonly record struct Outcome(TrackSoundState Sound, string? NoticeKey, string SoundName);
@@ -505,6 +506,7 @@ internal static class MorphCornerTransfer
         SawParameters saw => saw.MorphCorners,
         MateriaParameters materia => materia.MorphCorners,
         VectorParameters vector => vector.MorphCorners,
+        NebulaParameters nebula => nebula.MorphCorners,
         WaveParameters wave => wave.MorphCorners,
         MonoSynthParameters mono => mono.MorphCorners,
         FmPatch fm => fm.MorphCorners,
@@ -519,6 +521,7 @@ internal static class MorphCornerTransfer
         SawParameters saw => saw.PadMode == PadMode.Morph,
         MateriaParameters materia => materia.PadMode == PadMode.Morph,
         VectorParameters vector => vector.PadMode == PadMode.Morph,
+        NebulaParameters nebula => nebula.PadMode == PadMode.Morph,
         WaveParameters wave => wave.PadMode == PadMode.Morph,
         MonoSynthParameters mono => mono.PadMode == PadMode.Morph,
         FmPatch fm => fm.PadMode == PadMode.Morph,
@@ -533,6 +536,7 @@ internal static class MorphCornerTransfer
         SawParameters saw => saw.Name,
         MateriaParameters materia => materia.Name,
         VectorParameters vector => vector.Name,
+        NebulaParameters nebula => nebula.Name,
         WaveParameters wave => wave.Name,
         MonoSynthParameters mono => mono.Name,
         FmPatch fm => fm.Name,
@@ -570,6 +574,12 @@ internal static class MorphCornerTransfer
                 to.PadY = from.PadY;
                 to.MorphCorners = [.. from.MorphCorners.Select(corner => corner?.Clone())];
                 return VectorSerializer.Encode(to);
+            case (NebulaParameters from, NebulaParameters to):
+                to.PadMode = from.PadMode;
+                to.PadX = from.PadX;
+                to.PadY = from.PadY;
+                to.MorphCorners = [.. from.MorphCorners.Select(corner => corner?.Clone())];
+                return NebulaSerializer.Encode(to);
             case (WaveParameters from, WaveParameters to):
                 to.PadMode = from.PadMode;
                 to.PadX = from.PadX;

@@ -2415,3 +2415,18 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 237.9 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Nichts ist auffällig lauter als der Rest.
 - [ ] 237.10 Beispielprojekt „Wanderkarte“ abspielen, dabei den Editor der Spur „Fläche“ offen lassen: Die Automation schiebt die Noten sichtbar über die Karte.
 - [ ] 237.11 AF Vector auf dem Spielplatz als Instrument wählen und eine Szene starten.
+
+## 238. AF Nebula
+
+- [ ] 238.1 Neue Spur mit „AF Nebula“ anlegen und den Editor öffnen: Signalweg, Aufnahme mit Kornregen, Detailfeld, Wolken und Modulationsleiste sind vollständig zu sehen, hell und dunkel.
+- [ ] 238.2 Tasten spielen: Körner leuchten in der Aufnahme auf, der Kornregen läuft flüssig, der Ton bleibt ohne Aussetzer.
+- [ ] 238.3 Orange Marke und gestrichelte Linie ziehen, dann an eine andere Stelle klicken und ziehen: Der Ton folgt der Maus. Strg+Z nimmt jeden Zug zurück.
+- [ ] 238.4 Oben auf „Klang“ umschalten: Die Sternkarte erscheint, das Kreuz lässt sich ziehen, Körner blitzen auf den Sternen auf.
+- [ ] 238.5 „Wählen …“: Werksaufnahme, eigene Datei (WAV oder MP3), „Klang einer Spur“ und „Audio-Clip des Songs“. Eine gesungene oder gespielte Aufnahme klingt mit „Gestimmt“ auf jeder Taste richtig.
+- [ ] 238.6 Projekt mit eigener Aufnahme speichern, die Audiodatei verschieben und das Projekt neu öffnen: Der Klang ist unverändert.
+- [ ] 238.7 „Live-Eingang“ wählen, rechts unter „Live“ das Mikrofon einstellen, sprechen und dabei Tasten halten. „Einfrieren“ hält den Klang an, „Aufnehmen“ macht daraus eine feste Aufnahme.
+- [ ] 238.8 Karte „Stimmung“: zwischen „Frei“, „Gestimmt“ und „Im Gleichklang“ wechseln, während ein Akkord klingt: kein Knacken, etwa gleiche Lautstärke. „Formant“ aufdrehen und hohe Töne spielen: Die Stimme bleibt dieselbe.
+- [ ] 238.9 Zweite Wolke mit „+“ einschalten, unter „Wolken“ die Pegel ziehen, Wolke wieder ausschalten.
+- [ ] 238.10 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Nichts ist auffällig lauter als der Rest.
+- [ ] 238.11 Beispielprojekt „Sternwarte“ abspielen, dabei den Editor der Spur „Fläche“ offen lassen: Die Marke wandert mit der Automation durch die Aufnahme.
+- [ ] 238.12 AF Nebula auf dem Spielplatz als Instrument wählen und eine Szene starten.

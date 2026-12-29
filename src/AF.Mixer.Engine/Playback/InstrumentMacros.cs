@@ -14,6 +14,7 @@ using AF.Mixer.Dsp.Instruments.Rack;
 using AF.Mixer.Dsp.Instruments.Saw;
 using AF.Mixer.Dsp.Instruments.Materia;
 using AF.Mixer.Dsp.Instruments.Vectors;
+using AF.Mixer.Dsp.Instruments.Nebula;
 using AF.Mixer.Dsp.Instruments.Swarm;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Model;
@@ -133,6 +134,7 @@ public static class InstrumentMacros
         InstrumentKind.Swarm => SwarmMacros.Definitions,
         InstrumentKind.Materia => MateriaMacros.Definitions,
         InstrumentKind.Vector => VectorMacros.Definitions,
+        InstrumentKind.Nebula => NebulaMacros.Definitions,
         _ => [],
     };
 
@@ -195,6 +197,7 @@ public static class InstrumentMacros
                 SwarmParameters swarmWithoutMacros => SwarmSynthesizer.PrepareForPlaying(swarmWithoutMacros),
                 MateriaParameters materiaWithoutMacros => MateriaSynthesizer.PrepareForPlaying(materiaWithoutMacros),
                 VectorParameters vectorWithoutMacros => VectorSynthesizer.PrepareForPlaying(vectorWithoutMacros),
+                NebulaParameters nebulaWithoutMacros => NebulaSynthesizer.PrepareForPlaying(nebulaWithoutMacros),
                 GmSynthParameters generalWithoutMacros => GmSynth.PrepareForPlaying(generalWithoutMacros),
                 FmPatch fmWithoutMacros when fmWithoutMacros.IsMorphActive => FmSynthesizer.PrepareForPlaying(FmMorph.Resolve(fmWithoutMacros)),
                 _ => parameters,
@@ -231,6 +234,9 @@ public static class InstrumentMacros
             case VectorParameters vector:
                 VectorMacros.Apply(vector, Value);
                 return VectorSynthesizer.PrepareForPlaying(vector);
+            case NebulaParameters nebula:
+                NebulaMacros.Apply(nebula, Value);
+                return NebulaSynthesizer.PrepareForPlaying(nebula);
             case PadsParameters pads:
                 PadsMacros.Apply(pads, Value);
                 return PadsInstrument.PrepareForPlaying(pads);
@@ -318,6 +324,9 @@ public static class InstrumentMacros
                 break;
             case (VectorSynthesizer vector, VectorParameters vectorParameters):
                 vector.LoadParameters(vectorParameters);
+                break;
+            case (NebulaSynthesizer nebula, NebulaParameters nebulaParameters):
+                nebula.LoadParameters(nebulaParameters);
                 break;
             case (PadsInstrument pads, PadsParameters padsParameters):
                 pads.LoadParameters(padsParameters);
@@ -534,6 +543,11 @@ public static class InstrumentMacros
         if (parameters is VectorParameters vector)
         {
             return VectorMacros.Read(vector, identifier);
+        }
+
+        if (parameters is NebulaParameters nebula)
+        {
+            return NebulaMacros.Read(nebula, identifier);
         }
 
         if (parameters is PadsParameters pads)

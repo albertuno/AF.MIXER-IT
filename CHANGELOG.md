@@ -2,6 +2,18 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## AF Nebula: neuer Synthesizer aus Klangkörnern
+
+- **Neues Instrument „AF Nebula“:** Bis zu vier Wolken aus kurzen Klangstücken (Körnern), jede mit eigener Aufnahme. Der Ort wandert durch die Aufnahme, steht still oder läuft rückwärts, je Note, gemeinsam oder nach der Position im Song.
+- **Drei Stimmungen:** Frei lässt die Aufnahme, wie sie ist. Gestimmt zieht jedes Korn auf den gespielten Ton. Im Gleichklang schwingen alle Körner zusammen, das ergibt einen klaren, ruhigen Ton. Formant hält die Klangfarbe über die Tastatur fest.
+- **Aufnahmen aus vielen Quellen:** 35 vom Programm berechnete Werksaufnahmen, eigene Dateien, der Klang einer anderen Spur, Audio-Clips des Songs oder der Live-Eingang (Spur, Mikrofon oder Datei). Der Live-Eingang lässt sich einfrieren und als Aufnahme übernehmen.
+- **Eigene Aufnahmen reisen mit:** Bis zu 60 Sekunden je Wolke stehen verlustfrei gepackt im Projekt und im gespeicherten Klang. Dateien aus einer Sample-Bibliothek werden nur verknüpft.
+- **Ordnung nach Klang:** Auf Wunsch liegen alle Stellen aller Aufnahmen als Sternkarte vor dir, von dunkel bis hell und von glatt bis rau.
+- **Bühne im Editor:** Jedes klingende Korn leuchtet dort auf, wo es gelesen wird, daneben fallen die Körner der letzten zwei Sekunden mit Länge und Tonhöhe. Ein Klick in die Aufnahme spielt genau diese Stelle.
+- **Vollständige Modulation:** drei LFOs, zwei freie Hüllkurven, Schritte, acht Makros, 24 Matrix-Plätze (auch der Pegel des Live-Eingangs steuert), XY-Pad mit Morph, dazu Filter, Drive, Chorus, Delay und Hall.
+- **64 Werksklänge** in acht Gruppen: Flächen, Stimmen, Akustisches, Glas und Glocken, Bass, Melodie, Rhythmus, Landschaften.
+- **Neues Beispielprojekt „Sternwarte“:** Zehn von zwölf Spuren spielen AF Nebula.
+
 ## AF Vector: neuer Synthesizer mit Klangkarte
 
 - **Neues Instrument „AF Vector“:** Bis zu acht Quellen liegen als Orte auf einer Karte, jede Note wandert auf einem Weg hindurch und klingt nach dem, was in ihrer Nähe liegt. Eine Quelle ist eine von 120 Wavetables, FM, Rauschen, eine eigene Aufnahme oder eine eigene Wavetable, mit eigener Tonhöhe, eigenem Filterversatz, Hallanteil und Panorama.

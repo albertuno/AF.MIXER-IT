@@ -29,6 +29,9 @@ public enum DemoFamily
     /// <summary>AF Vector (Wanderung, Linie, Takt).</summary>
     Vector,
 
+    /// <summary>AF Nebula (Nebelfeld, Licht, Glut).</summary>
+    Nebula,
+
     /// <summary>Schlagzeug und Pads.</summary>
     Drums,
 
@@ -75,6 +78,7 @@ public static class InstrumentDemos
         DemoFamily.Swarm => [SwarmJourney(), SwarmProgression(), SwarmMelody()],
         DemoFamily.Materia => [MateriaResonance(), MateriaPattern(), MateriaSinging()],
         DemoFamily.Vector => [VectorWander(), VectorLine(), VectorPulse()],
+        DemoFamily.Nebula => [NebulaField(), NebulaLight(), NebulaEmber()],
         DemoFamily.Drums => [DrumsRock(), DrumsFunk(), DrumsElectro()],
         _ => [GeneralChords(), GeneralMelody(), GeneralRange()],
     };
@@ -191,6 +195,54 @@ public static class InstrumentDemos
         }
 
         return phrase.Build("Demo_VectorPulse", 118);
+    }
+
+    // ----- AF Nebula -----------------------------------------------------------------------------------------------
+
+    // Nebelfeld in a-Moll, 66 BPM: weite, lang gehaltene Akkorde, bei denen immer ein Ton liegen bleibt.
+    private static InstrumentDemo NebulaField()
+    {
+        Phrase phrase = new(16);
+        phrase.AddRange(
+        [
+            (0, 7.9, 45, 0.7), (0, 7.9, 52, 0.55), (0.5, 7.4, 60, 0.6), (1, 6.9, 71, 0.55), (4, 3.9, 64, 0.5),
+            (8, 3.9, 41, 0.7), (8, 3.9, 57, 0.55), (8.25, 3.7, 60, 0.6), (8.5, 3.4, 67, 0.55),
+            (12, 3.9, 43, 0.7), (12, 3.9, 55, 0.55), (12.25, 3.7, 62, 0.6), (12.5, 3.4, 69, 0.6),
+            (6, 1.9, 67, 0.45), (10, 1.9, 72, 0.45), (14, 1.9, 74, 0.5),
+        ]);
+        return phrase.Build("Demo_NebulaField", 66);
+    }
+
+    // Licht in D-Dur, 80 BPM: einzelne Töne mit Pausen – zeigt Einschwingen, Ausklang und verschiedene Lagen.
+    private static InstrumentDemo NebulaLight()
+    {
+        Phrase phrase = new(20);
+        phrase.AddRange(
+        [
+            (0, 1.9, 62, 0.7), (2, 0.9, 69, 0.6), (3, 2.4, 74, 0.8), (6, 1.4, 73, 0.6), (8, 0.9, 71, 0.65), (9, 2.4, 66, 0.75),
+            (12, 1.9, 78, 0.85), (14, 0.9, 76, 0.6), (15, 0.9, 74, 0.6), (16, 3.6, 69, 0.75), (16, 3.6, 50, 0.7),
+            (0, 3.6, 50, 0.5), (4, 3.6, 47, 0.5), (8, 3.6, 43, 0.5), (12, 3.6, 45, 0.5), (18, 1.8, 74, 0.5),
+        ]);
+        return phrase.Build("Demo_NebulaLight", 80);
+    }
+
+    // Glut in f-Moll, 100 BPM: gehaltener Bass, darüber kurze Akkorde gegen den Takt.
+    private static InstrumentDemo NebulaEmber()
+    {
+        Phrase phrase = new(24);
+        int[] roots = [41, 37, 44, 39, 41, 36];
+        int[][] chords = [[60, 63, 68], [60, 65, 68], [63, 67, 72], [58, 63, 67], [60, 65, 68], [58, 64, 67]];
+        for (int bar = 0; bar < roots.Length; bar++)
+        {
+            double start = bar * 4.0;
+            phrase.Add(start, 3.8, roots[bar], 0.75);
+            foreach (double beat in (ReadOnlySpan<double>)[0.5, 1.5, 2.75])
+            {
+                phrase.AddChord(start + beat, 0.6, chords[bar], beat > 2.0 ? 0.7 : 0.5);
+            }
+        }
+
+        return phrase.Build("Demo_NebulaEmber", 100);
     }
 
     // ----- Tasten ---------------------------------------------------------------------------------------------------

@@ -31,6 +31,7 @@ public static partial class ExampleProjects
             case ExampleProjectKind.Orbit: produceOrbit(song); break;
             case ExampleProjectKind.Matter: produceMatter(song); break;
             case ExampleProjectKind.Atlas: produceAtlas(song); break;
+            case ExampleProjectKind.Observatory: produceObservatory(song); break;
             case ExampleProjectKind.Clockwork: produceClockwork(song); break;
             case ExampleProjectKind.NightGarden: produceNightGarden(song); break;
             case ExampleProjectKind.Gravity: produceGravity(song); break;

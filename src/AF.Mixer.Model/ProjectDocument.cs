@@ -113,6 +113,13 @@ public sealed class ProjectDocument
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public MasterAssistantSettings? MasterAssistant { get; set; }
 
+    /// <summary>
+    /// Beigelegte Aufnahmen, die in Klängen stecken (Kennung → Daten). Nur in Dateien; im Speicher ist das Feld leer, damit
+    /// Rückgängig-Schritte klein bleiben.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, string>? EmbeddedAudio { get; set; }
+
     /// <summary>Spuren in Anzeigereihenfolge.</summary>
     public List<TrackDefinition> Tracks { get; set; } = [];
 
@@ -290,6 +297,12 @@ public enum InstrumentKind
     /// Weg hindurch.
     /// </summary>
     Vector,
+
+    /// <summary>
+    /// AF Nebula: Granular-Synthesizer – bis zu vier Wolken zerlegen Aufnahmen oder den Live-Eingang in kurze Körner und
+    /// stimmen sie auf die Taste.
+    /// </summary>
+    Nebula,
 }
 
 /// <summary>Hilfen zu <see cref="InstrumentKind"/>.</summary>

@@ -73,6 +73,12 @@ public sealed class InstrumentEditorWindowState
     /// <summary>Standardhöhe für AF Vector (Signalweg, Klangkarte, Detailfeld und Modulationsleiste).</summary>
     public const double VectorDefaultHeight = 1100.0;
 
+    /// <summary>Standardbreite für AF Nebula (Signalweg mit neun Karten).</summary>
+    public const double NebulaDefaultWidth = 1480.0;
+
+    /// <summary>Standardhöhe für AF Nebula (Signalweg, Aufnahme mit Körnern, Detailfeld und Modulationsleiste).</summary>
+    public const double NebulaDefaultHeight = 1100.0;
+
     /// <summary>Kleinste Breite.</summary>
     public const double MinimumWidth = 520.0;
 

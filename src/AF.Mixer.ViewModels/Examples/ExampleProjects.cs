@@ -100,6 +100,9 @@ public enum ExampleProjectKind
 
     /// <summary>Melodische Elektronik mit AF Vector: „Wanderkarte“ (fis-Moll, 104 BPM).</summary>
     Atlas,
+
+    /// <summary>Filmische Elektronik mit AF Nebula: „Sternwarte“ (h-Moll, 82 BPM).</summary>
+    Observatory,
 }
 
 /// <summary>Angaben zu einem Beispielprojekt für Menü und Ersteinrichtung.</summary>
@@ -151,6 +154,7 @@ public static partial class ExampleProjects
         new(ExampleProjectKind.Circuit, "Example_Circuit_Title", "Example_Circuit_Description"),
         new(ExampleProjectKind.Matter, "Example_Matter_Title", "Example_Matter_Description"),
         new(ExampleProjectKind.Atlas, "Example_Atlas_Title", "Example_Atlas_Description"),
+        new(ExampleProjectKind.Observatory, "Example_Observatory_Title", "Example_Observatory_Description"),
     ];
 
     /// <summary>Erzeugt ein Beispielprojekt; <paramref name="text"/> übersetzt Textschlüssel (Projekt- und Spurnamen).</summary>
@@ -186,6 +190,7 @@ public static partial class ExampleProjects
             ExampleProjectKind.Circuit => CreateCircuit(text),
             ExampleProjectKind.Matter => CreateMatter(text),
             ExampleProjectKind.Atlas => CreateAtlas(text),
+            ExampleProjectKind.Observatory => CreateObservatory(text),
             _ => CreatePop(text),
         };
         BalanceMix(project, kind, text);

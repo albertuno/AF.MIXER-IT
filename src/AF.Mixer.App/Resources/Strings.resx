@@ -24512,4 +24512,910 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Help_Vector_NewSound" xml:space="preserve">
     <value>Starts a new sound with four sources in the corners of the map. Ctrl+Z brings back the previous one.</value>
   </data>
+  <data name="Edit_NebulaSound" xml:space="preserve">
+    <value>Change AF Nebula sound</value>
+  </data>
+  <data name="Nebula_ModuleRecording" xml:space="preserve">
+    <value>Recording</value>
+  </data>
+  <data name="Nebula_ModulePlace" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="Nebula_ModuleGrains" xml:space="preserve">
+    <value>Grains</value>
+  </data>
+  <data name="Nebula_ModuleTuning" xml:space="preserve">
+    <value>Tuning</value>
+  </data>
+  <data name="Nebula_ModuleScatter" xml:space="preserve">
+    <value>Scatter</value>
+  </data>
+  <data name="Nebula_ModuleAmplifier" xml:space="preserve">
+    <value>Amplifier</value>
+  </data>
+  <data name="Nebula_Recording" xml:space="preserve">
+    <value>Recording</value>
+  </data>
+  <data name="Nebula_Place" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="Nebula_Grains" xml:space="preserve">
+    <value>Grains</value>
+  </data>
+  <data name="Nebula_Tuning" xml:space="preserve">
+    <value>Tuning</value>
+  </data>
+  <data name="Nebula_Scattering" xml:space="preserve">
+    <value>Scatter</value>
+  </data>
+  <data name="Nebula_Clouds" xml:space="preserve">
+    <value>Clouds</value>
+  </data>
+  <data name="Nebula_Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Nebula_Gain" xml:space="preserve">
+    <value>Gain</value>
+  </data>
+  <data name="Nebula_Begin" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Nebula_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Nebula_RootNote" xml:space="preserve">
+    <value>Root note</value>
+  </data>
+  <data name="Nebula_Pan" xml:space="preserve">
+    <value>Pan</value>
+  </data>
+  <data name="Nebula_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Nebula_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Nebula_Spray" xml:space="preserve">
+    <value>Spray</value>
+  </data>
+  <data name="Nebula_Texture" xml:space="preserve">
+    <value>Roughness</value>
+  </data>
+  <data name="Nebula_NoteOffset" xml:space="preserve">
+    <value>Per note</value>
+  </data>
+  <data name="Nebula_KeyToPosition" xml:space="preserve">
+    <value>Key → place</value>
+  </data>
+  <data name="Nebula_VelocityToPosition" xml:space="preserve">
+    <value>Vel → place</value>
+  </data>
+  <data name="Nebula_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Nebula_Density" xml:space="preserve">
+    <value>Density</value>
+  </data>
+  <data name="Nebula_Unrest" xml:space="preserve">
+    <value>Unrest</value>
+  </data>
+  <data name="Nebula_Softness" xml:space="preserve">
+    <value>Softness</value>
+  </data>
+  <data name="Nebula_Tilt" xml:space="preserve">
+    <value>Tilt</value>
+  </data>
+  <data name="Nebula_Chance" xml:space="preserve">
+    <value>Chance</value>
+  </data>
+  <data name="Nebula_Pitch" xml:space="preserve">
+    <value>Pitch</value>
+  </data>
+  <data name="Nebula_Fine" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="Nebula_KeyTracking" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="Nebula_Tracking" xml:space="preserve">
+    <value>Accuracy</value>
+  </data>
+  <data name="Nebula_Formant" xml:space="preserve">
+    <value>Formant</value>
+  </data>
+  <data name="Nebula_Core" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="Nebula_IntervalChance" xml:space="preserve">
+    <value>Intervals</value>
+  </data>
+  <data name="Nebula_DetuneCents" xml:space="preserve">
+    <value>Detune</value>
+  </data>
+  <data name="Nebula_Reverse" xml:space="preserve">
+    <value>Reverse</value>
+  </data>
+  <data name="Nebula_Spread" xml:space="preserve">
+    <value>Spread</value>
+  </data>
+  <data name="Nebula_LevelScatter" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Nebula_FilterScatter" xml:space="preserve">
+    <value>Tone</value>
+  </data>
+  <data name="Nebula_ScanOffset" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Nebula_SizeOffset" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Nebula_DensityOffset" xml:space="preserve">
+    <value>Density</value>
+  </data>
+  <data name="Nebula_GrainLimit" xml:space="preserve">
+    <value>Grains</value>
+  </data>
+  <data name="Nebula_DescPlace" xml:space="preserve">
+    <value>Where grains are read and how the place moves.</value>
+  </data>
+  <data name="Nebula_DescScatter" xml:space="preserve">
+    <value>Every grain deviates a little. This keeps the sound alive.</value>
+  </data>
+  <data name="Nebula_DescFlowing" xml:space="preserve">
+    <value>Grains start freely, never evenly spaced.</value>
+  </data>
+  <data name="Nebula_DescRegular" xml:space="preserve">
+    <value>Grains start at equal intervals.</value>
+  </data>
+  <data name="Nebula_DescBeat" xml:space="preserve">
+    <value>Grains start in time with the song.</value>
+  </data>
+  <data name="Nebula_DescFree" xml:space="preserve">
+    <value>The recording keeps its own pitch.</value>
+  </data>
+  <data name="Nebula_DescTuned" xml:space="preserve">
+    <value>Every grain is tuned to the note you play.</value>
+  </data>
+  <data name="Nebula_DescInPhase" xml:space="preserve">
+    <value>All grains swing together: a clear, steady tone.</value>
+  </data>
+  <data name="Nebula_DescLiveTuning" xml:space="preserve">
+    <value>Live input is tuned as far as its pitch can be detected.</value>
+  </data>
+  <data name="Nebula_DescNoPitch" xml:space="preserve">
+    <value>This recording has no detectable pitch. Keys only change how fast grains are read.</value>
+  </data>
+  <data name="Nebula_DescPitched" xml:space="preserve">
+    <value>Root note {0} detected · {1:0.0} s</value>
+  </data>
+  <data name="Nebula_DescUnpitched" xml:space="preserve">
+    <value>Noise without a fixed pitch · {0:0.0} s</value>
+  </data>
+  <data name="Nebula_DescLive" xml:space="preserve">
+    <value>Listens to the live input, the last ten seconds.</value>
+  </data>
+  <data name="Nebula_DescMissing" xml:space="preserve">
+    <value>The recording was not found. Choose another one.</value>
+  </data>
+  <data name="Nebula_DescFilter" xml:space="preserve">
+    <value>Shapes the sound of all clouds.</value>
+  </data>
+  <data name="Nebula_DescAmplifier" xml:space="preserve">
+    <value>Volume per note.</value>
+  </data>
+  <data name="Nebula_DescOrderTime" xml:space="preserve">
+    <value>The recording's time runs from left to right.</value>
+  </data>
+  <data name="Nebula_DescOrderTimbre" xml:space="preserve">
+    <value>All moments of all clouds, sorted by how they sound.</value>
+  </data>
+  <data name="Nebula_Order" xml:space="preserve">
+    <value>Recording by</value>
+  </data>
+  <data name="Nebula_AddCloud" xml:space="preserve">
+    <value>Add cloud</value>
+  </data>
+  <data name="Nebula_RemoveCloud" xml:space="preserve">
+    <value>Switch off cloud</value>
+  </data>
+  <data name="Nebula_FreeCloud" xml:space="preserve">
+    <value>empty</value>
+  </data>
+  <data name="Nebula_CloudOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="Nebula_ChooseRecording" xml:space="preserve">
+    <value>Choose …</value>
+  </data>
+  <data name="Nebula_LoadRecording" xml:space="preserve">
+    <value>Load recording …</value>
+  </data>
+  <data name="Nebula_FromTrack" xml:space="preserve">
+    <value>Sound of a track</value>
+  </data>
+  <data name="Nebula_FromClip" xml:space="preserve">
+    <value>Audio clip from the song</value>
+  </data>
+  <data name="Nebula_UseLive" xml:space="preserve">
+    <value>Live input</value>
+  </data>
+  <data name="Nebula_FromLibrary" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="Nebula_InSound" xml:space="preserve">
+    <value>Stored in the sound</value>
+  </data>
+  <data name="Nebula_RecordingFailed" xml:space="preserve">
+    <value>“{0}” cannot be used as a recording.</value>
+  </data>
+  <data name="Nebula_RecordingCut" xml:space="preserve">
+    <value>“{0}” is longer than 60 seconds. The sound holds the first 60.</value>
+  </data>
+  <data name="Nebula_LiveSilent" xml:space="preserve">
+    <value>Nothing has been heard on the live input yet.</value>
+  </data>
+  <data name="Nebula_LiveWaiting" xml:space="preserve">
+    <value>Waiting for sound on the live input</value>
+  </data>
+  <data name="Nebula_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Nebula_Freeze" xml:space="preserve">
+    <value>Freeze</value>
+  </data>
+  <data name="Nebula_Capture" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="Nebula_Stage" xml:space="preserve">
+    <value>Recording and grains</value>
+  </data>
+  <data name="Nebula_GrainRain" xml:space="preserve">
+    <value>Grain rain</value>
+  </data>
+  <data name="Nebula_GrainCount" xml:space="preserve">
+    <value>{0} grains</value>
+  </data>
+  <data name="Nebula_HintTime" xml:space="preserve">
+    <value>Drag the orange marker: place · dashed line: spray · click the picture: listen</value>
+  </data>
+  <data name="Nebula_HintTimbre" xml:space="preserve">
+    <value>Drag the cross: place · click the stars: listen</value>
+  </data>
+  <data name="Nebula_AxisDark" xml:space="preserve">
+    <value>dark</value>
+  </data>
+  <data name="Nebula_AxisBright" xml:space="preserve">
+    <value>bright</value>
+  </data>
+  <data name="Nebula_AxisSmooth" xml:space="preserve">
+    <value>smooth</value>
+  </data>
+  <data name="Nebula_AxisRough" xml:space="preserve">
+    <value>rough</value>
+  </data>
+  <data name="Nebula_AxisNow" xml:space="preserve">
+    <value>now</value>
+  </data>
+  <data name="Nebula_AxisAgo" xml:space="preserve">
+    <value>{0} s ago</value>
+  </data>
+  <data name="Nebula_NewSound" xml:space="preserve">
+    <value>New sound</value>
+  </data>
+  <data name="Nebula_Variation" xml:space="preserve">
+    <value>Variation</value>
+  </data>
+  <data name="Nebula_ReasonLiveRoot" xml:space="preserve">
+    <value>The pitch of the live input is detected continuously.</value>
+  </data>
+  <data name="Nebula_ReasonOrderTime" xml:space="preserve">
+    <value>Roughness only applies when the recording is ordered by timbre.</value>
+  </data>
+  <data name="Nebula_FixOrderTimbre" xml:space="preserve">
+    <value>Order by timbre</value>
+  </data>
+  <data name="Nebula_ReasonNotFlowing" xml:space="preserve">
+    <value>Regular grains have no unrest.</value>
+  </data>
+  <data name="Nebula_FixFlowing" xml:space="preserve">
+    <value>Let grains flow</value>
+  </data>
+  <data name="Nebula_ReasonNotTuned" xml:space="preserve">
+    <value>Only applies to “Tuned”.</value>
+  </data>
+  <data name="Nebula_FixTuned" xml:space="preserve">
+    <value>Choose tuned</value>
+  </data>
+  <data name="Nebula_ReasonNotInPhase" xml:space="preserve">
+    <value>Only applies to “In phase”.</value>
+  </data>
+  <data name="Nebula_FixInPhase" xml:space="preserve">
+    <value>Choose in phase</value>
+  </data>
+  <data name="Nebula_ReasonInPhase" xml:space="preserve">
+    <value>In phase, all grains stay exactly on pitch.</value>
+  </data>
+  <data name="Demo_NebulaField" xml:space="preserve">
+    <value>Field of fog</value>
+  </data>
+  <data name="Help_Demo_NebulaField" xml:space="preserve">
+    <value>Wide chords held for a long time – enough time to travel through the recording.</value>
+  </data>
+  <data name="Demo_NebulaLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Help_Demo_NebulaLight" xml:space="preserve">
+    <value>Single notes with rests, so you hear how they start and fade.</value>
+  </data>
+  <data name="Demo_NebulaEmber" xml:space="preserve">
+    <value>Embers</value>
+  </data>
+  <data name="Help_Demo_NebulaEmber" xml:space="preserve">
+    <value>A held bass with short off-beat chords – for moving and rhythmic sounds.</value>
+  </data>
+  <data name="Nebula_Hold" xml:space="preserve">
+    <value>Hold</value>
+  </data>
+  <data name="Nebula_VoiceCount" xml:space="preserve">
+    <value>Voices</value>
+  </data>
+  <data name="Nebula_Unison" xml:space="preserve">
+    <value>Unison</value>
+  </data>
+  <data name="Nebula_UnisonCents" xml:space="preserve">
+    <value>Detune</value>
+  </data>
+  <data name="Nebula_Scatter" xml:space="preserve">
+    <value>Scatter</value>
+  </data>
+  <data name="Nebula_Width" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Nebula_Brightness" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Nebula_Envelope1" xml:space="preserve">
+    <value>Envelope 1</value>
+  </data>
+  <data name="Nebula_Envelope2" xml:space="preserve">
+    <value>Envelope 2</value>
+  </data>
+  <data name="Nebula_TabEnvelope1" xml:space="preserve">
+    <value>Envelope 1</value>
+  </data>
+  <data name="Nebula_TabEnvelope2" xml:space="preserve">
+    <value>Envelope 2</value>
+  </data>
+  <data name="Nebula_ReasonFilterOff" xml:space="preserve">
+    <value>The filter is off.</value>
+  </data>
+  <data name="Nebula_FixFilterOn" xml:space="preserve">
+    <value>Switch on filter</value>
+  </data>
+  <data name="Nebula_ReasonUnisonOff" xml:space="preserve">
+    <value>Unison is set to one voice.</value>
+  </data>
+  <data name="Nebula_FixUnisonOn" xml:space="preserve">
+    <value>Two voices per key</value>
+  </data>
+  <data name="Nebula_NebulaSourceKind_Factory" xml:space="preserve">
+    <value>Factory recording</value>
+  </data>
+  <data name="Nebula_NebulaSourceKind_Recording" xml:space="preserve">
+    <value>Own recording</value>
+  </data>
+  <data name="Nebula_NebulaSourceKind_Live" xml:space="preserve">
+    <value>Live input</value>
+  </data>
+  <data name="Nebula_NebulaOrder_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Nebula_NebulaOrder_Timbre" xml:space="preserve">
+    <value>Timbre</value>
+  </data>
+  <data name="Nebula_NebulaTravel_Loop" xml:space="preserve">
+    <value>Loop</value>
+  </data>
+  <data name="Nebula_NebulaTravel_PingPong" xml:space="preserve">
+    <value>Back and forth</value>
+  </data>
+  <data name="Nebula_NebulaTravel_Once" xml:space="preserve">
+    <value>Once</value>
+  </data>
+  <data name="Nebula_NebulaScope_Note" xml:space="preserve">
+    <value>Per note</value>
+  </data>
+  <data name="Nebula_NebulaScope_Shared" xml:space="preserve">
+    <value>Shared</value>
+  </data>
+  <data name="Nebula_NebulaScope_Song" xml:space="preserve">
+    <value>With song</value>
+  </data>
+  <data name="Nebula_NebulaFlow_Flowing" xml:space="preserve">
+    <value>Flowing</value>
+  </data>
+  <data name="Nebula_NebulaFlow_Regular" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="Nebula_NebulaFlow_Beat" xml:space="preserve">
+    <value>In time</value>
+  </data>
+  <data name="Nebula_NebulaTuning_Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Nebula_NebulaTuning_Tuned" xml:space="preserve">
+    <value>Tuned</value>
+  </data>
+  <data name="Nebula_NebulaTuning_InPhase" xml:space="preserve">
+    <value>In phase</value>
+  </data>
+  <data name="Nebula_NebulaIntervals_Octave" xml:space="preserve">
+    <value>Octave</value>
+  </data>
+  <data name="Nebula_NebulaIntervals_OctaveDown" xml:space="preserve">
+    <value>Octave down</value>
+  </data>
+  <data name="Nebula_NebulaIntervals_Fifth" xml:space="preserve">
+    <value>Fifth</value>
+  </data>
+  <data name="Nebula_NebulaIntervals_Both" xml:space="preserve">
+    <value>Octave + fifth</value>
+  </data>
+  <data name="Nebula_NebulaIntervals_Scale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="Nebula_NebulaRecordingFamily_Voice" xml:space="preserve">
+    <value>Voices</value>
+  </data>
+  <data name="Nebula_NebulaRecordingFamily_Strings" xml:space="preserve">
+    <value>Strings</value>
+  </data>
+  <data name="Nebula_NebulaRecordingFamily_Winds" xml:space="preserve">
+    <value>Winds</value>
+  </data>
+  <data name="Nebula_NebulaRecordingFamily_Struck" xml:space="preserve">
+    <value>Bells and bars</value>
+  </data>
+  <data name="Nebula_NebulaRecordingFamily_Nature" xml:space="preserve">
+    <value>Nature</value>
+  </data>
+  <data name="Nebula_NebulaRecordingFamily_Electronic" xml:space="preserve">
+    <value>Electronic</value>
+  </data>
+  <data name="Nebula_NebulaModSource_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Lfo1" xml:space="preserve">
+    <value>LFO 1</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Lfo2" xml:space="preserve">
+    <value>LFO 2</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Lfo3" xml:space="preserve">
+    <value>LFO 3</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Envelope1" xml:space="preserve">
+    <value>Envelope 1</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Envelope2" xml:space="preserve">
+    <value>Envelope 2</value>
+  </data>
+  <data name="Nebula_NebulaModSource_AmplitudeEnvelope" xml:space="preserve">
+    <value>Amp envelope</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Steps" xml:space="preserve">
+    <value>Steps</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Place" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="Nebula_NebulaModSource_LiveLevel" xml:space="preserve">
+    <value>Live level</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Velocity" xml:space="preserve">
+    <value>Velocity</value>
+  </data>
+  <data name="Nebula_NebulaModSource_KeyTrack" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Aftertouch" xml:space="preserve">
+    <value>Aftertouch</value>
+  </data>
+  <data name="Nebula_NebulaModSource_ModWheel" xml:space="preserve">
+    <value>Mod wheel</value>
+  </data>
+  <data name="Nebula_NebulaModSource_PitchBend" xml:space="preserve">
+    <value>Pitch bend</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Breath" xml:space="preserve">
+    <value>Breath</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Slide" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="Nebula_NebulaModSource_RandomPerNote" xml:space="preserve">
+    <value>Random per note</value>
+  </data>
+  <data name="Nebula_NebulaModSource_PadX" xml:space="preserve">
+    <value>Pad X</value>
+  </data>
+  <data name="Nebula_NebulaModSource_PadY" xml:space="preserve">
+    <value>Pad Y</value>
+  </data>
+  <data name="Nebula_NebulaModSource_PadZ" xml:space="preserve">
+    <value>Pad Z</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro1" xml:space="preserve">
+    <value>Macro 1</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro2" xml:space="preserve">
+    <value>Macro 2</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro3" xml:space="preserve">
+    <value>Macro 3</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro4" xml:space="preserve">
+    <value>Macro 4</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro5" xml:space="preserve">
+    <value>Macro 5</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro6" xml:space="preserve">
+    <value>Macro 6</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro7" xml:space="preserve">
+    <value>Macro 7</value>
+  </data>
+  <data name="Nebula_NebulaModSource_Macro8" xml:space="preserve">
+    <value>Macro 8</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Pitch" xml:space="preserve">
+    <value>Pitch</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Position" xml:space="preserve">
+    <value>All places</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Spray" xml:space="preserve">
+    <value>Spray</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Texture" xml:space="preserve">
+    <value>Roughness</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_GrainSize" xml:space="preserve">
+    <value>All sizes</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Density" xml:space="preserve">
+    <value>All densities</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Softness" xml:space="preserve">
+    <value>Softness</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Tilt" xml:space="preserve">
+    <value>Tilt</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Interval" xml:space="preserve">
+    <value>Intervals</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Detune" xml:space="preserve">
+    <value>Detune</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Reverse" xml:space="preserve">
+    <value>Reverse</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Spread" xml:space="preserve">
+    <value>Spread</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Formant" xml:space="preserve">
+    <value>Formant</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Core" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Position1" xml:space="preserve">
+    <value>Cloud 1: place</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Position2" xml:space="preserve">
+    <value>Cloud 2: place</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Position3" xml:space="preserve">
+    <value>Cloud 3: place</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Position4" xml:space="preserve">
+    <value>Cloud 4: place</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Size1" xml:space="preserve">
+    <value>Cloud 1: size</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Size2" xml:space="preserve">
+    <value>Cloud 2: size</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Size3" xml:space="preserve">
+    <value>Cloud 3: size</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Size4" xml:space="preserve">
+    <value>Cloud 4: size</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Density1" xml:space="preserve">
+    <value>Cloud 1: density</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Density2" xml:space="preserve">
+    <value>Cloud 2: density</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Density3" xml:space="preserve">
+    <value>Cloud 3: density</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Density4" xml:space="preserve">
+    <value>Cloud 4: density</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Level1" xml:space="preserve">
+    <value>Cloud 1: level</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Level2" xml:space="preserve">
+    <value>Cloud 2: level</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Level3" xml:space="preserve">
+    <value>Cloud 3: level</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Level4" xml:space="preserve">
+    <value>Cloud 4: level</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Cutoff" xml:space="preserve">
+    <value>Filter: cutoff</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Resonance" xml:space="preserve">
+    <value>Filter: resonance</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_FilterDrive" xml:space="preserve">
+    <value>Filter: drive</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Amplitude" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Pan" xml:space="preserve">
+    <value>Pan</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Lfo1Rate" xml:space="preserve">
+    <value>LFO 1: rate</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Lfo2Rate" xml:space="preserve">
+    <value>LFO 2: rate</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_Lfo3Rate" xml:space="preserve">
+    <value>LFO 3: rate</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_FxDrive" xml:space="preserve">
+    <value>Effect: drive</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_FxChorus" xml:space="preserve">
+    <value>Effect: chorus</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_FxDelay" xml:space="preserve">
+    <value>Effect: delay</value>
+  </data>
+  <data name="Nebula_NebulaModDestination_FxReverb" xml:space="preserve">
+    <value>Effect: reverb</value>
+  </data>
+  <data name="Help_Nebula_SignalPath" xml:space="preserve">
+    <value>Signal path: nine cards in signal order, each with two main knobs and a small picture. A click shows all knobs in the detail area. A purple dot means something is moving the card.</value>
+  </data>
+  <data name="Help_Nebula_Detail" xml:space="preserve">
+    <value>Detail area: all knobs of the selected card, always in the same places. Locked knobs stay visible – click one to see why and how to unlock it.</value>
+  </data>
+  <data name="Help_Nebula_ModulationStrip" xml:space="preserve">
+    <value>Modulation: one tab per source or tool. Drag a source onto a knob to connect it; the knob then shows a purple ring.</value>
+  </data>
+  <data name="Help_Nebula_Pages" xml:space="preserve">
+    <value>Sound: signal path, recording with grains, detail area, clouds, pad or live input, and modulation strip. Effects: drive, chorus, delay and reverb. Sounds: the browser with factory sounds and your own.</value>
+  </data>
+  <data name="Help_Nebula_VoiceDisplay" xml:space="preserve">
+    <value>One field per voice: filled while it sounds, outlined when silent.</value>
+  </data>
+  <data name="Help_Nebula_Stage" xml:space="preserve">
+    <value>AF Nebula cuts a recording into short pieces, the grains, and puts them together in a new way. On the left you see the recording of the selected cloud; every sounding grain lights up where it is read. Drag the orange marker to move the place, and a dashed line to change the spray. Click anywhere else to hear that spot, and drag to move through the recording. On the right are the grains of the last two seconds: higher means a higher note, wider means a longer grain.</value>
+  </data>
+  <data name="Help_Nebula_Clouds" xml:space="preserve">
+    <value>Up to four clouds, each with its own recording and grains. A click shows its knobs; “+” switches on another one.</value>
+  </data>
+  <data name="Help_Nebula_RemoveCloud" xml:space="preserve">
+    <value>Switches off the selected cloud. Its settings are kept. One cloud always sounds.</value>
+  </data>
+  <data name="Help_Nebula_ChooseRecording" xml:space="preserve">
+    <value>Where the cloud gets its sound: one of the factory recordings, your own file, the sound of another track, an audio clip from the song, or the live input. Your own recordings are stored in the sound, up to 60 seconds. Files from your sample library are only linked.</value>
+  </data>
+  <data name="Help_Nebula_Order" xml:space="preserve">
+    <value>Time: the recording runs from left to right as it was recorded. Timbre: all moments of all clouds are sorted – dark on the left, bright on the right, smooth at the top, rough at the bottom. Similar sounds then sit next to each other, and the cross lets you play through the timbres.</value>
+  </data>
+  <data name="Help_Nebula_Side" xml:space="preserve">
+    <value>Clouds shows the levels of the four clouds. Pad is the X/Y pad for playing and controlling. Live chooses what a cloud with live input listens to: a track, a microphone or a file.</value>
+  </data>
+  <data name="Help_Nebula_Freeze" xml:space="preserve">
+    <value>Stops the live input. The last ten seconds stay, and you keep playing in them.</value>
+  </data>
+  <data name="Help_Nebula_Capture" xml:space="preserve">
+    <value>Takes the last eight seconds of the live input as this cloud's fixed recording. It is stored in the sound.</value>
+  </data>
+  <data name="Help_Nebula_Recording" xml:space="preserve">
+    <value>Recording: what the cloud is made of, which part is used, and how loud it is.</value>
+  </data>
+  <data name="Help_Nebula_Place" xml:space="preserve">
+    <value>Place: where in the recording grains are read, and how that place moves.</value>
+  </data>
+  <data name="Help_Nebula_Grains" xml:space="preserve">
+    <value>Grains: how long, how many, how soft.</value>
+  </data>
+  <data name="Help_Nebula_Tuning" xml:space="preserve">
+    <value>Tuning: whether grains follow the keys and how exactly they hit the note.</value>
+  </data>
+  <data name="Help_Nebula_Scattering" xml:space="preserve">
+    <value>Scatter: how far grains differ from each other – in pitch, direction, stereo place, level and tone.</value>
+  </data>
+  <data name="Help_Nebula_Level" xml:space="preserve">
+    <value>Volume of this cloud.</value>
+  </data>
+  <data name="Help_Nebula_Gain" xml:space="preserve">
+    <value>Evens out quiet or loud recordings.</value>
+  </data>
+  <data name="Help_Nebula_Begin" xml:space="preserve">
+    <value>The recording is used from here.</value>
+  </data>
+  <data name="Help_Nebula_End" xml:space="preserve">
+    <value>The recording is used up to here.</value>
+  </data>
+  <data name="Help_Nebula_RootNote" xml:space="preserve">
+    <value>The key at which the recording sounds at its own pitch. Turned fully left, AF Nebula detects it and shows a tick.</value>
+  </data>
+  <data name="Help_Nebula_Pan" xml:space="preserve">
+    <value>Where the cloud sits in the stereo image.</value>
+  </data>
+  <data name="Help_Nebula_Position" xml:space="preserve">
+    <value>The spot in the recording where a note begins.</value>
+  </data>
+  <data name="Help_Nebula_Scan" xml:space="preserve">
+    <value>How fast the place moves through the recording. 0 % stands still, 100 % is the recording's own speed, and to the left it runs backwards.</value>
+  </data>
+  <data name="Help_Nebula_Spray" xml:space="preserve">
+    <value>How widely grains are read around the place.</value>
+  </data>
+  <data name="Help_Nebula_Texture" xml:space="preserve">
+    <value>When ordered by timbre: smooth moments on the left, rough ones on the right.</value>
+  </data>
+  <data name="Help_Nebula_NoteOffset" xml:space="preserve">
+    <value>Every note starts at a slightly different spot. This makes chords wider.</value>
+  </data>
+  <data name="Help_Nebula_KeyToPosition" xml:space="preserve">
+    <value>High notes start later in the recording and low notes earlier (or the other way round).</value>
+  </data>
+  <data name="Help_Nebula_VelocityToPosition" xml:space="preserve">
+    <value>Hard notes start later in the recording and soft ones earlier (or the other way round).</value>
+  </data>
+  <data name="Help_Nebula_Size" xml:space="preserve">
+    <value>Length of one grain. Short grains sparkle, long ones flow into each other.</value>
+  </data>
+  <data name="Help_Nebula_Density" xml:space="preserve">
+    <value>How many grains start per second. The volume stays the same.</value>
+  </data>
+  <data name="Help_Nebula_Division" xml:space="preserve">
+    <value>The note value at which grains start.</value>
+  </data>
+  <data name="Help_Nebula_Unrest" xml:space="preserve">
+    <value>How uneven the gaps between grains are.</value>
+  </data>
+  <data name="Help_Nebula_Softness" xml:space="preserve">
+    <value>How softly a grain begins and ends. Hard edges on the left, a round swell on the right.</value>
+  </data>
+  <data name="Help_Nebula_Tilt" xml:space="preserve">
+    <value>To the left every grain sounds struck, to the right it swells.</value>
+  </data>
+  <data name="Help_Nebula_Chance" xml:space="preserve">
+    <value>How likely a grain is to sound at all. Lower values tear gaps.</value>
+  </data>
+  <data name="Help_Nebula_Pitch" xml:space="preserve">
+    <value>Pitch of the cloud in semitones.</value>
+  </data>
+  <data name="Help_Nebula_Fine" xml:space="preserve">
+    <value>Fine tuning in cents.</value>
+  </data>
+  <data name="Help_Nebula_KeyTracking" xml:space="preserve">
+    <value>How strongly grains follow the keys. At 0 % every key sounds at the same pitch.</value>
+  </data>
+  <data name="Help_Nebula_Tracking" xml:space="preserve">
+    <value>How exactly variations in the recording are evened out. Less keeps vibrato and imperfections.</value>
+  </data>
+  <data name="Help_Nebula_Formant" xml:space="preserve">
+    <value>Keeps the tone colour when you play higher or lower. A voice then stays the same voice.</value>
+  </data>
+  <data name="Help_Nebula_Core" xml:space="preserve">
+    <value>Mixes a steady, continuous tone from the same recording under the grains. It gives the sound a firm base.</value>
+  </data>
+  <data name="Help_Nebula_IntervalChance" xml:space="preserve">
+    <value>How many grains sound at another interval. The kind is chosen above the picture.</value>
+  </data>
+  <data name="Help_Nebula_DetuneCents" xml:space="preserve">
+    <value>How far single grains vary in pitch.</value>
+  </data>
+  <data name="Help_Nebula_Reverse" xml:space="preserve">
+    <value>How many grains run backwards.</value>
+  </data>
+  <data name="Help_Nebula_Spread" xml:space="preserve">
+    <value>How widely grains are spread in the stereo image.</value>
+  </data>
+  <data name="Help_Nebula_LevelScatter" xml:space="preserve">
+    <value>How different the grains are in level.</value>
+  </data>
+  <data name="Help_Nebula_FilterScatter" xml:space="preserve">
+    <value>How different the grains are in brightness.</value>
+  </data>
+  <data name="Help_Nebula_GrainLimit" xml:space="preserve">
+    <value>How many grains may sound at once. More sounds denser and needs more processing power.</value>
+  </data>
+  <data name="Help_Nebula_ScanOffset" xml:space="preserve">
+    <value>Speeds up or slows down the scan of all clouds.</value>
+  </data>
+  <data name="Help_Nebula_SizeOffset" xml:space="preserve">
+    <value>Makes the grains of all clouds shorter or longer.</value>
+  </data>
+  <data name="Help_Nebula_DensityOffset" xml:space="preserve">
+    <value>Makes all clouds thinner or denser.</value>
+  </data>
+  <data name="Help_Nebula_Scatter" xml:space="preserve">
+    <value>Scatters the unison voices across different spots of the recording.</value>
+  </data>
+  <data name="Help_Nebula_Release" xml:space="preserve">
+    <value>How long the note fades after you let go.</value>
+  </data>
+  <data name="Help_Nebula_NewSound" xml:space="preserve">
+    <value>Starts a new sound with one cloud. Ctrl+Z brings back the previous one.</value>
+  </data>
+  <data name="Help_Nebula_Variation" xml:space="preserve">
+    <value>Changes place, scan, size, density and scatter a little. Recordings, tuning and levels stay. Ctrl+Z takes you back.</value>
+  </data>
+  <data name="Help_Nebula_FilterEnvelope" xml:space="preserve">
+    <value>How far envelope 1 moves the cutoff.</value>
+  </data>
+  <data name="Help_Nebula_FilterMorph" xml:space="preserve">
+    <value>For the multimode filter a smooth move from low-pass through band-pass and high-pass to notch; for the formant filter the vowel.</value>
+  </data>
+  <data name="Help_Nebula_Hold" xml:space="preserve">
+    <value>How long full volume is held before decay begins.</value>
+  </data>
+  <data name="Help_Nebula_VoiceCount" xml:space="preserve">
+    <value>How many notes may sound at once. More voices need more processing power.</value>
+  </data>
+  <data name="Help_Nebula_Unison" xml:space="preserve">
+    <value>Several voices per key, slightly detuned.</value>
+  </data>
+  <data name="Help_Nebula_UnisonCents" xml:space="preserve">
+    <value>How far the voices of one key are detuned against each other.</value>
+  </data>
+  <data name="Help_Nebula_Width" xml:space="preserve">
+    <value>Stereo width of the whole sound.</value>
+  </data>
+  <data name="Help_Nebula_Brightness" xml:space="preserve">
+    <value>Makes the whole sound brighter or darker.</value>
+  </data>
+  <data name="Help_Nebula_Envelope1" xml:space="preserve">
+    <value>Free envelope. It also moves the filter when its envelope amount is turned up.</value>
+  </data>
+  <data name="Help_Nebula_Envelope2" xml:space="preserve">
+    <value>Free envelope, set to a slow swell by default.</value>
+  </data>
+  <data name="Help_Nebula_TabEnvelope1" xml:space="preserve">
+    <value>Free envelope. It also moves the filter when its envelope amount is turned up.</value>
+  </data>
+  <data name="Help_Nebula_TabEnvelope2" xml:space="preserve">
+    <value>Free envelope, set to a slow swell by default.</value>
+  </data>
+  <data name="Example_Observatory_Title" xml:space="preserve">
+    <value>Observatory – with AF Nebula</value>
+  </data>
+  <data name="Example_Observatory_Description" xml:space="preserve">
+    <value>Cinematic electronica in B minor at 82 BPM. Choir, harp, cello, violin, flute, glass and bass play AF Nebula, with felt piano and drums. Automation moves the pad through its recording. Tip: open the editor of the pad track and watch the grains during playback.</value>
+  </data>
 </root>
