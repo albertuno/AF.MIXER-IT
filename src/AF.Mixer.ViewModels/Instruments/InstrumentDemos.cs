@@ -32,6 +32,9 @@ public enum DemoFamily
     /// <summary>AF Nebula (Nebelfeld, Licht, Glut).</summary>
     Nebula,
 
+    /// <summary>AF Prisma (Morgenlicht, Mosaik, Puls).</summary>
+    Prisma,
+
     /// <summary>Schlagzeug und Pads.</summary>
     Drums,
 
@@ -79,6 +82,7 @@ public static class InstrumentDemos
         DemoFamily.Materia => [MateriaResonance(), MateriaPattern(), MateriaSinging()],
         DemoFamily.Vector => [VectorWander(), VectorLine(), VectorPulse()],
         DemoFamily.Nebula => [NebulaField(), NebulaLight(), NebulaEmber()],
+        DemoFamily.Prisma => [PrismaDawn(), PrismaMosaic(), PrismaPulse()],
         DemoFamily.Drums => [DrumsRock(), DrumsFunk(), DrumsElectro()],
         _ => [GeneralChords(), GeneralMelody(), GeneralRange()],
     };
@@ -195,6 +199,53 @@ public static class InstrumentDemos
         }
 
         return phrase.Build("Demo_VectorPulse", 118);
+    }
+
+    // ----- AF Prisma -----------------------------------------------------------------------------------------------
+
+    // Morgenlicht in C-Dur, 72 BPM: Akkorde mit liegenden Tönen – der Magnet rastet bei jedem Wechsel neu ein.
+    private static InstrumentDemo PrismaDawn()
+    {
+        Phrase phrase = new(16);
+        phrase.AddRange(
+        [
+            (0, 3.9, 48, 0.7), (0, 7.9, 60, 0.55), (0.25, 7.6, 64, 0.55), (0.5, 3.4, 67, 0.55), (4, 3.9, 45, 0.7), (4, 3.9, 69, 0.55),
+            (8, 3.9, 41, 0.7), (8, 3.9, 60, 0.55), (8.25, 3.6, 65, 0.55), (8.5, 3.4, 69, 0.55), (12, 3.9, 43, 0.7), (12, 3.9, 59, 0.55),
+            (12.25, 3.6, 62, 0.55), (12.5, 3.4, 67, 0.6), (6, 1.9, 76, 0.5), (10, 1.9, 72, 0.5), (14, 1.9, 74, 0.5),
+        ]);
+        return phrase.Build("Demo_PrismaDawn", 72);
+    }
+
+    // Mosaik in e-Moll, 92 BPM: eine Melodie durch alle Lagen – zeigt Anschlag, Ausklang und Formant.
+    private static InstrumentDemo PrismaMosaic()
+    {
+        Phrase phrase = new(20);
+        phrase.AddRange(
+        [
+            (0, 1.4, 64, 0.8), (1.5, 0.5, 67, 0.6), (2, 1.9, 71, 0.75), (4, 0.9, 74, 0.7), (5, 0.9, 72, 0.6), (6, 1.9, 69, 0.7),
+            (8, 1.4, 60, 0.75), (9.5, 0.5, 64, 0.6), (10, 1.9, 67, 0.7), (12, 0.9, 78, 0.85), (13, 0.9, 76, 0.65), (14, 1.9, 74, 0.7), (16, 3.6, 76, 0.75),
+            (0, 3.6, 40, 0.6), (4, 3.6, 45, 0.6), (8, 3.6, 36, 0.6), (12, 3.6, 47, 0.6), (16, 3.6, 40, 0.65),
+        ]);
+        return phrase.Build("Demo_PrismaMosaic", 92);
+    }
+
+    // Puls in d-Moll, 112 BPM: Bass auf den Zählzeiten, kurze Akkorde gegen den Takt.
+    private static InstrumentDemo PrismaPulse()
+    {
+        Phrase phrase = new(28);
+        int[] roots = [38, 34, 41, 36, 38, 34, 38];
+        int[][] chords = [[62, 65, 69], [62, 65, 70], [60, 65, 69], [60, 64, 67], [62, 65, 69], [62, 65, 70], [62, 65, 69]];
+        for (int bar = 0; bar < roots.Length; bar++)
+        {
+            double start = bar * 4.0;
+            phrase.Add(start, 1.4, roots[bar], 0.85);
+            phrase.Add(start + 1.5, 0.45, roots[bar], 0.6);
+            phrase.Add(start + 2.5, 1.2, roots[bar] + 12, 0.7);
+            phrase.AddChord(start + 0.5, 0.4, chords[bar], 0.55);
+            phrase.AddChord(start + 2.0, 0.4, chords[bar], 0.65);
+        }
+
+        return phrase.Build("Demo_PrismaPulse", 112);
     }
 
     // ----- AF Nebula -----------------------------------------------------------------------------------------------

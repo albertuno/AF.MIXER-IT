@@ -103,6 +103,9 @@ public enum ExampleProjectKind
 
     /// <summary>Filmische Elektronik mit AF Nebula: „Sternwarte“ (h-Moll, 82 BPM).</summary>
     Observatory,
+
+    /// <summary>Helle Elektronik mit AF Prisma: „Spektralfarben“ (E-Dur, 100 BPM).</summary>
+    SpectralColours,
 }
 
 /// <summary>Angaben zu einem Beispielprojekt für Menü und Ersteinrichtung.</summary>
@@ -155,6 +158,7 @@ public static partial class ExampleProjects
         new(ExampleProjectKind.Matter, "Example_Matter_Title", "Example_Matter_Description"),
         new(ExampleProjectKind.Atlas, "Example_Atlas_Title", "Example_Atlas_Description"),
         new(ExampleProjectKind.Observatory, "Example_Observatory_Title", "Example_Observatory_Description"),
+        new(ExampleProjectKind.SpectralColours, "Example_SpectralColours_Title", "Example_SpectralColours_Description"),
     ];
 
     /// <summary>Erzeugt ein Beispielprojekt; <paramref name="text"/> übersetzt Textschlüssel (Projekt- und Spurnamen).</summary>
@@ -191,6 +195,7 @@ public static partial class ExampleProjects
             ExampleProjectKind.Matter => CreateMatter(text),
             ExampleProjectKind.Atlas => CreateAtlas(text),
             ExampleProjectKind.Observatory => CreateObservatory(text),
+            ExampleProjectKind.SpectralColours => CreateSpectralColours(text),
             _ => CreatePop(text),
         };
         BalanceMix(project, kind, text);

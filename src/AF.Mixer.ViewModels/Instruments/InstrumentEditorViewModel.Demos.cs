@@ -40,6 +40,7 @@ public sealed partial class InstrumentEditorViewModel
         InstrumentKind.Materia => DemoFamily.Materia,
         InstrumentKind.Vector => DemoFamily.Vector,
         InstrumentKind.Nebula => DemoFamily.Nebula,
+        InstrumentKind.Prisma => DemoFamily.Prisma,
         InstrumentKind.Swarm => DemoFamily.Swarm,
         InstrumentKind.FmSynth => DemoFamily.Fm,
         InstrumentKind.DrumMachine or InstrumentKind.Pads => DemoFamily.Drums,

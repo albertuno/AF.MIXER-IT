@@ -13,6 +13,7 @@ using AF.Mixer.Dsp.Instruments.Saw;
 using AF.Mixer.Dsp.Instruments.Materia;
 using AF.Mixer.Dsp.Instruments.Vectors;
 using AF.Mixer.Dsp.Instruments.Nebula;
+using AF.Mixer.Dsp.Instruments.Prisma;
 using AF.Mixer.Dsp.Instruments.Swarm;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Dsp.Sampling;
@@ -86,6 +87,7 @@ public static class InstrumentFactory
             InstrumentKind.Materia => new InstrumentCreationResult(new MateriaSynthesizer((MateriaParameters)parameters), null),
             InstrumentKind.Vector => CreateVector((VectorParameters)parameters),
             InstrumentKind.Nebula => CreateNebula((NebulaParameters)parameters),
+            InstrumentKind.Prisma => CreatePrisma((PrismaParameters)parameters),
             InstrumentKind.Sampler => CreateSampler((SamplerParameters)parameters),
             InstrumentKind.GmSynth => CreateGmSynth((GmSynthParameters)parameters),
             InstrumentKind.Audio => new InstrumentCreationResult(new Audio.SilentInstrument(), null),
@@ -129,6 +131,8 @@ public static class InstrumentFactory
                 ?? (VectorPresets.FindByIdentifier(presetIdentifier) ?? VectorPresets.Default).CreateParameters(),
             InstrumentKind.Nebula => NebulaSerializer.TryDecode(trackDefinition.InstrumentData)
                 ?? (NebulaPresets.FindByIdentifier(presetIdentifier) ?? NebulaPresets.Default).CreateParameters(),
+            InstrumentKind.Prisma => PrismaSerializer.TryDecode(trackDefinition.InstrumentData)
+                ?? (PrismaPresets.FindByIdentifier(presetIdentifier) ?? PrismaPresets.Default).CreateParameters(),
             InstrumentKind.Pads => PadsSerializer.TryDecode(trackDefinition.InstrumentData)
                 ?? (PadsKits.FindByIdentifier(presetIdentifier) ?? PadsKits.Default).CreateParameters(),
             InstrumentKind.Wavetable => WaveSerializer.TryDecode(trackDefinition.InstrumentData)
@@ -165,6 +169,13 @@ public static class InstrumentFactory
     private static InstrumentCreationResult CreateNebula(NebulaParameters parameters)
     {
         NebulaSynthesizer synthesizer = new(parameters);
+        return new InstrumentCreationResult(synthesizer, synthesizer.MissingFileCount > 0 ? "missing:" + synthesizer.MissingFileCount.ToString(CultureInfo.InvariantCulture) : null);
+    }
+
+    // Fehlende Aufnahmen einer Quelle meldet die Karte wie bei AF Pads; die übrigen Quellen klingen weiter.
+    private static InstrumentCreationResult CreatePrisma(PrismaParameters parameters)
+    {
+        PrismaSynthesizer synthesizer = new(parameters);
         return new InstrumentCreationResult(synthesizer, synthesizer.MissingFileCount > 0 ? "missing:" + synthesizer.MissingFileCount.ToString(CultureInfo.InvariantCulture) : null);
     }
 

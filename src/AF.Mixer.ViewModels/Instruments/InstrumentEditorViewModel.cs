@@ -54,6 +54,8 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
     private VectorEditorViewModel? _vectorEditor;
     private readonly NebulaEditorServices? _nebulaServices;
     private NebulaEditorViewModel? _nebulaEditor;
+    private readonly PrismaEditorServices? _prismaServices;
+    private PrismaEditorViewModel? _prismaEditor;
 
     /// <summary>Erzeugt das Fenster-Modell.</summary>
     /// <param name="track">Spur.</param>
@@ -73,7 +75,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
     /// <param name="samplerServices">Dialoge, Projekt-Dienste und Stem-Trennung für den Editor des AF Sampler (optional).</param>
     /// <param name="sawServices">Preset-Bibliothek und Dialoge für den Editor von AF Saw (optional).</param>
     /// <param name="gmServices">Klangbank des Projekts, Datei-Dialog und Favoriten für den Editor des AF GMSynth (optional).</param>
-    public InstrumentEditorViewModel(TrackViewModel track, InstrumentCardViewModel card, ILocalizationService localizationService, Action<InstrumentEditorViewModel> close, UndoHistory undoHistory, AreaLevel level, FmEditorServices? fmServices = null, MonoEditorServices? monoServices = null, OrganEditorServices? organServices = null, IEditorLayoutStore? layoutStore = null, KeysEditorServices? keysServices = null, WaveEditorServices? waveServices = null, PolyEditorServices? polyServices = null, PadsEditorServices? padsServices = null, SamplerEditorServices? samplerServices = null, SawEditorServices? sawServices = null, GmEditorServices? gmServices = null, RackEditorServices? rackServices = null, SwarmEditorServices? swarmServices = null, MateriaEditorServices? materiaServices = null, VectorEditorServices? vectorServices = null, NebulaEditorServices? nebulaServices = null)
+    public InstrumentEditorViewModel(TrackViewModel track, InstrumentCardViewModel card, ILocalizationService localizationService, Action<InstrumentEditorViewModel> close, UndoHistory undoHistory, AreaLevel level, FmEditorServices? fmServices = null, MonoEditorServices? monoServices = null, OrganEditorServices? organServices = null, IEditorLayoutStore? layoutStore = null, KeysEditorServices? keysServices = null, WaveEditorServices? waveServices = null, PolyEditorServices? polyServices = null, PadsEditorServices? padsServices = null, SamplerEditorServices? samplerServices = null, SawEditorServices? sawServices = null, GmEditorServices? gmServices = null, RackEditorServices? rackServices = null, SwarmEditorServices? swarmServices = null, MateriaEditorServices? materiaServices = null, VectorEditorServices? vectorServices = null, NebulaEditorServices? nebulaServices = null, PrismaEditorServices? prismaServices = null)
     {
         Layout = new EditorLayoutViewModel(layoutStore ?? new MemoryEditorLayoutStore());
         Track = track;
@@ -96,6 +98,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
         _materiaServices = materiaServices;
         _vectorServices = vectorServices;
         _nebulaServices = nebulaServices;
+        _prismaServices = prismaServices;
         Level = level;
         level.PropertyChanged += (_, _) =>
         {
@@ -115,6 +118,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
             OnPropertyChanged(nameof(ShowsMateriaEditor));
             OnPropertyChanged(nameof(ShowsVectorEditor));
             OnPropertyChanged(nameof(ShowsNebulaEditor));
+            OnPropertyChanged(nameof(ShowsPrismaEditor));
             OnPropertyChanged(nameof(ShowsParameterList));
             OnPropertyChanged(nameof(ShowsGenericContent));
         };
@@ -173,7 +177,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
     public bool IsPlugin => Card.IsPlugin;
 
     /// <summary>True für eingebaute Instrumente ohne eigenen Editor (allgemeine Reglerliste).</summary>
-    public bool IsBuiltIn => !Card.IsPlugin && _fmEditor is null && _monoEditor is null && _organEditor is null && _keysEditor is null && _waveEditor is null && _polyEditor is null && _sawEditor is null && _padsEditor is null && _samplerEditor is null && _gmEditor is null && _rackEditor is null && _swarmEditor is null && _materiaEditor is null && _vectorEditor is null && _nebulaEditor is null;
+    public bool IsBuiltIn => !Card.IsPlugin && _fmEditor is null && _monoEditor is null && _organEditor is null && _keysEditor is null && _waveEditor is null && _polyEditor is null && _sawEditor is null && _padsEditor is null && _samplerEditor is null && _gmEditor is null && _rackEditor is null && _swarmEditor is null && _materiaEditor is null && _vectorEditor is null && _nebulaEditor is null && _prismaEditor is null;
 
     /// <summary>Eingebautes Instrument (kein Plugin): Vergleich und Zurücksetzen in der Kopfzeile.</summary>
     public bool IsBuiltInInstrument => !Card.IsPlugin;
@@ -182,10 +186,10 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
     public bool ShowsFmEditor => _fmEditor is not null;
 
     /// <summary>Die allgemeine Reglerliste zeigen.</summary>
-    public bool ShowsParameterList => !Card.IsPlugin && !ShowsFmEditor && !ShowsMonoEditor && !ShowsOrganEditor && !ShowsKeysEditor && !ShowsWaveEditor && !ShowsPolyEditor && !ShowsSawEditor && !ShowsPadsEditor && !ShowsSamplerEditor && !ShowsGmEditor && !ShowsRackEditor && !ShowsSwarmEditor && !ShowsMateriaEditor && !ShowsVectorEditor && !ShowsNebulaEditor;
+    public bool ShowsParameterList => !Card.IsPlugin && !ShowsFmEditor && !ShowsMonoEditor && !ShowsOrganEditor && !ShowsKeysEditor && !ShowsWaveEditor && !ShowsPolyEditor && !ShowsSawEditor && !ShowsPadsEditor && !ShowsSamplerEditor && !ShowsGmEditor && !ShowsRackEditor && !ShowsSwarmEditor && !ShowsMateriaEditor && !ShowsVectorEditor && !ShowsNebulaEditor && !ShowsPrismaEditor;
 
     /// <summary>Weder FM- noch AF-Mono-Editor: allgemeiner Inhalt (Reglerliste bzw. Plugin).</summary>
-    public bool ShowsGenericContent => !ShowsFmEditor && !ShowsMonoEditor && !ShowsOrganEditor && !ShowsKeysEditor && !ShowsWaveEditor && !ShowsPolyEditor && !ShowsSawEditor && !ShowsPadsEditor && !ShowsSamplerEditor && !ShowsGmEditor && !ShowsRackEditor && !ShowsSwarmEditor && !ShowsMateriaEditor && !ShowsVectorEditor && !ShowsNebulaEditor;
+    public bool ShowsGenericContent => !ShowsFmEditor && !ShowsMonoEditor && !ShowsOrganEditor && !ShowsKeysEditor && !ShowsWaveEditor && !ShowsPolyEditor && !ShowsSawEditor && !ShowsPadsEditor && !ShowsSamplerEditor && !ShowsGmEditor && !ShowsRackEditor && !ShowsSwarmEditor && !ShowsMateriaEditor && !ShowsVectorEditor && !ShowsNebulaEditor && !ShowsPrismaEditor;
 
     /// <summary>Den Editor des AF GMSynth zeigen (alle Stufen).</summary>
     public bool ShowsGmEditor => _gmEditor is not null;
@@ -243,6 +247,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
                 : _materiaEditor is not null ? "Materia|" + _materiaEditor.Page
                 : _vectorEditor is not null ? "Vector|" + _vectorEditor.Page
                 : _nebulaEditor is not null ? "Nebula|" + _nebulaEditor.Page
+                : _prismaEditor is not null ? "Prisma|" + _prismaEditor.Page
                 : _padsEditor is not null ? "Pads|" + _padsEditor.Page
                 : _samplerEditor is not null ? "Sampler|" + _samplerEditor.Sound.Mode
                 : Card.IsPlugin ? "Plugin" : "Generic";
@@ -300,6 +305,12 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
 
     /// <summary>Eigener Editor von AF Nebula; null bei anderen Instrumenten.</summary>
     public NebulaEditorViewModel? NebulaEditor => _nebulaEditor;
+
+    /// <summary>Den Editor von AF Prisma zeigen (auf allen Stufen dieselbe Oberfläche).</summary>
+    public bool ShowsPrismaEditor => _prismaEditor is not null;
+
+    /// <summary>Eigener Editor von AF Prisma; null bei anderen Instrumenten.</summary>
+    public PrismaEditorViewModel? PrismaEditor => _prismaEditor;
 
     /// <summary>Editor von AF Pads anzeigen.</summary>
     public bool ShowsPadsEditor => _padsEditor is not null;
@@ -441,7 +452,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
         _ = Track.ApplySoundAsync(newSound, "Edit_ChangeSound");
     }
 
-    private bool CanResetSound() => Card.ResetCommand.CanExecute(null) || _fmEditor?.IsEdited == true || _monoEditor?.IsEdited == true || _organEditor?.IsEdited == true || _keysEditor?.IsEdited == true || _waveEditor?.IsEdited == true || _polyEditor?.IsEdited == true || _sawEditor?.IsEdited == true || _padsEditor?.IsEdited == true || _samplerEditor?.IsEdited == true || _swarmEditor?.IsEdited == true || _materiaEditor?.IsEdited == true || _vectorEditor?.IsEdited == true || _nebulaEditor?.IsEdited == true;
+    private bool CanResetSound() => Card.ResetCommand.CanExecute(null) || _fmEditor?.IsEdited == true || _monoEditor?.IsEdited == true || _organEditor?.IsEdited == true || _keysEditor?.IsEdited == true || _waveEditor?.IsEdited == true || _polyEditor?.IsEdited == true || _sawEditor?.IsEdited == true || _padsEditor?.IsEdited == true || _samplerEditor?.IsEdited == true || _swarmEditor?.IsEdited == true || _materiaEditor?.IsEdited == true || _vectorEditor?.IsEdited == true || _nebulaEditor?.IsEdited == true || _prismaEditor?.IsEdited == true;
 
     private void ResetSound()
     {
@@ -488,6 +499,11 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
         if (_nebulaEditor?.IsEdited == true)
         {
             _nebulaEditor.RevertToPresetCommand.Execute(null);
+        }
+
+        if (_prismaEditor?.IsEdited == true)
+        {
+            _prismaEditor.RevertToPresetCommand.Execute(null);
         }
 
         if (_sawEditor?.IsEdited == true)
@@ -554,6 +570,7 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
         UpdateMateriaEditor();
         UpdateVectorEditor();
         UpdateNebulaEditor();
+        UpdatePrismaEditor();
         RaiseLayoutScopeIfChanged();
         bool isFm = Track.InstrumentKind == InstrumentKind.FmSynth && !Card.IsPlugin;
         if (isFm == _fmEditor is not null)
@@ -974,6 +991,40 @@ public sealed partial class InstrumentEditorViewModel : ObservableObject
 
         OnPropertyChanged(nameof(NebulaEditor));
         OnPropertyChanged(nameof(ShowsNebulaEditor));
+        OnPropertyChanged(nameof(IsBuiltIn));
+        OnPropertyChanged(nameof(ShowsParameterList));
+        OnPropertyChanged(nameof(ShowsGenericContent));
+    }
+
+    private void UpdatePrismaEditor()
+    {
+        bool isPrisma = Track.InstrumentKind == InstrumentKind.Prisma && !Card.IsPlugin;
+        if (isPrisma == _prismaEditor is not null)
+        {
+            return;
+        }
+
+        _prismaEditor?.EndAudition();
+        _prismaEditor = isPrisma ? new PrismaEditorViewModel(Track, Card, _localizationService, _undoHistory, Level, _prismaServices) : null;
+        if (_prismaEditor is not null)
+        {
+            _prismaEditor.PropertyChanged += (_, _) =>
+            {
+                ResetCommand?.NotifyCanExecuteChanged();
+                RaiseLayoutScopeIfChanged();
+            };
+        }
+
+        bool isNeverOpened = WindowState.Left is null && WindowState.Width <= InstrumentEditorWindowState.DefaultWidth;
+        if (isPrisma && isNeverOpened)
+        {
+            // Noch nie geöffnet: Platz für Signalweg, Bühne, Detailfeld und Modulationsleiste.
+            WindowState.Width = InstrumentEditorWindowState.PrismaDefaultWidth;
+            WindowState.Height = InstrumentEditorWindowState.PrismaDefaultHeight;
+        }
+
+        OnPropertyChanged(nameof(PrismaEditor));
+        OnPropertyChanged(nameof(ShowsPrismaEditor));
         OnPropertyChanged(nameof(IsBuiltIn));
         OnPropertyChanged(nameof(ShowsParameterList));
         OnPropertyChanged(nameof(ShowsGenericContent));

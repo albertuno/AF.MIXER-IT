@@ -31,6 +31,7 @@ public sealed class HelpCenterTests
         Assert.Equal("instruments", HelpArticles.ForHelpKey("Help_Pads_Pages")!.Id);
         Assert.Equal("instruments", HelpArticles.ForHelpKey("Help_Vector_Sharpness")!.Id);
         Assert.Equal("instruments", HelpArticles.ForHelpKey("Help_Nebula_Spray")!.Id);
+        Assert.Equal("instruments", HelpArticles.ForHelpKey("Help_Prisma_Magnet")!.Id);
         Assert.Equal("instruments", HelpArticles.ForHelpKey("Help_Materia_Material")!.Id);
         Assert.Null(HelpArticles.ForHelpKey("Print_Something"));
         Assert.Equal("arrangement", HelpArticles.ForHelpKey("Help_TrackColor")!.Id);

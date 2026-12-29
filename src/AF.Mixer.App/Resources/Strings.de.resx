@@ -25419,4 +25419,916 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Example_Observatory_Description" xml:space="preserve">
     <value>Filmische Elektronik in h-Moll mit 82 BPM. Chor, Harfe, Cello, Geige, Flöte, Glas und Bass spielen AF Nebula, dazu Filzklavier und Schlagzeug. Die Automation fährt mit der Fläche durch ihre Aufnahme. Tipp: Öffne den Editor der Spur „Fläche“ und sieh beim Abspielen auf die Körner.</value>
   </data>
+  <data name="Edit_PrismaSound" xml:space="preserve">
+    <value>AF-Prisma-Klang ändern</value>
+  </data>
+  <data name="Prisma_ModuleSources" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
+  <data name="Prisma_ModuleMorph" xml:space="preserve">
+    <value>Morph</value>
+  </data>
+  <data name="Prisma_ModuleRefraction" xml:space="preserve">
+    <value>Brechung</value>
+  </data>
+  <data name="Prisma_ModuleRelief" xml:space="preserve">
+    <value>Relief</value>
+  </data>
+  <data name="Prisma_ModuleFade" xml:space="preserve">
+    <value>Ausklang</value>
+  </data>
+  <data name="Prisma_ModuleFan" xml:space="preserve">
+    <value>Fächer</value>
+  </data>
+  <data name="Prisma_ModuleAmplifier" xml:space="preserve">
+    <value>Verstärker</value>
+  </data>
+  <data name="Prisma_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Prisma_Sources" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
+  <data name="Prisma_Morphing" xml:space="preserve">
+    <value>Morph</value>
+  </data>
+  <data name="Prisma_Refraction" xml:space="preserve">
+    <value>Brechung</value>
+  </data>
+  <data name="Prisma_Relief" xml:space="preserve">
+    <value>Relief</value>
+  </data>
+  <data name="Prisma_Fade" xml:space="preserve">
+    <value>Ausklang</value>
+  </data>
+  <data name="Prisma_Fan" xml:space="preserve">
+    <value>Fächer</value>
+  </data>
+  <data name="Prisma_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Prisma_Scan" xml:space="preserve">
+    <value>Lauf</value>
+  </data>
+  <data name="Prisma_Tone" xml:space="preserve">
+    <value>Töne</value>
+  </data>
+  <data name="Prisma_Noise" xml:space="preserve">
+    <value>Geräusch</value>
+  </data>
+  <data name="Prisma_Strike" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Prisma_Begin" xml:space="preserve">
+    <value>Anfang</value>
+  </data>
+  <data name="Prisma_End" xml:space="preserve">
+    <value>Ende</value>
+  </data>
+  <data name="Prisma_Pitch" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Prisma_Fine" xml:space="preserve">
+    <value>Fein</value>
+  </data>
+  <data name="Prisma_RootNote" xml:space="preserve">
+    <value>Grundton</value>
+  </data>
+  <data name="Prisma_Formant" xml:space="preserve">
+    <value>Formant</value>
+  </data>
+  <data name="Prisma_Travel" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="Prisma_Morph" xml:space="preserve">
+    <value>Morph</value>
+  </data>
+  <data name="Prisma_MorphPitch" xml:space="preserve">
+    <value>Tonhöhen</value>
+  </data>
+  <data name="Prisma_MorphColor" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="Prisma_MorphMotion" xml:space="preserve">
+    <value>Bewegung</value>
+  </data>
+  <data name="Prisma_MorphNoise" xml:space="preserve">
+    <value>Geräusch</value>
+  </data>
+  <data name="Prisma_KeyToMorph" xml:space="preserve">
+    <value>Taste → B</value>
+  </data>
+  <data name="Prisma_VelocityToMorph" xml:space="preserve">
+    <value>Anschlag → B</value>
+  </data>
+  <data name="Prisma_MorphTogether" xml:space="preserve">
+    <value>Gemeinsam</value>
+  </data>
+  <data name="Prisma_MorphSplit" xml:space="preserve">
+    <value>Getrennt</value>
+  </data>
+  <data name="Prisma_Stretch" xml:space="preserve">
+    <value>Dehnen</value>
+  </data>
+  <data name="Prisma_Shift" xml:space="preserve">
+    <value>Versetzen</value>
+  </data>
+  <data name="Prisma_Magnet" xml:space="preserve">
+    <value>Magnet</value>
+  </data>
+  <data name="Prisma_OddEven" xml:space="preserve">
+    <value>Teiltöne</value>
+  </data>
+  <data name="Prisma_Jitter" xml:space="preserve">
+    <value>Unruhe</value>
+  </data>
+  <data name="Prisma_PartialCount" xml:space="preserve">
+    <value>Höchstzahl</value>
+  </data>
+  <data name="Prisma_BothKinds" xml:space="preserve">
+    <value>alle</value>
+  </data>
+  <data name="Prisma_OddOnly" xml:space="preserve">
+    <value>ungerade</value>
+  </data>
+  <data name="Prisma_EvenOnly" xml:space="preserve">
+    <value>gerade</value>
+  </data>
+  <data name="Prisma_Cutoff" xml:space="preserve">
+    <value>Frequenz</value>
+  </data>
+  <data name="Prisma_Slope" xml:space="preserve">
+    <value>Flanke</value>
+  </data>
+  <data name="Prisma_Resonance" xml:space="preserve">
+    <value>Betonung</value>
+  </data>
+  <data name="Prisma_EnvelopeOctaves" xml:space="preserve">
+    <value>Hüllkurve</value>
+  </data>
+  <data name="Prisma_KeyTracking" xml:space="preserve">
+    <value>Tastatur</value>
+  </data>
+  <data name="Prisma_VelocityOctaves" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Prisma_BassGuard" xml:space="preserve">
+    <value>Bass-Schutz</value>
+  </data>
+  <data name="Prisma_Rise" xml:space="preserve">
+    <value>Anstieg</value>
+  </data>
+  <data name="Prisma_Damping" xml:space="preserve">
+    <value>Dämpfung</value>
+  </data>
+  <data name="Prisma_Blur" xml:space="preserve">
+    <value>Verwischen</value>
+  </data>
+  <data name="Prisma_Tilt" xml:space="preserve">
+    <value>Neigung</value>
+  </data>
+  <data name="Prisma_Freeze" xml:space="preserve">
+    <value>Einfrieren</value>
+  </data>
+  <data name="Prisma_Spread" xml:space="preserve">
+    <value>Verteilen</value>
+  </data>
+  <data name="Prisma_Wander" xml:space="preserve">
+    <value>Wandern</value>
+  </data>
+  <data name="Prisma_WanderHertz" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Prisma_Beating" xml:space="preserve">
+    <value>Schwebung</value>
+  </data>
+  <data name="Prisma_BassCenter" xml:space="preserve">
+    <value>Bass mittig</value>
+  </data>
+  <data name="Prisma_MorphOffset" xml:space="preserve">
+    <value>Morph</value>
+  </data>
+  <data name="Prisma_StretchOffset" xml:space="preserve">
+    <value>Dehnen</value>
+  </data>
+  <data name="Prisma_MagnetOffset" xml:space="preserve">
+    <value>Magnet</value>
+  </data>
+  <data name="Prisma_DampingOffset" xml:space="preserve">
+    <value>Dämpfung</value>
+  </data>
+  <data name="Prisma_DescMorphTogether" xml:space="preserve">
+    <value>Alle Bestandteile verwandeln sich zusammen.</value>
+  </data>
+  <data name="Prisma_DescMorphSplit" xml:space="preserve">
+    <value>Jeder Bestandteil verwandelt sich für sich.</value>
+  </data>
+  <data name="Prisma_DescMagnetFree" xml:space="preserve">
+    <value>Teiltöne liegen, wie die Quellen sie vorgeben.</value>
+  </data>
+  <data name="Prisma_DescMagnetSemitones" xml:space="preserve">
+    <value>Teiltöne rasten auf Halbtöne ein.</value>
+  </data>
+  <data name="Prisma_DescMagnetScale" xml:space="preserve">
+    <value>Teiltöne rasten auf die Tonleiter des Songs ein.</value>
+  </data>
+  <data name="Prisma_DescMagnetChord" xml:space="preserve">
+    <value>Teiltöne rasten auf die gespielten Töne ein.</value>
+  </data>
+  <data name="Prisma_DescReliefLowPass" xml:space="preserve">
+    <value>Dämpft alles über der Frequenz, sanft bis senkrecht.</value>
+  </data>
+  <data name="Prisma_DescReliefBand" xml:space="preserve">
+    <value>Lässt nur einen Bereich um die Frequenz übrig.</value>
+  </data>
+  <data name="Prisma_DescReliefComb" xml:space="preserve">
+    <value>Hebt Teiltöne in gleichen Abständen heraus.</value>
+  </data>
+  <data name="Prisma_DescReliefVowel" xml:space="preserve">
+    <value>Formt die Teiltöne wie ein Mund: u, o, a, e, i.</value>
+  </data>
+  <data name="Prisma_DescReliefDrawn" xml:space="preserve">
+    <value>Deine Kurve. Zeichne sie im Bild „Spektrum und Relief“.</value>
+  </data>
+  <data name="Prisma_DescFade" xml:space="preserve">
+    <value>Wann jeder Teilton einsetzt und wie lange er klingt.</value>
+  </data>
+  <data name="Prisma_DescFan" xml:space="preserve">
+    <value>Wo die Teiltöne im Raum stehen und wie sie wandern.</value>
+  </data>
+  <data name="Prisma_DescAmplifier" xml:space="preserve">
+    <value>Lautstärke je Note.</value>
+  </data>
+  <data name="Prisma_DescLive" xml:space="preserve">
+    <value>Zerlegt den Live-Eingang laufend, die letzten zehn Sekunden.</value>
+  </data>
+  <data name="Prisma_DescDrawn" xml:space="preserve">
+    <value>Zeichne die Stärke von 64 Teiltönen mit der Maus.</value>
+  </data>
+  <data name="Prisma_DescMissing" xml:space="preserve">
+    <value>Die Aufnahme wurde nicht gefunden. Wähle eine andere.</value>
+  </data>
+  <data name="Prisma_DescHarmonic" xml:space="preserve">
+    <value>Obertöne auf {0} · {1:0.0} s</value>
+  </data>
+  <data name="Prisma_DescInharmonic" xml:space="preserve">
+    <value>{0} eigene Teiltöne · {1:0.0} s</value>
+  </data>
+  <data name="Prisma_ReasonMagnetFree" xml:space="preserve">
+    <value>Der Magnet ist aus: Die Teiltöne liegen frei.</value>
+  </data>
+  <data name="Prisma_FixMagnetChord" xml:space="preserve">
+    <value>Auf Akkorde einrasten</value>
+  </data>
+  <data name="Prisma_SourceHint" xml:space="preserve">
+    <value>Quelle {0}: {1}</value>
+  </data>
+  <data name="Prisma_ChooseSource" xml:space="preserve">
+    <value>Wählen …</value>
+  </data>
+  <data name="Prisma_LoadRecording" xml:space="preserve">
+    <value>Aufnahme laden …</value>
+  </data>
+  <data name="Prisma_FromTrack" xml:space="preserve">
+    <value>Klang einer Spur</value>
+  </data>
+  <data name="Prisma_FromClip" xml:space="preserve">
+    <value>Audio-Clip des Songs</value>
+  </data>
+  <data name="Prisma_UseLive" xml:space="preserve">
+    <value>Live-Eingang</value>
+  </data>
+  <data name="Prisma_UseDrawn" xml:space="preserve">
+    <value>Teiltöne zeichnen</value>
+  </data>
+  <data name="Prisma_FromLibrary" xml:space="preserve">
+    <value>Bibliothek</value>
+  </data>
+  <data name="Prisma_InSound" xml:space="preserve">
+    <value>Im Klang gespeichert</value>
+  </data>
+  <data name="Prisma_RecordingFailed" xml:space="preserve">
+    <value>„{0}“ lässt sich nicht als Aufnahme verwenden.</value>
+  </data>
+  <data name="Prisma_RecordingCut" xml:space="preserve">
+    <value>„{0}“ ist länger als 60 Sekunden. Im Klang stehen die ersten 60.</value>
+  </data>
+  <data name="Prisma_LiveSilent" xml:space="preserve">
+    <value>Am Live-Eingang war noch nichts zu hören.</value>
+  </data>
+  <data name="Prisma_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Prisma_LiveFreeze" xml:space="preserve">
+    <value>Eingang einfrieren</value>
+  </data>
+  <data name="Prisma_Capture" xml:space="preserve">
+    <value>Aufnehmen</value>
+  </data>
+  <data name="Prisma_Stage" xml:space="preserve">
+    <value>Prisma</value>
+  </data>
+  <data name="Prisma_SpectrumTitle" xml:space="preserve">
+    <value>Spektrum und Relief</value>
+  </data>
+  <data name="Prisma_PartialsSounding" xml:space="preserve">
+    <value>{0} Teiltöne</value>
+  </data>
+  <data name="Prisma_HintStage" xml:space="preserve">
+    <value>Am Prisma ziehen: Morph · Strahl anklicken: diesen Teilton hören</value>
+  </data>
+  <data name="Prisma_HintRelief" xml:space="preserve">
+    <value>Ziehen zeichnet das Relief</value>
+  </data>
+  <data name="Prisma_Shares" xml:space="preserve">
+    <value>Verwandlung</value>
+  </data>
+  <data name="Prisma_SharesHint" xml:space="preserve">
+    <value>Woher kommt was?</value>
+  </data>
+  <data name="Prisma_Before" xml:space="preserve">
+    <value>vorher</value>
+  </data>
+  <data name="Prisma_After" xml:space="preserve">
+    <value>nachher</value>
+  </data>
+  <data name="Prisma_NewSound" xml:space="preserve">
+    <value>Neuer Klang</value>
+  </data>
+  <data name="Prisma_Variation" xml:space="preserve">
+    <value>Variation</value>
+  </data>
+  <data name="Demo_PrismaDawn" xml:space="preserve">
+    <value>Morgenlicht</value>
+  </data>
+  <data name="Help_Demo_PrismaDawn" xml:space="preserve">
+    <value>Weite Akkorde mit liegenden Tönen – der Magnet rastet bei jedem Wechsel neu ein.</value>
+  </data>
+  <data name="Demo_PrismaMosaic" xml:space="preserve">
+    <value>Mosaik</value>
+  </data>
+  <data name="Help_Demo_PrismaMosaic" xml:space="preserve">
+    <value>Eine Melodie durch alle Lagen – so hörst du Anschlag, Ausklang und Formant.</value>
+  </data>
+  <data name="Demo_PrismaPulse" xml:space="preserve">
+    <value>Puls</value>
+  </data>
+  <data name="Help_Demo_PrismaPulse" xml:space="preserve">
+    <value>Bass und kurze Akkorde gegen den Takt – für Bässe und bewegte Klänge.</value>
+  </data>
+  <data name="Prisma_Hold" xml:space="preserve">
+    <value>Halten</value>
+  </data>
+  <data name="Prisma_VoiceCount" xml:space="preserve">
+    <value>Stimmen</value>
+  </data>
+  <data name="Prisma_Unison" xml:space="preserve">
+    <value>Unisono</value>
+  </data>
+  <data name="Prisma_UnisonCents" xml:space="preserve">
+    <value>Verstimmen</value>
+  </data>
+  <data name="Prisma_Scatter" xml:space="preserve">
+    <value>Verteilen</value>
+  </data>
+  <data name="Prisma_Width" xml:space="preserve">
+    <value>Breite</value>
+  </data>
+  <data name="Prisma_Brightness" xml:space="preserve">
+    <value>Helligkeit</value>
+  </data>
+  <data name="Prisma_Envelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Prisma_Envelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Prisma_TabEnvelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Prisma_TabEnvelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Prisma_ReasonUnisonOff" xml:space="preserve">
+    <value>Unisono steht auf einer Stimme.</value>
+  </data>
+  <data name="Prisma_FixUnisonOn" xml:space="preserve">
+    <value>Zwei Stimmen je Taste</value>
+  </data>
+  <data name="Prisma_PrismaSourceKind_Factory" xml:space="preserve">
+    <value>Werksspektrum</value>
+  </data>
+  <data name="Prisma_PrismaSourceKind_Recording" xml:space="preserve">
+    <value>Eigene Aufnahme</value>
+  </data>
+  <data name="Prisma_PrismaSourceKind_Drawn" xml:space="preserve">
+    <value>Gezeichnet</value>
+  </data>
+  <data name="Prisma_PrismaSourceKind_Live" xml:space="preserve">
+    <value>Live-Eingang</value>
+  </data>
+  <data name="Prisma_PrismaTravel_Loop" xml:space="preserve">
+    <value>Schleife</value>
+  </data>
+  <data name="Prisma_PrismaTravel_PingPong" xml:space="preserve">
+    <value>Hin und her</value>
+  </data>
+  <data name="Prisma_PrismaTravel_Once" xml:space="preserve">
+    <value>Einmal</value>
+  </data>
+  <data name="Prisma_PrismaMagnetTarget_Free" xml:space="preserve">
+    <value>Frei</value>
+  </data>
+  <data name="Prisma_PrismaMagnetTarget_Semitones" xml:space="preserve">
+    <value>Halbtöne</value>
+  </data>
+  <data name="Prisma_PrismaMagnetTarget_Scale" xml:space="preserve">
+    <value>Tonleiter</value>
+  </data>
+  <data name="Prisma_PrismaMagnetTarget_Chord" xml:space="preserve">
+    <value>Akkord</value>
+  </data>
+  <data name="Prisma_PrismaReliefType_LowPass" xml:space="preserve">
+    <value>Tiefpass</value>
+  </data>
+  <data name="Prisma_PrismaReliefType_Band" xml:space="preserve">
+    <value>Band</value>
+  </data>
+  <data name="Prisma_PrismaReliefType_Comb" xml:space="preserve">
+    <value>Kamm</value>
+  </data>
+  <data name="Prisma_PrismaReliefType_Vowel" xml:space="preserve">
+    <value>Vokal</value>
+  </data>
+  <data name="Prisma_PrismaReliefType_Drawn" xml:space="preserve">
+    <value>Gezeichnet</value>
+  </data>
+  <data name="Prisma_PrismaFanPattern_Scattered" xml:space="preserve">
+    <value>Gestreut</value>
+  </data>
+  <data name="Prisma_PrismaFanPattern_LowToHigh" xml:space="preserve">
+    <value>Tief links, hoch rechts</value>
+  </data>
+  <data name="Prisma_PrismaFanPattern_Alternating" xml:space="preserve">
+    <value>Abwechselnd</value>
+  </data>
+  <data name="Prisma_PrismaSpectrumFamily_Voice" xml:space="preserve">
+    <value>Stimmen</value>
+  </data>
+  <data name="Prisma_PrismaSpectrumFamily_Strings" xml:space="preserve">
+    <value>Streicher und Saiten</value>
+  </data>
+  <data name="Prisma_PrismaSpectrumFamily_Winds" xml:space="preserve">
+    <value>Bläser</value>
+  </data>
+  <data name="Prisma_PrismaSpectrumFamily_Struck" xml:space="preserve">
+    <value>Glocken und Klangstäbe</value>
+  </data>
+  <data name="Prisma_PrismaSpectrumFamily_Shape" xml:space="preserve">
+    <value>Freie Formen</value>
+  </data>
+  <data name="Prisma_PrismaSpectrumFamily_Nature" xml:space="preserve">
+    <value>Natur</value>
+  </data>
+  <data name="Prisma_PrismaModSource_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Lfo1" xml:space="preserve">
+    <value>LFO 1</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Lfo2" xml:space="preserve">
+    <value>LFO 2</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Lfo3" xml:space="preserve">
+    <value>LFO 3</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Envelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Envelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Prisma_PrismaModSource_AmplitudeEnvelope" xml:space="preserve">
+    <value>Hüllk. Lautstärke</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Steps" xml:space="preserve">
+    <value>Schritte</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Place" xml:space="preserve">
+    <value>Stelle in A</value>
+  </data>
+  <data name="Prisma_PrismaModSource_LiveLevel" xml:space="preserve">
+    <value>Pegel Live</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Velocity" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Prisma_PrismaModSource_KeyTrack" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Aftertouch" xml:space="preserve">
+    <value>Druck</value>
+  </data>
+  <data name="Prisma_PrismaModSource_ModWheel" xml:space="preserve">
+    <value>Mod-Rad</value>
+  </data>
+  <data name="Prisma_PrismaModSource_PitchBend" xml:space="preserve">
+    <value>Pitchbend</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Breath" xml:space="preserve">
+    <value>Atem</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Slide" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="Prisma_PrismaModSource_RandomPerNote" xml:space="preserve">
+    <value>Zufall je Note</value>
+  </data>
+  <data name="Prisma_PrismaModSource_PadX" xml:space="preserve">
+    <value>Pad X</value>
+  </data>
+  <data name="Prisma_PrismaModSource_PadY" xml:space="preserve">
+    <value>Pad Y</value>
+  </data>
+  <data name="Prisma_PrismaModSource_PadZ" xml:space="preserve">
+    <value>Pad Z</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro1" xml:space="preserve">
+    <value>Makro 1</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro2" xml:space="preserve">
+    <value>Makro 2</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro3" xml:space="preserve">
+    <value>Makro 3</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro4" xml:space="preserve">
+    <value>Makro 4</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro5" xml:space="preserve">
+    <value>Makro 5</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro6" xml:space="preserve">
+    <value>Makro 6</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro7" xml:space="preserve">
+    <value>Makro 7</value>
+  </data>
+  <data name="Prisma_PrismaModSource_Macro8" xml:space="preserve">
+    <value>Makro 8</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_None" xml:space="preserve">
+    <value>Keines</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Pitch" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Morph" xml:space="preserve">
+    <value>Morph</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_MorphPitch" xml:space="preserve">
+    <value>Morph Tonhöhen</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_MorphColor" xml:space="preserve">
+    <value>Morph Farbe</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_MorphMotion" xml:space="preserve">
+    <value>Morph Bewegung</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_MorphNoise" xml:space="preserve">
+    <value>Morph Geräusch</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Position" xml:space="preserve">
+    <value>Position A und B</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_PositionA" xml:space="preserve">
+    <value>Position A</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_PositionB" xml:space="preserve">
+    <value>Position B</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Scan" xml:space="preserve">
+    <value>Lauf</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_ToneA" xml:space="preserve">
+    <value>Töne A</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_ToneB" xml:space="preserve">
+    <value>Töne B</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Noise" xml:space="preserve">
+    <value>Geräusch</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Formant" xml:space="preserve">
+    <value>Formant</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Stretch" xml:space="preserve">
+    <value>Dehnen</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Shift" xml:space="preserve">
+    <value>Versetzen</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Magnet" xml:space="preserve">
+    <value>Magnet</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_OddEven" xml:space="preserve">
+    <value>Gerade/ungerade</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Jitter" xml:space="preserve">
+    <value>Unruhe</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Cutoff" xml:space="preserve">
+    <value>Frequenz</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Slope" xml:space="preserve">
+    <value>Flanke</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Resonance" xml:space="preserve">
+    <value>Betonung</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Rise" xml:space="preserve">
+    <value>Anstieg</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Damping" xml:space="preserve">
+    <value>Dämpfung</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Blur" xml:space="preserve">
+    <value>Verwischen</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Tilt" xml:space="preserve">
+    <value>Neigung</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Spread" xml:space="preserve">
+    <value>Verteilen</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Wander" xml:space="preserve">
+    <value>Wandern</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Beating" xml:space="preserve">
+    <value>Schwebung</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Amplitude" xml:space="preserve">
+    <value>Lautstärke</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Pan" xml:space="preserve">
+    <value>Panorama</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Lfo1Rate" xml:space="preserve">
+    <value>LFO 1: Tempo</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Lfo2Rate" xml:space="preserve">
+    <value>LFO 2: Tempo</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_Lfo3Rate" xml:space="preserve">
+    <value>LFO 3: Tempo</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_FxDrive" xml:space="preserve">
+    <value>Effekt: Drive</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_FxChorus" xml:space="preserve">
+    <value>Effekt: Chorus</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_FxDelay" xml:space="preserve">
+    <value>Effekt: Delay</value>
+  </data>
+  <data name="Prisma_PrismaModDestination_FxReverb" xml:space="preserve">
+    <value>Effekt: Hall</value>
+  </data>
+  <data name="Help_Prisma_SignalPath" xml:space="preserve">
+    <value>Signalweg: neun Karten in der Reihenfolge des Signals, jede mit zwei Hauptreglern und einem kleinen Bild. Ein Klick zeigt alle Regler im Detailfeld. Ein violetter Punkt heißt: Etwas bewegt die Karte.</value>
+  </data>
+  <data name="Help_Prisma_Detail" xml:space="preserve">
+    <value>Detailfeld: alle Regler der gewählten Karte, immer an denselben Plätzen. Gesperrte Regler bleiben stehen – ein Klick zeigt den Grund und die Lösung.</value>
+  </data>
+  <data name="Help_Prisma_ModulationStrip" xml:space="preserve">
+    <value>Modulation: ein Reiter je Quelle oder Werkzeug. Ziehe eine Quelle auf einen Regler, um sie zu verbinden; der Regler zeigt dann einen violetten Ring.</value>
+  </data>
+  <data name="Help_Prisma_VoiceDisplay" xml:space="preserve">
+    <value>Ein Feld je Stimme: gefüllt, solange sie klingt, umrandet, wenn sie schweigt.</value>
+  </data>
+  <data name="Help_Prisma_Pages" xml:space="preserve">
+    <value>Klang: Signalweg, Prisma mit Spektrum und Relief, Detailfeld, Verwandlung, Pad oder Live-Eingang und Modulationsleiste. Effekte: Drive, Chorus, Delay und Hall. Klänge: der Browser mit Werksklängen und deinen eigenen.</value>
+  </data>
+  <data name="Help_Prisma_Stage" xml:space="preserve">
+    <value>AF Prisma zerlegt zwei Klänge in ihre einzelnen Teiltöne und setzt daraus einen neuen zusammen. Links laufen A und B als Licht in das Prisma, rechts tritt jeder Teilton als eigener Strahl aus: tief ist rot, hoch ist violett. Ziehe am Prisma nach oben oder unten, um A in B zu verwandeln. Klicke auf einen Strahl, um nur diesen Teilton zu hören. Rechts daneben stehen das Spektrum und das Relief; Ziehen zeichnet eine eigene Kurve.</value>
+  </data>
+  <data name="Help_Prisma_Sources" xml:space="preserve">
+    <value>Die beiden Klänge, zwischen denen AF Prisma verwandelt. Klicke auf A oder B, um das Spektrum zu wählen und einzustellen.</value>
+  </data>
+  <data name="Help_Prisma_ChooseSource" xml:space="preserve">
+    <value>Woher die Quelle ihre Teiltöne nimmt: ein Werksspektrum, von Hand gezeichnet, eine eigene Datei, der Klang einer anderen Spur, ein Audio-Clip des Songs oder der Live-Eingang. Eigene Aufnahmen werden im Klang mitgespeichert, bis 60 Sekunden. Dateien aus deiner Sample-Bibliothek werden nur verknüpft.</value>
+  </data>
+  <data name="Help_Prisma_Travel" xml:space="preserve">
+    <value>Was am Ende des Verlaufs geschieht: von vorn beginnen, hin und her laufen oder am Ende stehen bleiben. „Einmal“ passt zu allem, was ausklingt, etwa Glocken und Saiten.</value>
+  </data>
+  <data name="Help_Prisma_Drawn" xml:space="preserve">
+    <value>Jeder Balken ist ein Teilton, links der Grundton. Ziehe mit der Maus, um seine Stärke zu zeichnen.</value>
+  </data>
+  <data name="Help_Prisma_Side" xml:space="preserve">
+    <value>Verwandlung zeigt, welcher Bestandteil von A und welcher von B kommt. Pad ist das X/Y-Pad zum Spielen und Steuern. Live wählt, wem eine Quelle mit Live-Eingang zuhört: einer Spur, einem Mikrofon oder einer Datei.</value>
+  </data>
+  <data name="Help_Prisma_LiveFreeze" xml:space="preserve">
+    <value>Hält den Live-Eingang an. Die letzten zehn Sekunden bleiben stehen, und du spielst darin weiter.</value>
+  </data>
+  <data name="Help_Prisma_Capture" xml:space="preserve">
+    <value>Übernimmt die letzten acht Sekunden des Live-Eingangs als feste Aufnahme der gewählten Quelle. Sie wird im Klang gespeichert.</value>
+  </data>
+  <data name="Help_Prisma_Source" xml:space="preserve">
+    <value>Eine der beiden Quellen: ihr Spektrum, sein Verlauf und die Pegel von Tönen, Geräusch und Anschlag.</value>
+  </data>
+  <data name="Help_Prisma_Position" xml:space="preserve">
+    <value>Stelle im Verlauf, an der eine Note beginnt. Beim Live-Eingang: wie weit zurück gelesen wird.</value>
+  </data>
+  <data name="Help_Prisma_Scan" xml:space="preserve">
+    <value>Wie schnell der Verlauf läuft. 100 % ist das Tempo der Aufnahme, 0 % steht still, negativ läuft er rückwärts.</value>
+  </data>
+  <data name="Help_Prisma_Tone" xml:space="preserve">
+    <value>Pegel der Teiltöne dieser Quelle.</value>
+  </data>
+  <data name="Help_Prisma_Noise" xml:space="preserve">
+    <value>Pegel des Geräuschs: Atem, Bogenstrich, Rauschen.</value>
+  </data>
+  <data name="Help_Prisma_Strike" xml:space="preserve">
+    <value>Pegel des Anschlags am Beginn jeder Note, etwa Hammer, Finger oder Klöppel.</value>
+  </data>
+  <data name="Help_Prisma_Begin" xml:space="preserve">
+    <value>Hier beginnt der Teil der Aufnahme, der benutzt wird.</value>
+  </data>
+  <data name="Help_Prisma_End" xml:space="preserve">
+    <value>Hier endet der Teil der Aufnahme, der benutzt wird.</value>
+  </data>
+  <data name="Help_Prisma_Pitch" xml:space="preserve">
+    <value>Stimmt diese Quelle in Halbtönen höher oder tiefer.</value>
+  </data>
+  <data name="Help_Prisma_Fine" xml:space="preserve">
+    <value>Stimmt diese Quelle in Cent. Hundert Cent sind ein Halbton.</value>
+  </data>
+  <data name="Help_Prisma_RootNote" xml:space="preserve">
+    <value>Der Ton, den die Aufnahme spielt. Ganz links erkennt AF Prisma ihn selbst, dann steht ein Haken dahinter.</value>
+  </data>
+  <data name="Help_Prisma_Formant" xml:space="preserve">
+    <value>Hält die Klangfarbe fest, wenn du höher oder tiefer spielst. Eine Stimme bleibt dann dieselbe Stimme.</value>
+  </data>
+  <data name="Help_Prisma_Morphing" xml:space="preserve">
+    <value>Verwandelt A in B, Teilton für Teilton. Anders als beim Überblenden hörst du auf halbem Weg nicht zwei Klänge, sondern einen neuen.</value>
+  </data>
+  <data name="Help_Prisma_Morph" xml:space="preserve">
+    <value>Ganz links klingt A, ganz rechts B. Dazwischen liegt ein Klang, der von beiden etwas hat.</value>
+  </data>
+  <data name="Help_Prisma_MorphPitch" xml:space="preserve">
+    <value>Wessen Tonhöhen die Teiltöne haben. Hier entscheidet sich, ob es wie eine Saite oder wie eine Glocke schwingt.</value>
+  </data>
+  <data name="Help_Prisma_MorphColor" xml:space="preserve">
+    <value>Wessen Klangfarbe zu hören ist, also welche Teiltöne laut und welche leise sind.</value>
+  </data>
+  <data name="Help_Prisma_MorphMotion" xml:space="preserve">
+    <value>Wessen Bewegung der Klang macht: Ausklingen, Vibrato, wechselnde Vokale.</value>
+  </data>
+  <data name="Help_Prisma_MorphNoise" xml:space="preserve">
+    <value>Wessen Geräusch und Anschlag zu hören sind.</value>
+  </data>
+  <data name="Help_Prisma_KeyToMorph" xml:space="preserve">
+    <value>Hohe Tasten verschieben den Klang zu B, tiefe zu A. Links herum umgekehrt.</value>
+  </data>
+  <data name="Help_Prisma_VelocityToMorph" xml:space="preserve">
+    <value>Kräftiger Anschlag verschiebt den Klang zu B, sanfter zu A. Links herum umgekehrt.</value>
+  </data>
+  <data name="Help_Prisma_Refraction" xml:space="preserve">
+    <value>Verschiebt die Tonhöhen der Teiltöne: auseinander, zusammen oder auf passende Töne.</value>
+  </data>
+  <data name="Help_Prisma_Stretch" xml:space="preserve">
+    <value>Zieht die Teiltöne auseinander oder zusammen. Wenig klingt nach Klavier, viel nach Metall.</value>
+  </data>
+  <data name="Help_Prisma_Shift" xml:space="preserve">
+    <value>Verschiebt alle Obertöne um denselben Abstand. Der Grundton bleibt.</value>
+  </data>
+  <data name="Help_Prisma_Magnet" xml:space="preserve">
+    <value>Wie viele Teiltöne einrasten, von unten nach oben gezählt. So klingen auch Glocken und Metall rein zu deinen Akkorden.</value>
+  </data>
+  <data name="Help_Prisma_OddEven" xml:space="preserve">
+    <value>Links bleiben nur die ungeraden Teiltöne, das klingt hohl wie eine Klarinette. Rechts nur die geraden, das klingt eine Oktave höher.</value>
+  </data>
+  <data name="Help_Prisma_Jitter" xml:space="preserve">
+    <value>Lässt jeden Teilton ein wenig in der Tonhöhe schwanken.</value>
+  </data>
+  <data name="Help_Prisma_PartialCount" xml:space="preserve">
+    <value>So viele Teiltöne rechnet eine Stimme höchstens. Weniger klingt schlichter und braucht weniger Rechenleistung.</value>
+  </data>
+  <data name="Help_Prisma_Relief" xml:space="preserve">
+    <value>Ein Filter, das jeden Teilton einzeln einstellt. Deshalb sind auch senkrechte Flanken und frei gezeichnete Kurven möglich.</value>
+  </data>
+  <data name="Help_Prisma_Cutoff" xml:space="preserve">
+    <value>Die Frequenz, an der das Relief ansetzt. Bei Vokal wählt sie den Laut, bei Kamm den Abstand der Zähne.</value>
+  </data>
+  <data name="Help_Prisma_Slope" xml:space="preserve">
+    <value>Wie steil das Relief abfällt. Bei Band, Kamm und Vokal: wie scharf.</value>
+  </data>
+  <data name="Help_Prisma_Resonance" xml:space="preserve">
+    <value>Betont die Teiltöne rund um die Frequenz.</value>
+  </data>
+  <data name="Help_Prisma_EnvelopeOctaves" xml:space="preserve">
+    <value>Wie weit die freie Hüllkurve 1 die Frequenz verschiebt.</value>
+  </data>
+  <data name="Help_Prisma_KeyTracking" xml:space="preserve">
+    <value>Wie stark die Frequenz der Taste folgt.</value>
+  </data>
+  <data name="Help_Prisma_VelocityOctaves" xml:space="preserve">
+    <value>Kräftiger Anschlag öffnet das Relief.</value>
+  </data>
+  <data name="Help_Prisma_BassGuard" xml:space="preserve">
+    <value>So viel bleibt vom tiefsten Teilton immer übrig, egal wie das Relief steht. Damit verliert ein Bass nie sein Fundament.</value>
+  </data>
+  <data name="Help_Prisma_Fade" xml:space="preserve">
+    <value>Bestimmt für jeden Teilton, wann er einsetzt und wie er verklingt.</value>
+  </data>
+  <data name="Help_Prisma_Rise" xml:space="preserve">
+    <value>Hohe Teiltöne setzen später ein. Der Klang öffnet sich nach dem Anschlag.</value>
+  </data>
+  <data name="Help_Prisma_Damping" xml:space="preserve">
+    <value>Hohe Teiltöne verklingen schneller, wie bei einer gezupften Saite.</value>
+  </data>
+  <data name="Help_Prisma_Blur" xml:space="preserve">
+    <value>Jeder Teilton folgt seinem Verlauf nur langsam. Aus Sprache oder Musik wird eine weiche Fläche.</value>
+  </data>
+  <data name="Help_Prisma_Tilt" xml:space="preserve">
+    <value>Macht den Klang über alle Teiltöne dunkler oder heller.</value>
+  </data>
+  <data name="Help_Prisma_Freeze" xml:space="preserve">
+    <value>Der Verlauf bleibt stehen, wo er gerade ist.</value>
+  </data>
+  <data name="Help_Prisma_Fan" xml:space="preserve">
+    <value>Verteilt die Teiltöne im Raum, jeden an seinen Platz.</value>
+  </data>
+  <data name="Help_Prisma_Spread" xml:space="preserve">
+    <value>Wie weit die Teiltöne auseinanderstehen.</value>
+  </data>
+  <data name="Help_Prisma_Wander" xml:space="preserve">
+    <value>Wie weit die Teiltöne hin und her wandern.</value>
+  </data>
+  <data name="Help_Prisma_WanderHertz" xml:space="preserve">
+    <value>Wie schnell die Teiltöne wandern.</value>
+  </data>
+  <data name="Help_Prisma_Beating" xml:space="preserve">
+    <value>Jeder Teilton schwillt in seinem eigenen Tempo an und ab. Das klingt wie mehrere leicht verstimmte Instrumente.</value>
+  </data>
+  <data name="Help_Prisma_BassCenter" xml:space="preserve">
+    <value>Teiltöne unter dieser Frequenz bleiben in der Mitte.</value>
+  </data>
+  <data name="Help_Prisma_Unison" xml:space="preserve">
+    <value>Mehrere Stimmen je Taste, leicht gegeneinander verstimmt.</value>
+  </data>
+  <data name="Help_Prisma_Width" xml:space="preserve">
+    <value>Stereobreite des ganzen Klangs.</value>
+  </data>
+  <data name="Help_Prisma_Scatter" xml:space="preserve">
+    <value>Verteilt die Unisono-Stimmen auf verschiedene Stellen des Verlaufs.</value>
+  </data>
+  <data name="Help_Prisma_Release" xml:space="preserve">
+    <value>Wie lange die Note nach dem Loslassen ausklingt.</value>
+  </data>
+  <data name="Help_Prisma_MorphOffset" xml:space="preserve">
+    <value>Verschiebt den Morph des ganzen Klangs. Derselbe Regler steht auf der Instrument-Karte und lässt sich automatisieren.</value>
+  </data>
+  <data name="Help_Prisma_StretchOffset" xml:space="preserve">
+    <value>Dehnt zusätzlich. Derselbe Regler steht auf der Instrument-Karte und lässt sich automatisieren.</value>
+  </data>
+  <data name="Help_Prisma_MagnetOffset" xml:space="preserve">
+    <value>Lässt mehr oder weniger Teiltöne einrasten. Derselbe Regler steht auf der Instrument-Karte und lässt sich automatisieren.</value>
+  </data>
+  <data name="Help_Prisma_DampingOffset" xml:space="preserve">
+    <value>Lässt hohe Teiltöne schneller verklingen. Derselbe Regler steht auf der Instrument-Karte und lässt sich automatisieren.</value>
+  </data>
+  <data name="Help_Prisma_Brightness" xml:space="preserve">
+    <value>Verschiebt die Frequenz des Reliefs. Derselbe Regler steht auf der Instrument-Karte und lässt sich automatisieren.</value>
+  </data>
+  <data name="Help_Prisma_NewSound" xml:space="preserve">
+    <value>Beginnt einen neuen Klang aus Stimme und Glocke. Mit Strg+Z kommt der vorige zurück.</value>
+  </data>
+  <data name="Help_Prisma_Variation" xml:space="preserve">
+    <value>Verändert Morph, Relief, Ausklang und Fächer ein Stück. Quellen, Magnet und Pegel bleiben. Mit Strg+Z geht es zurück.</value>
+  </data>
+  <data name="Example_SpectralColours_Title" xml:space="preserve">
+    <value>Spektralfarben – mit AF Prisma</value>
+  </data>
+  <data name="Example_SpectralColours_Description" xml:space="preserve">
+    <value>Helle Elektronik in E-Dur mit 100 BPM. Bis auf das Schlagzeug spielt jede Spur AF Prisma: Fläche, Klavier, Zupfer, Bass, Streicher, Chor, Glocken und eine Melodie zwischen Stimme und Synthesizer. Tipp: Öffne den Editor der Spur „Fläche“ und sieh zu, wie die Teiltöne bei jedem Akkord neu einrasten.</value>
+  </data>
+  <data name="Help_Prisma_Hold" xml:space="preserve">
+    <value>Wie lange die volle Lautstärke gehalten wird, bevor Decay beginnt.</value>
+  </data>
+  <data name="Help_Prisma_VoiceCount" xml:space="preserve">
+    <value>Wie viele Töne zugleich klingen dürfen. Mehr Stimmen brauchen mehr Rechenleistung.</value>
+  </data>
+  <data name="Help_Prisma_Envelope1" xml:space="preserve">
+    <value>Freie Hüllkurve. Sie bewegt auch das Filter, wenn dort „Hüllkurve“ aufgedreht ist.</value>
+  </data>
+  <data name="Help_Prisma_Envelope2" xml:space="preserve">
+    <value>Freie Hüllkurve, voreingestellt als langsames Anschwellen.</value>
+  </data>
+  <data name="Help_Prisma_TabEnvelope1" xml:space="preserve">
+    <value>Freie Hüllkurve. Sie bewegt auch das Filter, wenn dort „Hüllkurve“ aufgedreht ist.</value>
+  </data>
+  <data name="Help_Prisma_TabEnvelope2" xml:space="preserve">
+    <value>Freie Hüllkurve, voreingestellt als langsames Anschwellen.</value>
+  </data>
 </root>

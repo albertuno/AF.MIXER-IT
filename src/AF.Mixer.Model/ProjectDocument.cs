@@ -303,6 +303,12 @@ public enum InstrumentKind
     /// stimmen sie auf die Taste.
     /// </summary>
     Nebula,
+
+    /// <summary>
+    /// AF Prisma: additiver Synthesizer – zerlegt zwei Klänge in ihre Teiltöne, verwandelt sie ineinander, rastet sie auf
+    /// Akkorde ein und formt jeden Teilton einzeln.
+    /// </summary>
+    Prisma,
 }
 
 /// <summary>Hilfen zu <see cref="InstrumentKind"/>.</summary>

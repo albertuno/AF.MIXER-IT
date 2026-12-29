@@ -356,6 +356,7 @@ public sealed partial class PlaygroundViewModel
             InstrumentKind.Materia => isBass ? [LoopCategory.Bass, LoopCategory.Sequences, LoopCategory.Keys] : [LoopCategory.Keys, LoopCategory.Sequences, LoopCategory.Leads, LoopCategory.Pads],
             InstrumentKind.Vector => isBass ? [LoopCategory.Bass, LoopCategory.Sequences, LoopCategory.Keys] : [LoopCategory.Keys, LoopCategory.Sequences, LoopCategory.Leads, LoopCategory.Pads],
             InstrumentKind.Nebula => isBass ? [LoopCategory.Bass, LoopCategory.Sequences, LoopCategory.Keys] : [LoopCategory.Keys, LoopCategory.Sequences, LoopCategory.Leads, LoopCategory.Pads],
+            InstrumentKind.Prisma => isBass ? [LoopCategory.Bass, LoopCategory.Sequences, LoopCategory.Keys] : [LoopCategory.Keys, LoopCategory.Sequences, LoopCategory.Leads, LoopCategory.Pads],
             InstrumentKind.Keys => [LoopCategory.Keys],
             InstrumentKind.Organ => [LoopCategory.Organ, LoopCategory.Keys],
             InstrumentKind.Poly or InstrumentKind.Wavetable or InstrumentKind.FmSynth or InstrumentKind.Supersaw => [LoopCategory.Pads, LoopCategory.Sequences, LoopCategory.Leads, LoopCategory.Keys, LoopCategory.Bass, LoopCategory.Riffs],

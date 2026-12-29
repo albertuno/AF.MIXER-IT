@@ -71,6 +71,9 @@ public sealed partial class MainViewModel
     /// <summary>Ordner der eigenen Klänge von AF Nebula in einem Arbeitsordner.</summary>
     public static string NebulaPresetFolderFor(string workFolder) => Path.Combine(workFolder, "Presets", "Nebula");
 
+    /// <summary>Ordner der eigenen Klänge von AF Prisma in einem Arbeitsordner.</summary>
+    public static string PrismaPresetFolderFor(string workFolder) => Path.Combine(workFolder, "Presets", "Prisma");
+
     /// <summary>Ordner der eigenen Klänge von AF Saw in einem Arbeitsordner.</summary>
     public static string SawPresetFolderFor(string workFolder) => Path.Combine(workFolder, "Presets", "Saw");
 
@@ -254,6 +257,12 @@ public sealed partial class MainViewModel
         if (!string.Equals(NebulaPresetLibrary.FolderPath, nebulaFolder, StringComparison.OrdinalIgnoreCase))
         {
             NebulaPresetLibrary.FolderPath = nebulaFolder;
+        }
+
+        string prismaFolder = PrismaPresetFolderFor(ProjectsFolder);
+        if (!string.Equals(PrismaPresetLibrary.FolderPath, prismaFolder, StringComparison.OrdinalIgnoreCase))
+        {
+            PrismaPresetLibrary.FolderPath = prismaFolder;
         }
 
         string padsFolder = PadsPresetFolderFor(ProjectsFolder);

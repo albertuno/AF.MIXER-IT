@@ -287,6 +287,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         VectorPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
         NebulaPresetLibrary.FolderPath = NebulaPresetFolderFor(ProjectsFolder);
         NebulaPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
+        PrismaPresetLibrary.FolderPath = PrismaPresetFolderFor(ProjectsFolder);
+        PrismaPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
         PadsPresetLibrary.FolderPath = PadsPresetFolderFor(ProjectsFolder);
         PadsPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
         SamplerPresetLibrary.FolderPath = SamplerPresetFolderFor(ProjectsFolder);
@@ -2237,6 +2239,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             InstrumentKind.Materia => MateriaPresetLibrary,
             InstrumentKind.Vector => VectorPresetLibrary,
             InstrumentKind.Nebula => NebulaPresetLibrary,
+            InstrumentKind.Prisma => PrismaPresetLibrary,
             InstrumentKind.Pads => PadsPresetLibrary,
             InstrumentKind.Sampler => SamplerPresetLibrary,
             _ => null,

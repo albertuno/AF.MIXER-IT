@@ -373,6 +373,19 @@ public sealed class NebulaPresetLibrary : UserPresetLibrary
     public static string DefaultFolder => Path.Combine(ProjectFolders.DefaultProjectsRoot, "Presets", "Nebula");
 }
 
+/// <summary>Eigene Klänge von AF Prisma (Standard: &lt;Arbeitsordner&gt;\Presets\Prisma).</summary>
+public sealed class PrismaPresetLibrary : UserPresetLibrary
+{
+    /// <summary>Erzeugt die Bibliothek im Standardordner.</summary>
+    public PrismaPresetLibrary()
+        : base(InstrumentKind.Prisma, DefaultFolder, "AF Prisma", data => AF.Mixer.Dsp.Instruments.Prisma.PrismaSerializer.TryDecode(data) is not null)
+    {
+    }
+
+    /// <summary>Standardordner.</summary>
+    public static string DefaultFolder => Path.Combine(ProjectFolders.DefaultProjectsRoot, "Presets", "Prisma");
+}
+
 /// <summary>Eigene Kits von AF Pads (Standard: &lt;Arbeitsordner&gt;\Presets\Pads).</summary>
 public sealed class PadsPresetLibrary : UserPresetLibrary
 {

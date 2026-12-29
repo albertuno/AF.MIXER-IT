@@ -2430,3 +2430,19 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 238.10 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Nichts ist auffällig lauter als der Rest.
 - [ ] 238.11 Beispielprojekt „Sternwarte“ abspielen, dabei den Editor der Spur „Fläche“ offen lassen: Die Marke wandert mit der Automation durch die Aufnahme.
 - [ ] 238.12 AF Nebula auf dem Spielplatz als Instrument wählen und eine Szene starten.
+
+## 239. AF Prisma
+
+- [ ] 239.1 Neue Spur mit „AF Prisma“ anlegen und den Editor öffnen: Signalweg, Prisma, Spektrum mit Relief, Detailfeld, „Verwandlung“ und Modulationsleiste sind vollständig zu sehen, hell und dunkel. Der Kopf mit Quellen und Morph passt in eine Zeile.
+- [ ] 239.2 Akkorde spielen: Farbige Strahlen treten aus dem Prisma und wandern flüssig nach rechts, der Ton bleibt ohne Aussetzer. Nach dem Verklingen steht das Bild still.
+- [ ] 239.3 Links am Prisma auf und ab ziehen: Der Klang verwandelt sich ohne Sprung von A nach B. Strg+Z nimmt den Zug zurück.
+- [ ] 239.4 Einen Strahl anklicken und halten: Nur dieser Teilton klingt. Nach dem Loslassen klingt wieder alles.
+- [ ] 239.5 Rechts im Spektrum ziehen: Die orange Kurve folgt der Maus, die Karte „Relief“ steht auf „Gezeichnet“, der Klang folgt.
+- [ ] 239.6 „Verwandlung“: einen der vier Balken ziehen. „Morph“ springt auf „Getrennt“, die anderen drei bleiben stehen.
+- [ ] 239.7 Klang „Glocken im Akkord“: Akkorde wechseln. Die Glocken klingen immer rein dazu. Karte „Brechung“ auf „Frei“ stellen: Sie klingen wieder wie echte Glocken.
+- [ ] 239.8 Karte „Quellen“, „Wählen …“: Werksspektrum, „Teiltöne zeichnen“ (Balken mit der Maus ziehen), eigene Datei, „Klang einer Spur“ und „Audio-Clip des Songs“. Eine gesungene oder gespielte Aufnahme klingt auf jeder Taste richtig.
+- [ ] 239.9 „Live-Eingang“ wählen, rechts unter „Live“ das Mikrofon einstellen, sprechen und dabei Akkorde halten: Der Akkord spricht. „Eingang einfrieren“ hält den Klang an, „Aufnehmen“ macht daraus eine feste Aufnahme.
+- [ ] 239.10 Projekt mit eigener Aufnahme speichern, die Audiodatei verschieben und das Projekt neu öffnen: Der Klang ist unverändert.
+- [ ] 239.11 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Nichts ist auffällig lauter als der Rest.
+- [ ] 239.12 Beispielprojekt „Spektralfarben“ abspielen, dabei den Editor der Spur „Fläche“ offen lassen: Die Strahlen rasten bei jedem Akkord neu ein, der Ring am Morph folgt der Automation.
+- [ ] 239.13 AF Prisma auf dem Spielplatz als Instrument wählen und eine Szene starten.

@@ -2,6 +2,18 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## AF Prisma: neuer Synthesizer aus Teiltönen
+
+- **Neues Instrument „AF Prisma“:** Zerlegt zwei Klänge in ihre einzelnen Teiltöne und setzt daraus einen neuen zusammen, mit bis zu 512 Teiltönen je Stimme.
+- **Echte Verwandlung statt Überblenden:** Auf halbem Weg zwischen Cello und Stimme klingt ein einziges neues Instrument. Tonhöhen, Farbe, Bewegung und Geräusch lassen sich gemeinsam oder getrennt verwandeln.
+- **Magnet:** Teiltöne rasten auf Halbtöne, die Tonleiter des Songs oder die gerade gespielten Töne ein. So klingen auch Glocken und Metall rein zu jedem Akkord.
+- **Relief:** Ein Filter, das jeden Teilton einzeln einstellt: Tiefpass von sanft bis senkrecht, Band, Kamm, Vokal oder eine frei gezeichnete Kurve. Der Bass-Schutz erhält das Fundament.
+- **Ausklang und Fächer:** Jeder Teilton bekommt eigenen Einsatz, Ausklang und Platz im Raum. Verwischen macht aus Sprache oder Musik eine Fläche.
+- **Quellen:** 39 Werksspektren, von Hand gezeichnete Teiltöne, eigene Dateien, der Klang einer anderen Spur, Audio-Clips oder der Live-Eingang. Eigene Aufnahmen werden im Klang mitgespeichert.
+- **Bühne im Editor:** Zwei Lichtstrahlen laufen in ein Glasprisma, jeder Teilton tritt als farbiger Strahl aus. Ziehen am Prisma verwandelt den Klang, ein Klick auf einen Strahl spielt nur diesen Teilton.
+- **Vollständige Modulation und Effekte** wie bei AF Nebula, dazu 64 Werksklänge in acht Gruppen.
+- **Neues Beispielprojekt „Spektralfarben“:** Bis auf das Schlagzeug spielt jede Spur AF Prisma.
+
 ## AF Nebula: neuer Synthesizer aus Klangkörnern
 
 - **Neues Instrument „AF Nebula“:** Bis zu vier Wolken aus kurzen Klangstücken (Körnern), jede mit eigener Aufnahme. Der Ort wandert durch die Aufnahme, steht still oder läuft rückwärts, je Note, gemeinsam oder nach der Position im Song.

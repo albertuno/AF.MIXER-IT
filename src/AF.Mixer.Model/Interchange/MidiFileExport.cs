@@ -114,6 +114,9 @@ public static class MidiFileExport
             InstrumentKind.Nebula when preset.Contains("BASS", StringComparison.Ordinal) => 32,
             InstrumentKind.Nebula when preset.Contains("LEAD", StringComparison.Ordinal) => 81,
             InstrumentKind.Nebula => 95,
+            InstrumentKind.Prisma when preset.Contains("BASS", StringComparison.Ordinal) => 32,
+            InstrumentKind.Prisma when preset.Contains("LEAD", StringComparison.Ordinal) => 81,
+            InstrumentKind.Prisma => 95,
             _ => 0,
         };
     }

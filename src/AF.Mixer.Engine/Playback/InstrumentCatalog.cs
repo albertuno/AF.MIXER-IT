@@ -13,6 +13,7 @@ using AF.Mixer.Dsp.Instruments.Saw;
 using AF.Mixer.Dsp.Instruments.Materia;
 using AF.Mixer.Dsp.Instruments.Vectors;
 using AF.Mixer.Dsp.Instruments.Nebula;
+using AF.Mixer.Dsp.Instruments.Prisma;
 using AF.Mixer.Dsp.Instruments.Swarm;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Model;
@@ -69,6 +70,7 @@ public static class InstrumentCatalog
         new(InstrumentKind.Materia, new("AF Materia", "AF Materia"), MateriaPresets.DefaultIdentifier, "track-orange", SoundFileKind.None),
         new(InstrumentKind.Vector, new("AF Vector", "AF Vector"), VectorPresets.DefaultIdentifier, "track-blue", SoundFileKind.None),
         new(InstrumentKind.Nebula, new("AF Nebula", "AF Nebula"), NebulaPresets.DefaultIdentifier, "track-blue", SoundFileKind.None),
+        new(InstrumentKind.Prisma, new("AF Prisma", "AF Prisma"), PrismaPresets.DefaultIdentifier, "track-blue", SoundFileKind.None),
         new(InstrumentKind.Rack, new("AF.Rack", "AF.Rack"), RackPresets.DefaultIdentifier, "track-green", SoundFileKind.None),
         new(InstrumentKind.FmSynth, new("FM Synth", "FM-Synth"), FmPresets.TineElectricPiano.Identifier, "track-violet", SoundFileKind.Dx7Sysex),
         new(InstrumentKind.Pads, new("AF Pads", "AF Pads"), PadsKits.DefaultIdentifier, "track-red", SoundFileKind.None),
@@ -108,6 +110,7 @@ public static class InstrumentCatalog
         InstrumentKind.Materia => [.. MateriaPresets.All.Select(preset => new InstrumentPresetInfo(kind, preset.Identifier, preset.Name, MateriaPresets.CategoryOf(preset.Identifier)))],
         InstrumentKind.Vector => [.. VectorPresets.All.Select(preset => new InstrumentPresetInfo(kind, preset.Identifier, preset.Name, VectorPresets.CategoryOf(preset.Identifier)))],
         InstrumentKind.Nebula => [.. NebulaPresets.All.Select(preset => new InstrumentPresetInfo(kind, preset.Identifier, preset.Name, NebulaPresets.CategoryOf(preset.Identifier)))],
+        InstrumentKind.Prisma => [.. PrismaPresets.All.Select(preset => new InstrumentPresetInfo(kind, preset.Identifier, preset.Name, PrismaPresets.CategoryOf(preset.Identifier)))],
         InstrumentKind.Poly => [.. PolyPresets.All.Select(preset => new InstrumentPresetInfo(kind, preset.Identifier, preset.Name, PolyPresets.CategoryOf(preset.Identifier)))],
         InstrumentKind.Pads =>
         [
@@ -244,6 +247,11 @@ public static class InstrumentCatalog
         if (trackDefinition.InstrumentKind == InstrumentKind.Nebula && NebulaSerializer.TryDecode(trackDefinition.InstrumentData) is { } ownNebulaSound)
         {
             return string.IsNullOrWhiteSpace(ownNebulaSound.Name) ? trackDefinition.PresetIdentifier : ownNebulaSound.Name;
+        }
+
+        if (trackDefinition.InstrumentKind == InstrumentKind.Prisma && PrismaSerializer.TryDecode(trackDefinition.InstrumentData) is { } ownPrismaSound)
+        {
+            return string.IsNullOrWhiteSpace(ownPrismaSound.Name) ? trackDefinition.PresetIdentifier : ownPrismaSound.Name;
         }
 
         if (trackDefinition.InstrumentKind == InstrumentKind.Supersaw && SawSerializer.TryDecode(trackDefinition.InstrumentData) is { } ownSawSound)
