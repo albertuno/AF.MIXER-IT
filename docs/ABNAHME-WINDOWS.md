@@ -2390,3 +2390,14 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 235.1 Stil „Neon-Racer“ bei laufendem Song: Noten erreichen den Bug genau auf ihrem Ton, der Wagen durchfährt die Tore auf der Bassdrum. Die Fahrt läuft flüssig, auch im Vollbild, der Ton bleibt ohne Aussetzer.
 - [ ] 235.2 Ein Song nur aus Aufnahmen: Tore kommen im Takt, Häuser und Klangbänder folgen dem Klang.
 - [ ] 235.3 Einige Farbwelten durchklicken: Wagen, Stadt und Straße wechseln die Farbe.
+
+## 236. AF Materia
+
+- [ ] 236.1 Neue Spur mit „AF Materia“ anlegen und den Editor öffnen: Signalweg, Bühne, Detailfeld, Pad und Modulationsleiste sind vollständig zu sehen, hell und dunkel.
+- [ ] 236.2 Tasten spielen: Beide Körper bewegen sich flüssig zum Ton, die Teiltöne darunter folgen, der Ton bleibt ohne Aussetzer. Klick auf einen Körper schlägt ihn an und setzt den Anschlagpunkt.
+- [ ] 236.3 Karten „Körper A“ und „Körper B“: Form wählen, den Materialregler von Gummi bis Stahl ziehen. Der Klang ändert sich stufenlos, Strg+Z nimmt den ganzen Zug zurück.
+- [ ] 236.4 Kopplung umschalten, „Variation“ mehrmals drücken, danach mit Strg+Z zurück.
+- [ ] 236.5 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Gestrichene Klänge treffen die gespielte Tonhöhe, nichts ist auffällig lauter als der Rest.
+- [ ] 236.6 Eine Modulationsquelle auf einen Regler ziehen: violetter Ring, der Regler bewegt sich beim Spielen mit.
+- [ ] 236.7 Beispielprojekt „Aggregatzustände“ abspielen, dabei den Editor der Spur „Zupfklang“ offen lassen: Das Material wandert sichtbar und hörbar von Gummi bis Stahl.
+- [ ] 236.8 AF Materia auf dem Spielplatz als Instrument wählen und eine Szene starten.

@@ -23,6 +23,9 @@ public enum DemoFamily
     /// <summary>AF Schwarm (Ankünfte, Flüge, Melodien).</summary>
     Swarm,
 
+    /// <summary>AF Materia (Nachklang, Muster, gehaltene Töne).</summary>
+    Materia,
+
     /// <summary>Schlagzeug und Pads.</summary>
     Drums,
 
@@ -67,9 +70,71 @@ public static class InstrumentDemos
         DemoFamily.Poly => [PolyPad(), PolyArpeggio(), PolyStabs()],
         DemoFamily.Fm => [FmChords(), FmBells(), FmBass()],
         DemoFamily.Swarm => [SwarmJourney(), SwarmProgression(), SwarmMelody()],
+        DemoFamily.Materia => [MateriaResonance(), MateriaPattern(), MateriaSinging()],
         DemoFamily.Drums => [DrumsRock(), DrumsFunk(), DrumsElectro()],
         _ => [GeneralChords(), GeneralMelody(), GeneralRange()],
     };
+
+    // ----- AF Materia ----------------------------------------------------------------------------------------------
+
+    // Nachklang in d-Moll, 76 BPM: gebrochene Quinten und einzelne hohe Töne mit viel Platz dazwischen.
+    private static InstrumentDemo MateriaResonance()
+    {
+        Phrase phrase = new(20);
+        int[][] figures = [[38, 45, 53, 57], [34, 41, 50, 57], [41, 48, 57, 60], [36, 43, 52, 55], [38, 45, 53, 62]];
+        int[] answers = [74, 77, 72, 76, 69];
+        for (int bar = 0; bar < figures.Length; bar++)
+        {
+            double start = bar * 4.0;
+            for (int step = 0; step < 4; step++)
+            {
+                phrase.Add(start + (step * 0.5), 3.2 - (step * 0.5), figures[bar][step], 0.5 + (step * 0.07));
+            }
+
+            phrase.Add(start + 2.5, 1.4, answers[bar], bar % 2 == 0 ? 0.85 : 0.6);
+        }
+
+        return phrase.Build("Demo_MateriaResonance", 76);
+    }
+
+    // Muster in a-Moll, 112 BPM: Achtel gegen eine Dreierfigur, die Betonung wandert – jeder Anschlag klingt anders.
+    private static InstrumentDemo MateriaPattern()
+    {
+        Phrase phrase = new(28);
+        int[][] tones = [[57, 60, 64, 69], [53, 60, 65, 69], [55, 59, 62, 67], [52, 59, 64, 67]];
+        for (int step = 0; step < 112; step++)
+        {
+            int[] chord = tones[step / 16 % 4];
+            if (step % 16 == 0)
+            {
+                phrase.Add(step * 0.25, 3.0, chord[0] - 12, 0.8);
+            }
+
+            if (step % 3 == 0 || step % 8 == 4)
+            {
+                double velocity = step % 12 == 0 ? 0.95 : 0.42 + (step % 5 * 0.07);
+                phrase.Add(step * 0.25, 0.3, chord[step % 4] + (step % 6 == 3 ? 12 : 0), velocity);
+            }
+        }
+
+        return phrase.Build("Demo_MateriaPattern", 112);
+    }
+
+    // Gesang in g-Moll, 66 BPM: lange Melodietöne über gehaltenen Bässen – für Bogen, Atem und Flächen.
+    private static InstrumentDemo MateriaSinging()
+    {
+        Phrase phrase = new(16);
+        foreach ((double start, double length, int[] notes) in ((double, double, int[])[])[(0, 4, [43, 50]), (4, 4, [39, 46]), (8, 4, [36, 48]), (12, 4, [38, 45])])
+        {
+            phrase.AddChord(start, length - 0.1, notes, 0.55);
+        }
+
+        phrase.AddRange(
+        [
+            (0, 2.9, 67, 0.7), (3, 0.9, 70, 0.6), (4, 2.4, 74, 0.8), (6.5, 1.4, 72, 0.65), (8, 2.9, 67, 0.7), (11, 0.9, 65, 0.55), (12, 1.9, 66, 0.75), (14, 1.7, 69, 0.6),
+        ]);
+        return phrase.Build("Demo_MateriaSinging", 66);
+    }
 
     // ----- Tasten ---------------------------------------------------------------------------------------------------
 

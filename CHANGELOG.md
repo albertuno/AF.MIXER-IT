@@ -2,6 +2,15 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## AF Materia: neuer Synthesizer aus schwingenden Körpern
+
+- **Neues Instrument „AF Materia“:** Statt Oszillatoren schwingen zwei Körper. Du wählst ihre Form (Saite, Stab, Fell, Platte, Röhre, Glas, Glocke oder Fremdkörper) und ihr Material stufenlos von Gummi über Holz, Stein und Glas bis Stahl, schlägst sie an oder streichst sie mit Bogen, Atem, Rauschen oder Funken.
+- **Zwei Körper wirken aufeinander:** nebeneinander, in Reihe (A treibt B) oder in Wechselwirkung, bei der die Energie hin und her wandert.
+- **Bühne im Editor:** Beide Körper sind zu sehen, wie sie gerade schwingen, berechnet aus dem echten Klang. Ein Klick auf einen Körper schlägt ihn genau dort an.
+- **Vollständige Modulation:** drei LFOs, zwei freie Hüllkurven, Schritte, acht Makros, 24 Matrix-Plätze, XY-Pad mit Morph, dazu Filter, Drive, Chorus, Delay, Hall und mitschwingende Saiten. „Variation“ leitet mit einem Klick einen verwandten Klang ab.
+- **64 Werksklänge** in acht Gruppen: Zupfen, Schlagen, Streichen und Atem, Glocken und Metall, Bass, Flächen, Bewegung, Fremdartiges. Eigene Klänge lassen sich speichern, die Schnellregler automatisieren.
+- **Neues Beispielprojekt „Aggregatzustände“:** Zehn von zwölf Spuren spielen AF Materia, eine Automation führt die Zupffigur von Gummi bis Stahl.
+
 ## Visualizer: Neon-Racer
 
 - **Neuer Stil „Neon-Racer“:** Ein futuristischer Sportwagen aus Neonlinien rast nachts durch die Stadt, und die Musik kommt ihm entgegen. Jede Note liegt als Licht auf der Straße und zerspringt genau auf ihrem Ton am Bug, jeder Bassschlag ist ein Neontor, durch das er schießt. In den Hochhäusern leuchten so viele Stockwerke, wie ihr Frequenzbereich laut ist, Klangbänder laufen über den Leitplanken. Der Wagen spiegelt sich auf der nassen Straße, die Rücklichter leuchten mit dem Bass.

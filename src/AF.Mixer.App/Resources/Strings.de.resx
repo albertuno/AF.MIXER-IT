@@ -22899,4 +22899,724 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Visualizer_Palette_gold" xml:space="preserve">
     <value>Schwarz und Gold</value>
   </data>
+  <data name="Edit_MateriaSound" xml:space="preserve">
+    <value>AF-Materia-Klang ändern</value>
+  </data>
+  <data name="Materia_BodyA" xml:space="preserve">
+    <value>Körper A</value>
+  </data>
+  <data name="Materia_BodyB" xml:space="preserve">
+    <value>Körper B</value>
+  </data>
+  <data name="Materia_ModuleStrike" xml:space="preserve">
+    <value>Schlag</value>
+  </data>
+  <data name="Materia_ModuleFriction" xml:space="preserve">
+    <value>Reibung</value>
+  </data>
+  <data name="Materia_ModuleBodyA" xml:space="preserve">
+    <value>Körper A</value>
+  </data>
+  <data name="Materia_ModuleBodyB" xml:space="preserve">
+    <value>Körper B</value>
+  </data>
+  <data name="Materia_ModuleCoupling" xml:space="preserve">
+    <value>Kopplung</value>
+  </data>
+  <data name="Materia_ModuleAmplifier" xml:space="preserve">
+    <value>Verstärker</value>
+  </data>
+  <data name="Materia_DescStrike" xml:space="preserve">
+    <value>Kurzer Stoß beim Anschlag. Härter heißt kürzer und heller.</value>
+  </data>
+  <data name="Materia_DescFriction" xml:space="preserve">
+    <value>Hält den Körper in Schwingung, solange du die Taste hältst.</value>
+  </data>
+  <data name="Materia_DescParallel" xml:space="preserve">
+    <value>Beide Körper werden angeregt und gemischt.</value>
+  </data>
+  <data name="Materia_DescSeries" xml:space="preserve">
+    <value>A wird angeregt und treibt B, etwa eine Saite ihren Holzkorpus.</value>
+  </data>
+  <data name="Materia_DescInteraction" xml:space="preserve">
+    <value>Eine Feder verbindet beide, die Energie wandert hin und her.</value>
+  </data>
+  <data name="Materia_DescCouplingOff" xml:space="preserve">
+    <value>Körper B ist aus, es klingt nur Körper A.</value>
+  </data>
+  <data name="Materia_DescFilter" xml:space="preserve">
+    <value>Formt den Klang beider Körper.</value>
+  </data>
+  <data name="Materia_DescAmplifier" xml:space="preserve">
+    <value>Lautstärke je Note. Release bestimmt, wie lange der Körper nach dem Loslassen klingt.</value>
+  </data>
+  <data name="Materia_Level" xml:space="preserve">
+    <value>Pegel</value>
+  </data>
+  <data name="Materia_Hardness" xml:space="preserve">
+    <value>Härte</value>
+  </data>
+  <data name="Materia_Noise" xml:space="preserve">
+    <value>Geräusch</value>
+  </data>
+  <data name="Materia_VelocityToHardness" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Materia_Bounce" xml:space="preserve">
+    <value>Abprall</value>
+  </data>
+  <data name="Materia_BounceSync" xml:space="preserve">
+    <value>Im Takt</value>
+  </data>
+  <data name="Materia_BounceDivision" xml:space="preserve">
+    <value>Abstand</value>
+  </data>
+  <data name="Materia_Strike" xml:space="preserve">
+    <value>Schlag</value>
+  </data>
+  <data name="Materia_StrikeKind" xml:space="preserve">
+    <value>Schlägel</value>
+  </data>
+  <data name="Materia_Friction" xml:space="preserve">
+    <value>Reibung</value>
+  </data>
+  <data name="Materia_FrictionKind" xml:space="preserve">
+    <value>Art</value>
+  </data>
+  <data name="Materia_Pressure" xml:space="preserve">
+    <value>Druck</value>
+  </data>
+  <data name="Materia_Speed" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Materia_Grain" xml:space="preserve">
+    <value>Körnung</value>
+  </data>
+  <data name="Materia_Coupling" xml:space="preserve">
+    <value>Kopplung</value>
+  </data>
+  <data name="Materia_Amount" xml:space="preserve">
+    <value>Stärke</value>
+  </data>
+  <data name="Materia_Balance" xml:space="preserve">
+    <value>A / B</value>
+  </data>
+  <data name="Materia_ContactA" xml:space="preserve">
+    <value>Kontakt A</value>
+  </data>
+  <data name="Materia_ContactB" xml:space="preserve">
+    <value>Kontakt B</value>
+  </data>
+  <data name="Materia_Sympathetic" xml:space="preserve">
+    <value>Mitklang</value>
+  </data>
+  <data name="Materia_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Materia_Decay" xml:space="preserve">
+    <value>Ausklang</value>
+  </data>
+  <data name="Materia_Pitch" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Materia_Partials" xml:space="preserve">
+    <value>Teiltöne</value>
+  </data>
+  <data name="Materia_Detune" xml:space="preserve">
+    <value>Verstimmen</value>
+  </data>
+  <data name="Materia_Position" xml:space="preserve">
+    <value>Anschlagp.</value>
+  </data>
+  <data name="Materia_Damping" xml:space="preserve">
+    <value>Dämpfung</value>
+  </data>
+  <data name="Materia_PickupLeft" xml:space="preserve">
+    <value>Abnahme L</value>
+  </data>
+  <data name="Materia_PickupRight" xml:space="preserve">
+    <value>Abnahme R</value>
+  </data>
+  <data name="Materia_Tension" xml:space="preserve">
+    <value>Spannung</value>
+  </data>
+  <data name="Materia_Rattle" xml:space="preserve">
+    <value>Rasseln</value>
+  </data>
+  <data name="Materia_Hold" xml:space="preserve">
+    <value>Halten</value>
+  </data>
+  <data name="Materia_VoiceCount" xml:space="preserve">
+    <value>Stimmen</value>
+  </data>
+  <data name="Materia_Unison" xml:space="preserve">
+    <value>Unisono</value>
+  </data>
+  <data name="Materia_UnisonCents" xml:space="preserve">
+    <value>Verstimmen</value>
+  </data>
+  <data name="Materia_Humanize" xml:space="preserve">
+    <value>Streuung</value>
+  </data>
+  <data name="Materia_Width" xml:space="preserve">
+    <value>Breite</value>
+  </data>
+  <data name="Materia_Length" xml:space="preserve">
+    <value>Länge</value>
+  </data>
+  <data name="Materia_Brightness" xml:space="preserve">
+    <value>Helligkeit</value>
+  </data>
+  <data name="Materia_Envelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Materia_Envelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Materia_TabEnvelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Materia_TabEnvelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Materia_Parallel" xml:space="preserve">
+    <value>Nebeneinander</value>
+  </data>
+  <data name="Materia_Series" xml:space="preserve">
+    <value>Reihe</value>
+  </data>
+  <data name="Materia_Interaction" xml:space="preserve">
+    <value>Wechselwirkung</value>
+  </data>
+  <data name="Materia_Variation" xml:space="preserve">
+    <value>Variation</value>
+  </data>
+  <data name="Materia_Stage" xml:space="preserve">
+    <value>Bühne</value>
+  </data>
+  <data name="Materia_Shape" xml:space="preserve">
+    <value>Form</value>
+  </data>
+  <data name="Materia_StageBodyBOff" xml:space="preserve">
+    <value>Körper B ist aus – anklicken schaltet ihn ein</value>
+  </data>
+  <data name="Materia_Material_0" xml:space="preserve">
+    <value>Gummi</value>
+  </data>
+  <data name="Materia_Material_1" xml:space="preserve">
+    <value>Holz</value>
+  </data>
+  <data name="Materia_Material_2" xml:space="preserve">
+    <value>Stein</value>
+  </data>
+  <data name="Materia_Material_3" xml:space="preserve">
+    <value>Glas</value>
+  </data>
+  <data name="Materia_Material_4" xml:space="preserve">
+    <value>Stahl</value>
+  </data>
+  <data name="Materia_ReasonBounceOff" xml:space="preserve">
+    <value>Der Abprall steht auf null.</value>
+  </data>
+  <data name="Materia_FixBounceOn" xml:space="preserve">
+    <value>Abprall aufdrehen</value>
+  </data>
+  <data name="Materia_ReasonBounceFree" xml:space="preserve">
+    <value>Der Schlägel springt frei, nicht im Takt.</value>
+  </data>
+  <data name="Materia_FixBounceSync" xml:space="preserve">
+    <value>Abprall im Takt</value>
+  </data>
+  <data name="Materia_ReasonBodyBOff" xml:space="preserve">
+    <value>Körper B ist aus.</value>
+  </data>
+  <data name="Materia_FixBodyBOn" xml:space="preserve">
+    <value>Körper B einschalten</value>
+  </data>
+  <data name="Materia_ReasonFilterOff" xml:space="preserve">
+    <value>Das Filter ist aus.</value>
+  </data>
+  <data name="Materia_FixFilterOn" xml:space="preserve">
+    <value>Filter einschalten</value>
+  </data>
+  <data name="Materia_ReasonUnisonOff" xml:space="preserve">
+    <value>Unisono steht auf einer Stimme.</value>
+  </data>
+  <data name="Materia_FixUnisonOn" xml:space="preserve">
+    <value>Zwei Stimmen je Taste</value>
+  </data>
+  <data name="Materia_MateriaStrikeKind_Finger" xml:space="preserve">
+    <value>Finger</value>
+  </data>
+  <data name="Materia_MateriaStrikeKind_Pick" xml:space="preserve">
+    <value>Plektrum</value>
+  </data>
+  <data name="Materia_MateriaStrikeKind_Felt" xml:space="preserve">
+    <value>Filz</value>
+  </data>
+  <data name="Materia_MateriaStrikeKind_Wood" xml:space="preserve">
+    <value>Holz</value>
+  </data>
+  <data name="Materia_MateriaStrikeKind_Metal" xml:space="preserve">
+    <value>Metall</value>
+  </data>
+  <data name="Materia_MateriaFrictionKind_Bow" xml:space="preserve">
+    <value>Bogen</value>
+  </data>
+  <data name="Materia_MateriaFrictionKind_Breath" xml:space="preserve">
+    <value>Atem</value>
+  </data>
+  <data name="Materia_MateriaFrictionKind_Noise" xml:space="preserve">
+    <value>Rauschen</value>
+  </data>
+  <data name="Materia_MateriaFrictionKind_Sparks" xml:space="preserve">
+    <value>Funken</value>
+  </data>
+  <data name="Materia_MateriaShape_StretchedString" xml:space="preserve">
+    <value>Saite</value>
+  </data>
+  <data name="Materia_MateriaShape_Bar" xml:space="preserve">
+    <value>Stab</value>
+  </data>
+  <data name="Materia_MateriaShape_Skin" xml:space="preserve">
+    <value>Fell</value>
+  </data>
+  <data name="Materia_MateriaShape_Plate" xml:space="preserve">
+    <value>Platte</value>
+  </data>
+  <data name="Materia_MateriaShape_Tube" xml:space="preserve">
+    <value>Röhre</value>
+  </data>
+  <data name="Materia_MateriaShape_Glass" xml:space="preserve">
+    <value>Glas</value>
+  </data>
+  <data name="Materia_MateriaShape_Bell" xml:space="preserve">
+    <value>Glocke</value>
+  </data>
+  <data name="Materia_MateriaShape_Alien" xml:space="preserve">
+    <value>Fremdkörper</value>
+  </data>
+  <data name="Materia_MateriaModSource_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Materia_MateriaModSource_Lfo1" xml:space="preserve">
+    <value>LFO 1</value>
+  </data>
+  <data name="Materia_MateriaModSource_Lfo2" xml:space="preserve">
+    <value>LFO 2</value>
+  </data>
+  <data name="Materia_MateriaModSource_Lfo3" xml:space="preserve">
+    <value>LFO 3</value>
+  </data>
+  <data name="Materia_MateriaModSource_Envelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Materia_MateriaModSource_Envelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Materia_MateriaModSource_FrictionEnvelope" xml:space="preserve">
+    <value>Hüllk. Reibung</value>
+  </data>
+  <data name="Materia_MateriaModSource_AmplitudeEnvelope" xml:space="preserve">
+    <value>Hüllk. Lautstärke</value>
+  </data>
+  <data name="Materia_MateriaModSource_Steps" xml:space="preserve">
+    <value>Schritte</value>
+  </data>
+  <data name="Materia_MateriaModSource_EnergyA" xml:space="preserve">
+    <value>Energie A</value>
+  </data>
+  <data name="Materia_MateriaModSource_EnergyB" xml:space="preserve">
+    <value>Energie B</value>
+  </data>
+  <data name="Materia_MateriaModSource_Velocity" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Materia_MateriaModSource_KeyTrack" xml:space="preserve">
+    <value>Taste</value>
+  </data>
+  <data name="Materia_MateriaModSource_Aftertouch" xml:space="preserve">
+    <value>Druck</value>
+  </data>
+  <data name="Materia_MateriaModSource_ModWheel" xml:space="preserve">
+    <value>Mod-Rad</value>
+  </data>
+  <data name="Materia_MateriaModSource_PitchBend" xml:space="preserve">
+    <value>Tonhöhenrad</value>
+  </data>
+  <data name="Materia_MateriaModSource_Breath" xml:space="preserve">
+    <value>Blaswandler</value>
+  </data>
+  <data name="Materia_MateriaModSource_Slide" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="Materia_MateriaModSource_RandomPerNote" xml:space="preserve">
+    <value>Zufall je Note</value>
+  </data>
+  <data name="Materia_MateriaModSource_PadX" xml:space="preserve">
+    <value>Pad X</value>
+  </data>
+  <data name="Materia_MateriaModSource_PadY" xml:space="preserve">
+    <value>Pad Y</value>
+  </data>
+  <data name="Materia_MateriaModSource_PadZ" xml:space="preserve">
+    <value>Pad Z</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro1" xml:space="preserve">
+    <value>Makro 1</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro2" xml:space="preserve">
+    <value>Makro 2</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro3" xml:space="preserve">
+    <value>Makro 3</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro4" xml:space="preserve">
+    <value>Makro 4</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro5" xml:space="preserve">
+    <value>Makro 5</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro6" xml:space="preserve">
+    <value>Makro 6</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro7" xml:space="preserve">
+    <value>Makro 7</value>
+  </data>
+  <data name="Materia_MateriaModSource_Macro8" xml:space="preserve">
+    <value>Makro 8</value>
+  </data>
+  <data name="Materia_MateriaModDestination_None" xml:space="preserve">
+    <value>Keines</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Pitch" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Materia_MateriaModDestination_StrikeLevel" xml:space="preserve">
+    <value>Schlag: Pegel</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Hardness" xml:space="preserve">
+    <value>Härte</value>
+  </data>
+  <data name="Materia_MateriaModDestination_StrikeNoise" xml:space="preserve">
+    <value>Schlag: Geräusch</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FrictionLevel" xml:space="preserve">
+    <value>Reibung: Pegel</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FrictionPressure" xml:space="preserve">
+    <value>Reibung: Druck</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FrictionSpeed" xml:space="preserve">
+    <value>Reibung: Tempo</value>
+  </data>
+  <data name="Materia_MateriaModDestination_MaterialA" xml:space="preserve">
+    <value>Material A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_DecayA" xml:space="preserve">
+    <value>Ausklang A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_PitchA" xml:space="preserve">
+    <value>Tonhöhe A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_DetuneA" xml:space="preserve">
+    <value>Verstimmung A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_PositionA" xml:space="preserve">
+    <value>Anschlagpunkt A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_DampingA" xml:space="preserve">
+    <value>Dämpfung A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_PickupA" xml:space="preserve">
+    <value>Abnahme A</value>
+  </data>
+  <data name="Materia_MateriaModDestination_MaterialB" xml:space="preserve">
+    <value>Material B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_DecayB" xml:space="preserve">
+    <value>Ausklang B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_PitchB" xml:space="preserve">
+    <value>Tonhöhe B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_DetuneB" xml:space="preserve">
+    <value>Verstimmung B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_PositionB" xml:space="preserve">
+    <value>Anschlagpunkt B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_DampingB" xml:space="preserve">
+    <value>Dämpfung B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_PickupB" xml:space="preserve">
+    <value>Abnahme B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Coupling" xml:space="preserve">
+    <value>Kopplung</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Balance" xml:space="preserve">
+    <value>Balance A / B</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Contact" xml:space="preserve">
+    <value>Kontaktpunkte</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Sympathetic" xml:space="preserve">
+    <value>Mitklang</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Cutoff" xml:space="preserve">
+    <value>Filter: Cutoff</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Resonance" xml:space="preserve">
+    <value>Filter: Resonanz</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FilterDrive" xml:space="preserve">
+    <value>Filter: Drive</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Amplitude" xml:space="preserve">
+    <value>Lautstärke</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Pan" xml:space="preserve">
+    <value>Panorama</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Lfo1Rate" xml:space="preserve">
+    <value>LFO 1: Tempo</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Lfo2Rate" xml:space="preserve">
+    <value>LFO 2: Tempo</value>
+  </data>
+  <data name="Materia_MateriaModDestination_Lfo3Rate" xml:space="preserve">
+    <value>LFO 3: Tempo</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FxDrive" xml:space="preserve">
+    <value>FX: Drive</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FxChorus" xml:space="preserve">
+    <value>FX: Chorus</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FxDelay" xml:space="preserve">
+    <value>FX: Delay</value>
+  </data>
+  <data name="Materia_MateriaModDestination_FxReverb" xml:space="preserve">
+    <value>FX: Hall</value>
+  </data>
+  <data name="Help_Materia_SignalPath" xml:space="preserve">
+    <value>Signalweg: neun Karten in der Reihenfolge des Signals, jede mit ihren zwei Hauptreglern und einem kleinen Bild. Ein Klick zeigt alle Regler im Detailfeld. Ein violetter Punkt heißt: Etwas bewegt die Karte.</value>
+  </data>
+  <data name="Help_Materia_Detail" xml:space="preserve">
+    <value>Detailfeld: alle Regler der gewählten Karte, immer an denselben Plätzen. Gesperrte Regler bleiben stehen – ein Klick zeigt den Grund und die Lösung.</value>
+  </data>
+  <data name="Help_Materia_ModulationStrip" xml:space="preserve">
+    <value>Modulation: ein Reiter je Quelle oder Werkzeug. Ziehe eine Quelle auf einen Regler, um sie zu verbinden; der Regler zeigt dann einen violetten Ring.</value>
+  </data>
+  <data name="Help_Materia_Pages" xml:space="preserve">
+    <value>Klang: Signalweg, Bühne, Detailfeld, Pad und Modulationsleiste. Effekte: Drive, Chorus, Delay und Hall. Klänge: der Browser mit Werksklängen und deinen eigenen.</value>
+  </data>
+  <data name="Help_Materia_VoiceDisplay" xml:space="preserve">
+    <value>Ein Feld je Stimme: gefüllt, solange sie klingt, umrandet, wenn sie schweigt.</value>
+  </data>
+  <data name="Help_Materia_Stage" xml:space="preserve">
+    <value>Die Bühne zeigt beide Körper, wie sie gerade schwingen – stark verlangsamt, aber aus dem echten Klang berechnet. Darunter stehen die Teiltöne mit ihrer Stärke. Klick auf einen Körper, um ihn genau dort anzuschlagen; das setzt auch den Anschlagpunkt.</value>
+  </data>
+  <data name="Help_Materia_Shape" xml:space="preserve">
+    <value>Die Form bestimmt, welche Teiltöne ein Körper hat: Saite und Röhre klingen harmonisch, Stab, Platte, Glas und Glocke haben eigene Verhältnisse. Der Fremdkörper folgt Regeln, die es in der Wirklichkeit nicht gibt.</value>
+  </data>
+  <data name="Help_Materia_Material" xml:space="preserve">
+    <value>Von Gummi über Holz, Stein und Glas bis Stahl, stufenlos. Weiches Material schluckt hohe Teiltöne sofort, hartes lässt sie lange klingen.</value>
+  </data>
+  <data name="Help_Materia_BodyA" xml:space="preserve">
+    <value>Körper A: der angeschlagene oder gestrichene Körper. Er klingt immer.</value>
+  </data>
+  <data name="Help_Materia_BodyB" xml:space="preserve">
+    <value>Körper B: der zweite Körper. Wie er dazukommt, bestimmt die Kopplung. Mit dem Schalter klingt er mit oder nicht.</value>
+  </data>
+  <data name="Help_Materia_Strike" xml:space="preserve">
+    <value>Schlag: der kurze Stoß beim Anschlagen der Taste.</value>
+  </data>
+  <data name="Help_Materia_Friction" xml:space="preserve">
+    <value>Reibung: hält den Körper in Schwingung, solange du die Taste hältst – mit Bogen, Atem, Rauschen oder Funken.</value>
+  </data>
+  <data name="Help_Materia_StrikeKind" xml:space="preserve">
+    <value>Womit der Körper angeschlagen wird. Filz und Finger klingen rund, Holz klar, Metall sehr hell. Das Plektrum spannt den Körper und lässt ihn schlagartig los.</value>
+  </data>
+  <data name="Help_Materia_Level" xml:space="preserve">
+    <value>Pegel dieser Anregung. Auf null ist sie aus.</value>
+  </data>
+  <data name="Help_Materia_Hardness" xml:space="preserve">
+    <value>Härter heißt: Der Stoß ist kürzer und regt mehr hohe Teiltöne an.</value>
+  </data>
+  <data name="Help_Materia_Noise" xml:space="preserve">
+    <value>Geräusch des Aufschlags, das den Körper mit anregt.</value>
+  </data>
+  <data name="Help_Materia_VelocityToHardness" xml:space="preserve">
+    <value>Wie stark dein Anschlag die Härte mitsteuert: Leise Töne werden weicher, laute heller.</value>
+  </data>
+  <data name="Help_Materia_Bounce" xml:space="preserve">
+    <value>Der Schlägel springt nach und trifft den Körper noch einmal – frei fallend immer schneller oder im Takt des Songs.</value>
+  </data>
+  <data name="Help_Materia_FrictionKind" xml:space="preserve">
+    <value>Bogen: haftet und rutscht, der Körper bestimmt den Takt. Atem: weicher, mit Luft. Rauschen: bringt alle Teiltöne zum Klingen. Funken: viele kleine Stöße in unregelmäßiger Folge.</value>
+  </data>
+  <data name="Help_Materia_FrictionLevel" xml:space="preserve">
+    <value>Pegel der Reibung. Auf null ist sie aus. Leg den Tastendruck darauf, um einen angeschlagenen Ton weiterzustreichen.</value>
+  </data>
+  <data name="Help_Materia_Pressure" xml:space="preserve">
+    <value>Wenig Druck pfeift, viel Druck kratzt. Beim Rauschen macht Druck heller, bei Funken härter.</value>
+  </data>
+  <data name="Help_Materia_Speed" xml:space="preserve">
+    <value>Geschwindigkeit des Bogens, bei Funken ihre Dichte.</value>
+  </data>
+  <data name="Help_Materia_Grain" xml:space="preserve">
+    <value>Wie unregelmäßig die Oberfläche ist: von glatt bis rau.</value>
+  </data>
+  <data name="Help_Materia_Coupling" xml:space="preserve">
+    <value>Wie stark die Körper aufeinander wirken.</value>
+  </data>
+  <data name="Help_Materia_CouplingKind" xml:space="preserve">
+    <value>Nebeneinander: Beide werden angeregt und gemischt. Reihe: A treibt B, etwa eine Saite ihren Holzkorpus. Wechselwirkung: Eine Feder verbindet beide, die Energie wandert hin und her.</value>
+  </data>
+  <data name="Help_Materia_Balance" xml:space="preserve">
+    <value>Mischung der Körper: links nur A, rechts nur B.</value>
+  </data>
+  <data name="Help_Materia_Contact" xml:space="preserve">
+    <value>Wo sich die Körper berühren. Teiltöne, die dort ruhen, gehen nicht auf den anderen über.</value>
+  </data>
+  <data name="Help_Materia_Sympathetic" xml:space="preserve">
+    <value>24 leise Saiten, die mitschwingen. Es klingen nur die, deren Töne im Gespielten vorkommen – so passen sie von selbst zur Tonart.</value>
+  </data>
+  <data name="Help_Materia_Decay" xml:space="preserve">
+    <value>Wie lange der Grundton ausklingt (bei C4, hohe Töne kürzer). Wie schnell die hohen Teiltöne verklingen, bestimmt das Material.</value>
+  </data>
+  <data name="Help_Materia_Pitch" xml:space="preserve">
+    <value>Tonhöhe dieses Körpers gegenüber der Taste.</value>
+  </data>
+  <data name="Help_Materia_Partials" xml:space="preserve">
+    <value>Zahl der Teiltöne. Wenige klingen schlicht, viele dicht und metallisch. Mehr Teiltöne brauchen mehr Rechenleistung.</value>
+  </data>
+  <data name="Help_Materia_Detune" xml:space="preserve">
+    <value>Verschiebt die Teiltöne gegeneinander. Beim Fremdkörper führt der Regler stufenlos durch gestauchte und gedehnte Teiltonfolgen.</value>
+  </data>
+  <data name="Help_Materia_Position" xml:space="preserve">
+    <value>Wo der Körper angeschlagen oder gestrichen wird. Am Rand klingt er dünn und hell, in der Mitte rund. Auf der Bühne genügt ein Klick.</value>
+  </data>
+  <data name="Help_Materia_Damping" xml:space="preserve">
+    <value>Dämpft hohe Teiltöne zusätzlich oder lässt sie länger klingen. In der Mitte gilt das Material.</value>
+  </data>
+  <data name="Help_Materia_PickupLeft" xml:space="preserve">
+    <value>Wo der linke Kanal den Körper abhört. Ein anderer Ort als rechts macht den Klang breit.</value>
+  </data>
+  <data name="Help_Materia_PickupRight" xml:space="preserve">
+    <value>Wo der rechte Kanal den Körper abhört. Ein anderer Ort als links macht den Klang breit.</value>
+  </data>
+  <data name="Help_Materia_Tension" xml:space="preserve">
+    <value>Harte Schläge spannen den Körper und ziehen die Tonhöhe kurz nach oben.</value>
+  </data>
+  <data name="Help_Materia_Rattle" xml:space="preserve">
+    <value>Der Körper schlägt gegen einen Steg: von leichtem Schnarren wie bei einer Sitar bis zum Klappern.</value>
+  </data>
+  <data name="Help_Materia_FilterEnvelope" xml:space="preserve">
+    <value>Hub der Hüllkurve 1 auf die Grenzfrequenz.</value>
+  </data>
+  <data name="Help_Materia_Release" xml:space="preserve">
+    <value>Wie lange der Körper nach dem Loslassen weiterklingt.</value>
+  </data>
+  <data name="Help_Materia_Unison" xml:space="preserve">
+    <value>Mehrere Stimmen je Taste, leicht gegeneinander verstimmt und im Stereobild verteilt.</value>
+  </data>
+  <data name="Help_Materia_Humanize" xml:space="preserve">
+    <value>Jeder Anschlag trifft etwas anders: Ort, Stärke, Härte und Stimmung. Im Song bleibt jeder Anschlag bei jeder Wiedergabe gleich.</value>
+  </data>
+  <data name="Help_Materia_Width" xml:space="preserve">
+    <value>Stereobreite: von einer gemeinsamen Abnahme bis zu den eingestellten Punkten links und rechts.</value>
+  </data>
+  <data name="Help_Materia_Length" xml:space="preserve">
+    <value>Verlängert oder verkürzt den Ausklang beider Körper.</value>
+  </data>
+  <data name="Help_Materia_Brightness" xml:space="preserve">
+    <value>Macht den ganzen Klang heller oder dunkler, über Dämpfung und Filter.</value>
+  </data>
+  <data name="Help_Materia_Variation" xml:space="preserve">
+    <value>Verändert Material, Ausklang, Anschlag und Kopplung ein Stück. Formen, Stimmen und Lautstärke bleiben. Mit Strg+Z geht es zurück.</value>
+  </data>
+  <data name="Help_Materia_Envelope1" xml:space="preserve">
+    <value>Freie Hüllkurve. Sie bewegt auch das Filter, wenn dort „Hüllkurve“ aufgedreht ist.</value>
+  </data>
+  <data name="Help_Materia_Envelope2" xml:space="preserve">
+    <value>Freie Hüllkurve, voreingestellt als langsames Anschwellen.</value>
+  </data>
+  <data name="Help_Materia_TabEnvelope1" xml:space="preserve">
+    <value>Freie Hüllkurve. Sie bewegt auch das Filter, wenn dort „Hüllkurve“ aufgedreht ist.</value>
+  </data>
+  <data name="Help_Materia_TabEnvelope2" xml:space="preserve">
+    <value>Freie Hüllkurve, voreingestellt als langsames Anschwellen.</value>
+  </data>
+  <data name="Help_Materia_Hold" xml:space="preserve">
+    <value>Wie lange die volle Lautstärke gehalten wird, bevor Decay beginnt.</value>
+  </data>
+  <data name="Help_Materia_VoiceCount" xml:space="preserve">
+    <value>Wie viele Töne zugleich klingen dürfen. Mehr Stimmen brauchen mehr Rechenleistung.</value>
+  </data>
+  <data name="Help_Materia_Amount" xml:space="preserve">
+    <value>Wie stark die Körper aufeinander wirken.</value>
+  </data>
+  <data name="Demo_MateriaResonance" xml:space="preserve">
+    <value>Nachklang</value>
+  </data>
+  <data name="Help_Demo_MateriaResonance" xml:space="preserve">
+    <value>Ruhige, gebrochene Quinten und einzelne Töne mit viel Platz – so hörst du den Ausklang und das Mitschwingen.</value>
+  </data>
+  <data name="Demo_MateriaPattern" xml:space="preserve">
+    <value>Muster</value>
+  </data>
+  <data name="Help_Demo_MateriaPattern" xml:space="preserve">
+    <value>Verschränkte Achtel und Sechzehntel, leise und laut im Wechsel – zeigt, wie Härte und Klangfarbe dem Anschlag folgen.</value>
+  </data>
+  <data name="Demo_MateriaSinging" xml:space="preserve">
+    <value>Gesang</value>
+  </data>
+  <data name="Help_Demo_MateriaSinging" xml:space="preserve">
+    <value>Lange Melodietöne über gehaltenen Bässen – für Bogen, Atem und Flächen.</value>
+  </data>
+  <data name="Help_Materia_ContactA" xml:space="preserve">
+    <value>Wo sich die Körper berühren. Teiltöne, die dort ruhen, gehen nicht auf den anderen über.</value>
+  </data>
+  <data name="Help_Materia_ContactB" xml:space="preserve">
+    <value>Wo sich die Körper berühren. Teiltöne, die dort ruhen, gehen nicht auf den anderen über.</value>
+  </data>
+  <data name="Help_Materia_BounceSync" xml:space="preserve">
+    <value>Der Schlägel springt im festen Abstand nach, passend zum Tempo des Songs.</value>
+  </data>
+  <data name="Help_Materia_BounceDivision" xml:space="preserve">
+    <value>Abstand der Schläge beim Abprall im Takt.</value>
+  </data>
+  <data name="Help_Materia_UnisonCents" xml:space="preserve">
+    <value>Wie weit die Stimmen einer Taste gegeneinander verstimmt sind.</value>
+  </data>
+  <data name="Help_Materia_Parallel" xml:space="preserve">
+    <value>Nebeneinander: Beide werden angeregt und gemischt. Reihe: A treibt B, etwa eine Saite ihren Holzkorpus. Wechselwirkung: Eine Feder verbindet beide, die Energie wandert hin und her.</value>
+  </data>
+  <data name="Help_Materia_Series" xml:space="preserve">
+    <value>Nebeneinander: Beide werden angeregt und gemischt. Reihe: A treibt B, etwa eine Saite ihren Holzkorpus. Wechselwirkung: Eine Feder verbindet beide, die Energie wandert hin und her.</value>
+  </data>
+  <data name="Help_Materia_Interaction" xml:space="preserve">
+    <value>Nebeneinander: Beide werden angeregt und gemischt. Reihe: A treibt B, etwa eine Saite ihren Holzkorpus. Wechselwirkung: Eine Feder verbindet beide, die Energie wandert hin und her.</value>
+  </data>
+  <data name="Poly_Macro7" xml:space="preserve">
+    <value>Makro 7</value>
+  </data>
+  <data name="Poly_Macro8" xml:space="preserve">
+    <value>Makro 8</value>
+  </data>
+  <data name="Example_Matter_Title" xml:space="preserve">
+    <value>Aggregatzustände – mit AF Materia</value>
+  </data>
+  <data name="Example_Matter_Description" xml:space="preserve">
+    <value>Ein filmisches Stück in d-Moll mit 96 BPM. Zupffigur, Cello, Flöte, Vibrafon, Bass, Glocke und Trommeln spielen alle AF Materia. Die Automation des Reglers „Material“ führt die Zupffigur von Gummi über Holz und Glas bis Stahl. Tipp: Öffne den Editor der Spur „Zupfklang“ und sieh beim Abspielen auf die Bühne.</value>
+  </data>
+  <data name="Example_Track_Alien" xml:space="preserve">
+    <value>Fremdkörper</value>
+  </data>
+  <data name="Example_Track_Percussion" xml:space="preserve">
+    <value>Trommeln</value>
+  </data>
 </root>

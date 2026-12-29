@@ -281,6 +281,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         RackPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
         SwarmPresetLibrary.FolderPath = SwarmPresetFolderFor(ProjectsFolder);
         SwarmPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
+        MateriaPresetLibrary.FolderPath = MateriaPresetFolderFor(ProjectsFolder);
+        MateriaPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
         PadsPresetLibrary.FolderPath = PadsPresetFolderFor(ProjectsFolder);
         PadsPresetLibrary.Changed += (_, _) => RefreshFmSoundMenus();
         SamplerPresetLibrary.FolderPath = SamplerPresetFolderFor(ProjectsFolder);
@@ -2228,6 +2230,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             InstrumentKind.Supersaw => SawPresetLibrary,
             InstrumentKind.Rack => RackPresetLibrary,
             InstrumentKind.Swarm => SwarmPresetLibrary,
+            InstrumentKind.Materia => MateriaPresetLibrary,
             InstrumentKind.Pads => PadsPresetLibrary,
             InstrumentKind.Sampler => SamplerPresetLibrary,
             _ => null,

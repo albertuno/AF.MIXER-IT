@@ -333,6 +333,19 @@ public sealed class SwarmPresetLibrary : UserPresetLibrary
     public static string DefaultFolder => Path.Combine(ProjectFolders.DefaultProjectsRoot, "Presets", "Schwarm");
 }
 
+/// <summary>Eigene Klänge von AF Materia (Standard: &lt;Arbeitsordner&gt;\Presets\Materia).</summary>
+public sealed class MateriaPresetLibrary : UserPresetLibrary
+{
+    /// <summary>Erzeugt die Bibliothek im Standardordner.</summary>
+    public MateriaPresetLibrary()
+        : base(InstrumentKind.Materia, DefaultFolder, "AF Materia", data => AF.Mixer.Dsp.Instruments.Materia.MateriaSerializer.TryDecode(data) is not null)
+    {
+    }
+
+    /// <summary>Standardordner.</summary>
+    public static string DefaultFolder => Path.Combine(ProjectFolders.DefaultProjectsRoot, "Presets", "Materia");
+}
+
 /// <summary>Eigene Kits von AF Pads (Standard: &lt;Arbeitsordner&gt;\Presets\Pads).</summary>
 public sealed class PadsPresetLibrary : UserPresetLibrary
 {

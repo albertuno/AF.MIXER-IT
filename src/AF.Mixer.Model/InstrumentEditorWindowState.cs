@@ -61,6 +61,12 @@ public sealed class InstrumentEditorWindowState
     /// <summary>Standardhöhe für AF Schwarm.</summary>
     public const double SwarmDefaultHeight = 900.0;
 
+    /// <summary>Standardbreite für AF Materia (Signalweg mit neun Karten).</summary>
+    public const double MateriaDefaultWidth = 1440.0;
+
+    /// <summary>Standardhöhe für AF Materia (Signalweg, Bühne, Detailfeld und Modulationsleiste).</summary>
+    public const double MateriaDefaultHeight = 1040.0;
+
     /// <summary>Kleinste Breite.</summary>
     public const double MinimumWidth = 520.0;
 

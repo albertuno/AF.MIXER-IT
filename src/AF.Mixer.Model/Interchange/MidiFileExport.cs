@@ -106,6 +106,8 @@ public static class MidiFileExport
             InstrumentKind.Rack when preset.Contains("BASS", StringComparison.Ordinal) => 38,
             InstrumentKind.Rack => 81,
             InstrumentKind.Swarm => 94,
+            InstrumentKind.Materia when preset.Contains("BASS", StringComparison.Ordinal) => 32,
+            InstrumentKind.Materia => 12,
             _ => 0,
         };
     }

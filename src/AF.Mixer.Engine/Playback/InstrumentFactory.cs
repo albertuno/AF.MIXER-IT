@@ -10,6 +10,7 @@ using AF.Mixer.Dsp.Instruments.Poly;
 using AF.Mixer.Dsp.Instruments.Sampler;
 using AF.Mixer.Dsp.Instruments.Rack;
 using AF.Mixer.Dsp.Instruments.Saw;
+using AF.Mixer.Dsp.Instruments.Materia;
 using AF.Mixer.Dsp.Instruments.Swarm;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Dsp.Sampling;
@@ -75,6 +76,7 @@ public static class InstrumentFactory
             InstrumentKind.Pads => CreatePads((PadsParameters)parameters),
             InstrumentKind.Rack => new InstrumentCreationResult(new RackInstrument((RackPatch)parameters), null),
             InstrumentKind.Swarm => new InstrumentCreationResult(new SwarmSynthesizer((SwarmParameters)parameters), null),
+            InstrumentKind.Materia => new InstrumentCreationResult(new MateriaSynthesizer((MateriaParameters)parameters), null),
             InstrumentKind.Sampler => CreateSampler((SamplerParameters)parameters),
             InstrumentKind.GmSynth => CreateGmSynth((GmSynthParameters)parameters),
             InstrumentKind.Audio => new InstrumentCreationResult(new Audio.SilentInstrument(), null),
@@ -112,6 +114,8 @@ public static class InstrumentFactory
                 ?? (RackPresets.FindByIdentifier(presetIdentifier) ?? RackPresets.Default).CreateParameters(),
             InstrumentKind.Swarm => SwarmSerializer.TryDecode(trackDefinition.InstrumentData)
                 ?? (SwarmPresets.FindByIdentifier(presetIdentifier) ?? SwarmPresets.Default).CreateParameters(),
+            InstrumentKind.Materia => MateriaSerializer.TryDecode(trackDefinition.InstrumentData)
+                ?? (MateriaPresets.FindByIdentifier(presetIdentifier) ?? MateriaPresets.Default).CreateParameters(),
             InstrumentKind.Pads => PadsSerializer.TryDecode(trackDefinition.InstrumentData)
                 ?? (PadsKits.FindByIdentifier(presetIdentifier) ?? PadsKits.Default).CreateParameters(),
             InstrumentKind.Wavetable => WaveSerializer.TryDecode(trackDefinition.InstrumentData)

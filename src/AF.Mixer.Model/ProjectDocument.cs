@@ -278,6 +278,12 @@ public enum InstrumentKind
     /// AF Schwarm: 64 Stimmen, die im Takt von Akkord zu Akkord fliegen; fünf Hauptregler von der Fläche bis zum Chaos.
     /// </summary>
     Swarm,
+
+    /// <summary>
+    /// AF Materia: Synthesizer mit berechneten Körpern – Schlag und Reibung bringen zwei gekoppelte Körper aus wählbarem
+    /// Material zum Schwingen.
+    /// </summary>
+    Materia,
 }
 
 /// <summary>Hilfen zu <see cref="InstrumentKind"/>.</summary>
