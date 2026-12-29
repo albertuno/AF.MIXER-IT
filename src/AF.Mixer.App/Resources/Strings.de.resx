@@ -26311,7 +26311,7 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
     <value>Spektralfarben – mit AF Prisma</value>
   </data>
   <data name="Example_SpectralColours_Description" xml:space="preserve">
-    <value>Helle Elektronik in E-Dur mit 100 BPM. Bis auf das Schlagzeug spielt jede Spur AF Prisma: Fläche, Klavier, Zupfer, Bass, Streicher, Chor, Glocken und eine Melodie zwischen Stimme und Synthesizer. Tipp: Öffne den Editor der Spur „Fläche“ und sieh zu, wie die Teiltöne bei jedem Akkord neu einrasten.</value>
+    <value>Helle Elektronik in E-Dur mit 100 BPM. Fläche, Klavier, Zupfer, Bass, Streicher, Chor, Glocken und eine Melodie zwischen Stimme und Synthesizer spielen AF Prisma, dazu Filzklavier und Schlagzeug. Tipp: Öffne den Editor der Spur „Fläche“ und sieh zu, wie die Teiltöne bei jedem Akkord neu einrasten.</value>
   </data>
   <data name="Help_Prisma_Hold" xml:space="preserve">
     <value>Wie lange die volle Lautstärke gehalten wird, bevor Decay beginnt.</value>

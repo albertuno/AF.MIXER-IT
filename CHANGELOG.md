@@ -12,7 +12,7 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 - **Quellen:** 39 Werksspektren, von Hand gezeichnete Teiltöne, eigene Dateien, der Klang einer anderen Spur, Audio-Clips oder der Live-Eingang. Eigene Aufnahmen werden im Klang mitgespeichert.
 - **Bühne im Editor:** Zwei Lichtstrahlen laufen in ein Glasprisma, jeder Teilton tritt als farbiger Strahl aus. Ziehen am Prisma verwandelt den Klang, ein Klick auf einen Strahl spielt nur diesen Teilton.
 - **Vollständige Modulation und Effekte** wie bei AF Nebula, dazu 64 Werksklänge in acht Gruppen.
-- **Neues Beispielprojekt „Spektralfarben“:** Bis auf das Schlagzeug spielt jede Spur AF Prisma.
+- **Neues Beispielprojekt „Spektralfarben“:** Zehn von zwölf Spuren spielen AF Prisma.
 
 ## AF Nebula: neuer Synthesizer aus Klangkörnern
 

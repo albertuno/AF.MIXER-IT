@@ -4,7 +4,8 @@ namespace AF.Mixer.ViewModels.Examples;
 
 /// <summary>
 /// „Spektralfarben“: helle Elektronik für AF Prisma in E-Dur – eine eigene Komposition. Fläche, Zupfer, Bass, Klavier,
-/// Melodie, Chor, Streicher und Glocken entstehen aus einzelnen Teiltönen; dazu ein Kit von AF Pads. Die Automation
+/// Melodie, Chor, Streicher und Glocken entstehen aus einzelnen Teiltönen; dazu ein Filzklavier aus AF Keys und ein Kit von
+/// AF Pads. Die Automation
 /// verwandelt die Fläche im Lauf des Stücks von einer hellen Obertonreihe in Metall, das der Magnet auf den Akkord stimmt.
 /// </summary>
 public static partial class ExampleProjects
@@ -78,6 +79,11 @@ public static partial class ExampleProjects
         builder.Play(lead, chorus, anthem);
         builder.Play(lead, finalChorus, anthem);
 
+        // Filzklavier: Melodie eine Oktave tiefer im letzten Refrain, am Ende die Akkorde.
+        TrackDefinition felt = builder.Melody("Example_Track_Keys", InstrumentKind.Keys, "keys.felt-upright", "track-grey", -10.0);
+        builder.Play(felt, finalChorus, anthem, -12);
+        builder.Play(felt, outro, "0:3.8:A3 0:3.8:E4 4:3.8:B3 4:3.8:F#4 8:7:G#3 8:7:B3 8:7:E4");
+
         // Singendes Cello: die einsame Stimme im Zwischenspiel, halb Saite, halb Mensch.
         TrackDefinition cello = builder.Melody("Example_Track_Cello", InstrumentKind.Prisma, "prisma.cello-voice", "track-coral", -5.5);
         builder.Play(cello, breakdown, "0:3:A3 3:1:C#4 4:4:E4 8:3:G#4 11:1:E4 12:3.5:D#4 16:3:C#4 19:1:F#4 20:3:E4 23:1:G#4 24:4:B4 28:2:A4 30:1.8:F#4");
@@ -138,6 +144,9 @@ public static partial class ExampleProjects
         TrackDefinition lead = song.Track("Example_Track_Lead");
         SongProducer.Chain(lead, 0.0, clean(200, -1, 1));
         SongProducer.Sends(lead, 0.24, 0.18);
+        TrackDefinition felt = song.Track("Example_Track_Keys");
+        SongProducer.Chain(felt, 3.0, clean(130, -2, 1));
+        SongProducer.Sends(felt, 0.24, 0.0);
         TrackDefinition cello = song.Track("Example_Track_Cello");
         SongProducer.Chain(cello, 0.0, clean(90, -1, 1));
         SongProducer.Sends(cello, 0.32, 0.18);

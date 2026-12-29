@@ -26310,7 +26310,7 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
     <value>Spectral Colours – with AF Prisma</value>
   </data>
   <data name="Example_SpectralColours_Description" xml:space="preserve">
-    <value>Bright electronica in E major at 100 BPM. Except for the drums, every track plays AF Prisma: pad, piano, pluck, bass, strings, choir, bells and a melody between voice and synthesizer. Tip: open the editor of the pad track and watch the partials snap to every new chord.</value>
+    <value>Bright electronica in E major at 100 BPM. Pad, piano, pluck, bass, strings, choir, bells and a melody between voice and synthesizer play AF Prisma, with felt piano and drums. Tip: open the editor of the pad track and watch the partials snap to every new chord.</value>
   </data>
   <data name="Help_Prisma_Hold" xml:space="preserve">
     <value>How long full volume is held before decay begins.</value>
