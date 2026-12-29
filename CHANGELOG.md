@@ -2,6 +2,11 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Master-Assistent: fairer Vergleich
+
+- Behoben: „Gleich laut vergleichen“ war nicht gleich laut, wenn auf der Summe schon Geräte lagen. „Original“ konnte dann über 10 dB lauter sein als „Gemastert“. Jetzt zählt, was wirklich zu hören ist, samt vorhandener Geräte und Plugins.
+- Beim Vergleich wird nur noch leiser gestellt, nie lauter. So kann beim Abhören nichts übersteuern.
+
 ## Klangnamen
 
 - Behoben: Ein bearbeiteter Klang ohne eigenen Namen zeigte seine interne Kennung (etwa „wave.vowel-lead“). Jetzt steht der Name des Werksklangs da („Vokal-Lead“), auch in den Demo-Songs.
