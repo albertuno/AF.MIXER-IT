@@ -26350,7 +26350,7 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
     <value>Clip auf die volle Runde verlängern ({0})</value>
   </data>
   <data name="DrumEditor_CycleHint" xml:space="preserve">
-    <value>Alle Zeilen treffen sich nach {0} wieder</value>
+    <value>Gemeinsame Runde: {0}</value>
   </data>
   <data name="DrumEditor_CycleTooLong" xml:space="preserve">
     <value>Die Zeilen treffen sich erst nach über 64 Takten wieder</value>

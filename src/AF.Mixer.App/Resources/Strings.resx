@@ -26349,7 +26349,7 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
     <value>Extend clip to the full cycle ({0})</value>
   </data>
   <data name="DrumEditor_CycleHint" xml:space="preserve">
-    <value>All rows meet again after {0}</value>
+    <value>Full cycle: {0}</value>
   </data>
   <data name="DrumEditor_CycleTooLong" xml:space="preserve">
     <value>The rows meet again only after more than 64 bars</value>
