@@ -2,6 +2,10 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Klangnamen
+
+- Behoben: Ein bearbeiteter Klang ohne eigenen Namen zeigte seine interne Kennung (etwa „wave.vowel-lead“). Jetzt steht der Name des Werksklangs da („Vokal-Lead“), auch in den Demo-Songs.
+
 ## AF Prisma: neuer Synthesizer aus Teiltönen
 
 - **Neues Instrument „AF Prisma“:** Zerlegt zwei Klänge in ihre einzelnen Teiltöne und setzt daraus einen neuen zusammen, mit bis zu 512 Teiltönen je Stimme.
