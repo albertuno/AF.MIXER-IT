@@ -97,6 +97,9 @@ public enum ExampleProjectKind
 
     /// <summary>Filmisch mit AF Materia: „Aggregatzustände“ (d-Moll, 96 BPM).</summary>
     Matter,
+
+    /// <summary>Melodische Elektronik mit AF Vector: „Wanderkarte“ (fis-Moll, 104 BPM).</summary>
+    Atlas,
 }
 
 /// <summary>Angaben zu einem Beispielprojekt für Menü und Ersteinrichtung.</summary>
@@ -112,7 +115,7 @@ public sealed record ExampleProjectInfo(ExampleProjectKind Kind, string TitleKey
 /// Industrial und ein filmisches Stück für AF Schwarm (ExampleProjects.Migration.cs),
 /// zwei langsame Balladen (ExampleProjects.SlowBallads.cs), ein Stück mit AF Rondo (ExampleProjects.Orbit.cs), zwei
 /// klassische Stücke mit Elektronik (ExampleProjects.ChamberElectronic.cs), drei Techno-Stücke (ExampleProjects.Techno.cs)
-/// drei Country-Songs (ExampleProjects.Country.cs) und ein filmisches Stück für AF Materia (ExampleProjects.Materia.cs). Jedes zeigt andere Funktionen: Abschnitte, Sends, Automation, LFO auf Instrument-Reglern, Sidechain,
+/// drei Country-Songs (ExampleProjects.Country.cs) und je ein Stück für AF Materia (ExampleProjects.Materia.cs) und AF Vector (ExampleProjects.Vector.cs). Jedes zeigt andere Funktionen: Abschnitte, Sends, Automation, LFO auf Instrument-Reglern, Sidechain,
 /// Arpeggiator, Effektketten, Swing, Parameter-Locks und die Kits von AF Pads. Alle Spuren sind ausgeschrieben.
 /// </summary>
 public static partial class ExampleProjects
@@ -147,6 +150,7 @@ public static partial class ExampleProjects
         new(ExampleProjectKind.LastRound, "Example_LastRound_Title", "Example_LastRound_Description"),
         new(ExampleProjectKind.Circuit, "Example_Circuit_Title", "Example_Circuit_Description"),
         new(ExampleProjectKind.Matter, "Example_Matter_Title", "Example_Matter_Description"),
+        new(ExampleProjectKind.Atlas, "Example_Atlas_Title", "Example_Atlas_Description"),
     ];
 
     /// <summary>Erzeugt ein Beispielprojekt; <paramref name="text"/> übersetzt Textschlüssel (Projekt- und Spurnamen).</summary>
@@ -181,6 +185,7 @@ public static partial class ExampleProjects
             ExampleProjectKind.LastRound => CreateLastRound(text),
             ExampleProjectKind.Circuit => CreateCircuit(text),
             ExampleProjectKind.Matter => CreateMatter(text),
+            ExampleProjectKind.Atlas => CreateAtlas(text),
             _ => CreatePop(text),
         };
         BalanceMix(project, kind, text);

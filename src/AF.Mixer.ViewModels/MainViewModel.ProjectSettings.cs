@@ -65,6 +65,9 @@ public sealed partial class MainViewModel
     /// <summary>Ordner der eigenen Klänge von AF Materia in einem Arbeitsordner.</summary>
     public static string MateriaPresetFolderFor(string workFolder) => Path.Combine(workFolder, "Presets", "Materia");
 
+    /// <summary>Ordner der eigenen Klänge von AF Vector in einem Arbeitsordner.</summary>
+    public static string VectorPresetFolderFor(string workFolder) => Path.Combine(workFolder, "Presets", "Vector");
+
     /// <summary>Ordner der eigenen Klänge von AF Saw in einem Arbeitsordner.</summary>
     public static string SawPresetFolderFor(string workFolder) => Path.Combine(workFolder, "Presets", "Saw");
 
@@ -236,6 +239,12 @@ public sealed partial class MainViewModel
         if (!string.Equals(MateriaPresetLibrary.FolderPath, materiaFolder, StringComparison.OrdinalIgnoreCase))
         {
             MateriaPresetLibrary.FolderPath = materiaFolder;
+        }
+
+        string vectorFolder = VectorPresetFolderFor(ProjectsFolder);
+        if (!string.Equals(VectorPresetLibrary.FolderPath, vectorFolder, StringComparison.OrdinalIgnoreCase))
+        {
+            VectorPresetLibrary.FolderPath = vectorFolder;
         }
 
         string padsFolder = PadsPresetFolderFor(ProjectsFolder);

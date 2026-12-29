@@ -2401,3 +2401,17 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 236.6 Eine Modulationsquelle auf einen Regler ziehen: violetter Ring, der Regler bewegt sich beim Spielen mit.
 - [ ] 236.7 Beispielprojekt „Aggregatzustände“ abspielen, dabei den Editor der Spur „Zupfklang“ offen lassen: Das Material wandert sichtbar und hörbar von Gummi bis Stahl.
 - [ ] 236.8 AF Materia auf dem Spielplatz als Instrument wählen und eine Szene starten.
+
+## 237. AF Vector
+
+- [ ] 237.1 Neue Spur mit „AF Vector“ anlegen und den Editor öffnen: Signalweg, Klangkarte mit Obertönen, Detailfeld, Mischung und Modulationsleiste sind vollständig zu sehen, hell und dunkel.
+- [ ] 237.2 Tasten spielen: Jede Note wandert als heller Punkt mit Schweif über die Karte, Klang, Mischung und Obertöne folgen, der Ton bleibt ohne Aussetzer.
+- [ ] 237.3 Eine Quelle ziehen, eine freie Stelle gedrückt halten und weiterziehen (der Ton folgt der Maus), Doppelklick auf eine freie Stelle legt eine Quelle an. Strg+Z nimmt jeden Schritt zurück.
+- [ ] 237.4 „Weg zeichnen“ einschalten und einen Strich ziehen: Die Noten folgen ihm. Karte „Weg“ wählen und Punkte einzeln ziehen.
+- [ ] 237.5 „Wählen …“: andere Wavetable, Rauschen, eine eigene Aufnahme (WAV oder MP3). Die Aufnahme klingt auf jeder Taste in der richtigen Tonhöhe.
+- [ ] 237.6 Überblenden, Verschmelzen und Modulieren nacheinander wählen, während ein Akkord klingt: kein Knacken, etwa gleiche Lautstärke.
+- [ ] 237.7 Karte „Wellenfolge“ einschalten und Balken zeichnen: Der laufende Schritt leuchtet, die Quelle wechselt im Takt.
+- [ ] 237.8 Neben dem Detailfeld zwischen „Mischung“ und „Pad“ umschalten; das Pad verschiebt den Ort.
+- [ ] 237.9 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Nichts ist auffällig lauter als der Rest.
+- [ ] 237.10 Beispielprojekt „Wanderkarte“ abspielen, dabei den Editor der Spur „Fläche“ offen lassen: Die Automation schiebt die Noten sichtbar über die Karte.
+- [ ] 237.11 AF Vector auf dem Spielplatz als Instrument wählen und eine Szene starten.

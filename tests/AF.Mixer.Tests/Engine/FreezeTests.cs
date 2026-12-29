@@ -146,9 +146,9 @@ public sealed class SoundOptimizationTests
     {
         List<string> outliers = [];
         // AF GMSynth bleibt außen vor: seine Klänge kommen aus der Klangbank des Projekts, und ihr Pegelverhältnis
-        // untereinander gehört zur Bank (MIDI-Dateien rechnen damit). AF Materia ist auch auf gehaltene Töne abgeglichen,
-        // viele Klänge schwellen erst an: eigene Prüfung in AfMateriaPresetTests.
-        foreach (InstrumentKindInfo kindInfo in InstrumentCatalog.Kinds.Where(info => info.Kind is not (InstrumentKind.Sampler or InstrumentKind.GmSynth or InstrumentKind.Materia)))
+        // untereinander gehört zur Bank (MIDI-Dateien rechnen damit). AF Materia und AF Vector sind auch auf gehaltene Töne abgeglichen,
+        // viele Klänge schwellen erst an: eigene Prüfungen in AfMateriaPresetTests und AfVectorPresetTests.
+        foreach (InstrumentKindInfo kindInfo in InstrumentCatalog.Kinds.Where(info => info.Kind is not (InstrumentKind.Sampler or InstrumentKind.GmSynth or InstrumentKind.Materia or InstrumentKind.Vector)))
         {
             foreach (InstrumentPresetInfo preset in InstrumentCatalog.PresetsFor(kindInfo.Kind))
             {

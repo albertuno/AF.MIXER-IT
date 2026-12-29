@@ -13,6 +13,7 @@ using AF.Mixer.Dsp.Instruments.Sampler;
 using AF.Mixer.Dsp.Instruments.Rack;
 using AF.Mixer.Dsp.Instruments.Saw;
 using AF.Mixer.Dsp.Instruments.Materia;
+using AF.Mixer.Dsp.Instruments.Vectors;
 using AF.Mixer.Dsp.Instruments.Swarm;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Model;
@@ -131,6 +132,7 @@ public static class InstrumentMacros
         InstrumentKind.Rack => RackMacros.Definitions,
         InstrumentKind.Swarm => SwarmMacros.Definitions,
         InstrumentKind.Materia => MateriaMacros.Definitions,
+        InstrumentKind.Vector => VectorMacros.Definitions,
         _ => [],
     };
 
@@ -192,6 +194,7 @@ public static class InstrumentMacros
                 RackPatch rackWithoutMacros => RackInstrument.PrepareForPlaying(rackWithoutMacros),
                 SwarmParameters swarmWithoutMacros => SwarmSynthesizer.PrepareForPlaying(swarmWithoutMacros),
                 MateriaParameters materiaWithoutMacros => MateriaSynthesizer.PrepareForPlaying(materiaWithoutMacros),
+                VectorParameters vectorWithoutMacros => VectorSynthesizer.PrepareForPlaying(vectorWithoutMacros),
                 GmSynthParameters generalWithoutMacros => GmSynth.PrepareForPlaying(generalWithoutMacros),
                 FmPatch fmWithoutMacros when fmWithoutMacros.IsMorphActive => FmSynthesizer.PrepareForPlaying(FmMorph.Resolve(fmWithoutMacros)),
                 _ => parameters,
@@ -225,6 +228,9 @@ public static class InstrumentMacros
             case MateriaParameters materia:
                 MateriaMacros.Apply(materia, Value);
                 return MateriaSynthesizer.PrepareForPlaying(materia);
+            case VectorParameters vector:
+                VectorMacros.Apply(vector, Value);
+                return VectorSynthesizer.PrepareForPlaying(vector);
             case PadsParameters pads:
                 PadsMacros.Apply(pads, Value);
                 return PadsInstrument.PrepareForPlaying(pads);
@@ -309,6 +315,9 @@ public static class InstrumentMacros
                 break;
             case (MateriaSynthesizer materia, MateriaParameters materiaParameters):
                 materia.LoadParameters(materiaParameters);
+                break;
+            case (VectorSynthesizer vector, VectorParameters vectorParameters):
+                vector.LoadParameters(vectorParameters);
                 break;
             case (PadsInstrument pads, PadsParameters padsParameters):
                 pads.LoadParameters(padsParameters);
@@ -520,6 +529,11 @@ public static class InstrumentMacros
         if (parameters is MateriaParameters materia)
         {
             return MateriaMacros.Read(materia, identifier);
+        }
+
+        if (parameters is VectorParameters vector)
+        {
+            return VectorMacros.Read(vector, identifier);
         }
 
         if (parameters is PadsParameters pads)

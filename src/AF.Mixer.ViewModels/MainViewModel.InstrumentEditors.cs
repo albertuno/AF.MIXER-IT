@@ -29,7 +29,7 @@ public sealed partial class MainViewModel
 
     /// <summary>Die Bibliotheken eigener Klänge aller Instrumente.</summary>
     public IReadOnlyList<UserPresetLibrary> PresetLibraries =>
-        [FmPresetLibrary, MonoPresetLibrary, OrganPresetLibrary, KeysPresetLibrary, WavePresetLibrary, PolyPresetLibrary, SawPresetLibrary, PadsPresetLibrary, SamplerPresetLibrary, RackPresetLibrary, SwarmPresetLibrary, MateriaPresetLibrary];
+        [FmPresetLibrary, MonoPresetLibrary, OrganPresetLibrary, KeysPresetLibrary, WavePresetLibrary, PolyPresetLibrary, SawPresetLibrary, PadsPresetLibrary, SamplerPresetLibrary, RackPresetLibrary, SwarmPresetLibrary, MateriaPresetLibrary, VectorPresetLibrary];
 
     /// <summary>Bibliothek eigener Klänge eines Instruments (null: das Instrument hat keine).</summary>
     public UserPresetLibrary? PresetLibraryFor(InstrumentKind kind) => PresetLibraries.FirstOrDefault(library => library.Instrument == kind);
@@ -151,6 +151,9 @@ public sealed partial class MainViewModel
     /// <summary>Eigene Klänge von AF Materia (Dokumente\AF.MIXER\Presets\Materia).</summary>
     public MateriaPresetLibrary MateriaPresetLibrary { get; } = new();
 
+    /// <summary>Eigene Klänge von AF Vector (Dokumente\AF.MIXER\Presets\Vector).</summary>
+    public VectorPresetLibrary VectorPresetLibrary { get; } = new();
+
     /// <summary>Eigene Klänge von AF Saw (Dokumente\AF.MIXER\Presets\Saw).</summary>
     public SawPresetLibrary SawPresetLibrary { get; } = new();
 
@@ -178,7 +181,8 @@ public sealed partial class MainViewModel
                 CreateGmServices(),
                 new RackEditorServices(RackPresetLibrary, _dialogService, text => StatusText = text, voice),
                 new SwarmEditorServices(SwarmPresetLibrary, _dialogService, text => StatusText = text, () => (_project.KeyRootPitchClass, _project.KeyIsMinor)),
-                new MateriaEditorServices(MateriaPresetLibrary, _dialogService, text => StatusText = text))
+                new MateriaEditorServices(MateriaPresetLibrary, _dialogService, text => StatusText = text),
+                new VectorEditorServices(VectorPresetLibrary, _dialogService, _fileDialogService, text => StatusText = text))
             : null;
     }
 

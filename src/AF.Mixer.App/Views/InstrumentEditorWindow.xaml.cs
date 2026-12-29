@@ -133,6 +133,7 @@ public partial class InstrumentEditorWindow : ChromeWindow
             : Editor.ShowsPolyEditor && Editor.PolyEditor?.ShowsSoundPage == true ? PolyScroller
             : Editor.ShowsSawEditor && Editor.SawEditor?.ShowsSoundPage == true ? SawScroller
             : Editor.ShowsMateriaEditor && Editor.MateriaEditor?.ShowsSoundPage == true ? MateriaScroller
+            : Editor.ShowsVectorEditor && Editor.VectorEditor?.ShowsSoundPage == true ? VectorScroller
             : Editor.ShowsWaveEditor && Editor.WaveEditor?.ShowsSoundPage == true ? WaveScroller
             : Editor.ShowsMonoEditor && Editor.MonoEditor?.ShowsSoundPage == true ? MonoScroller
             : Editor.ShowsOrganEditor && Editor.OrganEditor?.ShowsSoundPage == true ? OrganScroller

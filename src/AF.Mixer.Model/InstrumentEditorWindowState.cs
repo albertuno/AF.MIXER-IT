@@ -67,6 +67,12 @@ public sealed class InstrumentEditorWindowState
     /// <summary>Standardhöhe für AF Materia (Signalweg, Bühne, Detailfeld und Modulationsleiste).</summary>
     public const double MateriaDefaultHeight = 1040.0;
 
+    /// <summary>Standardbreite für AF Vector (Signalweg mit neun Karten).</summary>
+    public const double VectorDefaultWidth = 1480.0;
+
+    /// <summary>Standardhöhe für AF Vector (Signalweg, Klangkarte, Detailfeld und Modulationsleiste).</summary>
+    public const double VectorDefaultHeight = 1100.0;
+
     /// <summary>Kleinste Breite.</summary>
     public const double MinimumWidth = 520.0;
 

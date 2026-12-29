@@ -23619,4 +23619,898 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Example_Track_Percussion" xml:space="preserve">
     <value>Trommeln</value>
   </data>
+  <data name="Edit_VectorSound" xml:space="preserve">
+    <value>AF-Vector-Klang ändern</value>
+  </data>
+  <data name="Vector_ModuleSource" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Vector_ModuleSequence" xml:space="preserve">
+    <value>Wellenfolge</value>
+  </data>
+  <data name="Vector_ModuleMap" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="Vector_ModulePath" xml:space="preserve">
+    <value>Weg</value>
+  </data>
+  <data name="Vector_ModuleOrbit" xml:space="preserve">
+    <value>Umlauf</value>
+  </data>
+  <data name="Vector_ModuleAmplifier" xml:space="preserve">
+    <value>Verstärker</value>
+  </data>
+  <data name="Vector_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Vector_Sources" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
+  <data name="Vector_Sequence" xml:space="preserve">
+    <value>Wellenfolge</value>
+  </data>
+  <data name="Vector_Map" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="Vector_Path" xml:space="preserve">
+    <value>Weg</value>
+  </data>
+  <data name="Vector_Orbit" xml:space="preserve">
+    <value>Umlauf</value>
+  </data>
+  <data name="Vector_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Vector_Level" xml:space="preserve">
+    <value>Pegel</value>
+  </data>
+  <data name="Vector_Reach" xml:space="preserve">
+    <value>Reichweite</value>
+  </data>
+  <data name="Vector_Pitch" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Vector_Fine" xml:space="preserve">
+    <value>Fein</value>
+  </data>
+  <data name="Vector_Phase" xml:space="preserve">
+    <value>Phase</value>
+  </data>
+  <data name="Vector_RootNote" xml:space="preserve">
+    <value>Grundton</value>
+  </data>
+  <data name="Vector_FilterOffset" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Vector_Space" xml:space="preserve">
+    <value>Hall</value>
+  </data>
+  <data name="Vector_Pan" xml:space="preserve">
+    <value>Panorama</value>
+  </data>
+  <data name="Vector_VelocityToLevel" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Vector_StepDivision" xml:space="preserve">
+    <value>Schritt</value>
+  </data>
+  <data name="Vector_StepCount" xml:space="preserve">
+    <value>Schritte</value>
+  </data>
+  <data name="Vector_StepContent" xml:space="preserve">
+    <value>Wechselt</value>
+  </data>
+  <data name="Vector_Crossfade" xml:space="preserve">
+    <value>Übergang</value>
+  </data>
+  <data name="Vector_Chance" xml:space="preserve">
+    <value>Chance</value>
+  </data>
+  <data name="Vector_Swing" xml:space="preserve">
+    <value>Swing</value>
+  </data>
+  <data name="Vector_CenterX" xml:space="preserve">
+    <value>Mitte X</value>
+  </data>
+  <data name="Vector_CenterY" xml:space="preserve">
+    <value>Mitte Y</value>
+  </data>
+  <data name="Vector_Sharpness" xml:space="preserve">
+    <value>Schärfe</value>
+  </data>
+  <data name="Vector_Depth" xml:space="preserve">
+    <value>Tiefe</value>
+  </data>
+  <data name="Vector_KeyToX" xml:space="preserve">
+    <value>Taste → X</value>
+  </data>
+  <data name="Vector_VelocityToY" xml:space="preserve">
+    <value>Anschl. → Y</value>
+  </data>
+  <data name="Vector_Duration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="Vector_PathSync" xml:space="preserve">
+    <value>Im Takt</value>
+  </data>
+  <data name="Vector_PathEnd" xml:space="preserve">
+    <value>Am Ende</value>
+  </data>
+  <data name="Vector_LoopStart" xml:space="preserve">
+    <value>Schleife ab</value>
+  </data>
+  <data name="Vector_Smoothness" xml:space="preserve">
+    <value>Glätte</value>
+  </data>
+  <data name="Vector_Spread" xml:space="preserve">
+    <value>Streuung</value>
+  </data>
+  <data name="Vector_TimeGrid" xml:space="preserve">
+    <value>Zeitraster</value>
+  </data>
+  <data name="Vector_Snap" xml:space="preserve">
+    <value>Einrasten</value>
+  </data>
+  <data name="Vector_OrbitSize" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Vector_OrbitRate" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Vector_Oval" xml:space="preserve">
+    <value>Höhe</value>
+  </data>
+  <data name="Vector_Rotation" xml:space="preserve">
+    <value>Drehung</value>
+  </data>
+  <data name="Vector_Hold" xml:space="preserve">
+    <value>Halten</value>
+  </data>
+  <data name="Vector_VoiceCount" xml:space="preserve">
+    <value>Stimmen</value>
+  </data>
+  <data name="Vector_Unison" xml:space="preserve">
+    <value>Unisono</value>
+  </data>
+  <data name="Vector_UnisonCents" xml:space="preserve">
+    <value>Verstimmen</value>
+  </data>
+  <data name="Vector_Scatter" xml:space="preserve">
+    <value>Verteilen</value>
+  </data>
+  <data name="Vector_Drift" xml:space="preserve">
+    <value>Drift</value>
+  </data>
+  <data name="Vector_Width" xml:space="preserve">
+    <value>Breite</value>
+  </data>
+  <data name="Vector_Tempo" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Vector_Brightness" xml:space="preserve">
+    <value>Helligkeit</value>
+  </data>
+  <data name="Vector_Envelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Vector_Envelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Vector_TabEnvelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Vector_TabEnvelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Vector_Bar" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="Vector_Bars" xml:space="preserve">
+    <value>Takte</value>
+  </data>
+  <data name="Vector_Blend" xml:space="preserve">
+    <value>Zwischen den Orten</value>
+  </data>
+  <data name="Vector_DescMix" xml:space="preserve">
+    <value>Mischt die Quellen bei gleicher Lautstärke.</value>
+  </data>
+  <data name="Vector_DescMerge" xml:space="preserve">
+    <value>Bildet echte Zwischenklänge.</value>
+  </data>
+  <data name="Vector_DescModulate" xml:space="preserve">
+    <value>Die nahen Quellen verbiegen die stärkste.</value>
+  </data>
+  <data name="Vector_DescMap" xml:space="preserve">
+    <value>Wo die Noten beginnen und wie scharf die Orte getrennt sind.</value>
+  </data>
+  <data name="Vector_DescOrbit" xml:space="preserve">
+    <value>Kleine Bahn um den Punkt auf dem Weg.</value>
+  </data>
+  <data name="Vector_DescFilter" xml:space="preserve">
+    <value>Formt den Klang nach der Karte. Jeder Ort kann es verschieben.</value>
+  </data>
+  <data name="Vector_DescAmplifier" xml:space="preserve">
+    <value>Lautstärke je Note.</value>
+  </data>
+  <data name="Vector_DescNoise" xml:space="preserve">
+    <value>Position bestimmt die Farbe des Rauschens.</value>
+  </data>
+  <data name="Vector_DescSequence" xml:space="preserve">
+    <value>Die gewählte Quelle wechselt im Takt ihre Welle.</value>
+  </data>
+  <data name="Vector_DescSequenceUnused" xml:space="preserve">
+    <value>Rauschen und Aufnahmen haben keine Wellenfolge.</value>
+  </data>
+  <data name="Vector_AddSource" xml:space="preserve">
+    <value>Quelle hinzufügen</value>
+  </data>
+  <data name="Vector_RemoveSource" xml:space="preserve">
+    <value>Quelle entfernen</value>
+  </data>
+  <data name="Vector_ChooseSource" xml:space="preserve">
+    <value>Wählen …</value>
+  </data>
+  <data name="Vector_LoadRecording" xml:space="preserve">
+    <value>Aufnahme laden …</value>
+  </data>
+  <data name="Vector_RecordingTonal" xml:space="preserve">
+    <value>Aufnahme folgt der Tonhöhe</value>
+  </data>
+  <data name="Vector_LoadTable" xml:space="preserve">
+    <value>Wavetable laden …</value>
+  </data>
+  <data name="Vector_TableFromAudio" xml:space="preserve">
+    <value>Wavetable aus Aufnahme …</value>
+  </data>
+  <data name="Vector_RecordingFailed" xml:space="preserve">
+    <value>„{0}“ lässt sich nicht als Aufnahme laden.</value>
+  </data>
+  <data name="Vector_Stage" xml:space="preserve">
+    <value>Klangkarte</value>
+  </data>
+  <data name="Vector_Harmonics" xml:space="preserve">
+    <value>Obertöne</value>
+  </data>
+  <data name="Vector_DrawPath" xml:space="preserve">
+    <value>Weg zeichnen</value>
+  </data>
+  <data name="Vector_Mix" xml:space="preserve">
+    <value>Mischung</value>
+  </data>
+  <data name="Vector_LastNote" xml:space="preserve">
+    <value>Anteile der letzten Note</value>
+  </data>
+  <data name="Vector_HintMap" xml:space="preserve">
+    <value>Quelle ziehen · freie Stelle halten: dort spielen · Doppelklick: neue Quelle</value>
+  </data>
+  <data name="Vector_HintDraw" xml:space="preserve">
+    <value>Zeichne den Weg mit gedrückter Maustaste.</value>
+  </data>
+  <data name="Vector_Variation" xml:space="preserve">
+    <value>Variation</value>
+  </data>
+  <data name="Vector_ReasonSequenceOff" xml:space="preserve">
+    <value>Die Wellenfolge dieser Quelle ist aus.</value>
+  </data>
+  <data name="Vector_FixSequenceOn" xml:space="preserve">
+    <value>Wellenfolge einschalten</value>
+  </data>
+  <data name="Vector_ReasonPathStill" xml:space="preserve">
+    <value>Der Weg steht still.</value>
+  </data>
+  <data name="Vector_FixPathOn" xml:space="preserve">
+    <value>Weg „Acht“ wählen</value>
+  </data>
+  <data name="Vector_ReasonNoLoop" xml:space="preserve">
+    <value>Der Weg läuft nicht in einer Schleife.</value>
+  </data>
+  <data name="Vector_FixLoop" xml:space="preserve">
+    <value>Schleife wählen</value>
+  </data>
+  <data name="Vector_ReasonSharedPath" xml:space="preserve">
+    <value>Alle Noten sind am selben Ort.</value>
+  </data>
+  <data name="Vector_FixPerNote" xml:space="preserve">
+    <value>Weg je Note</value>
+  </data>
+  <data name="Vector_ReasonOrbitOff" xml:space="preserve">
+    <value>Der Umlauf hat keine Größe.</value>
+  </data>
+  <data name="Vector_FixOrbitOn" xml:space="preserve">
+    <value>Umlauf aufdrehen</value>
+  </data>
+  <data name="Vector_ReasonFilterOff" xml:space="preserve">
+    <value>Das Filter ist aus.</value>
+  </data>
+  <data name="Vector_FixFilterOn" xml:space="preserve">
+    <value>Filter einschalten</value>
+  </data>
+  <data name="Vector_ReasonUnisonOff" xml:space="preserve">
+    <value>Unisono steht auf einer Stimme.</value>
+  </data>
+  <data name="Vector_FixUnisonOn" xml:space="preserve">
+    <value>Zwei Stimmen je Taste</value>
+  </data>
+  <data name="Example_Atlas_Title" xml:space="preserve">
+    <value>Wanderkarte – mit AF Vector</value>
+  </data>
+  <data name="Example_Atlas_Description" xml:space="preserve">
+    <value>Melodische Elektronik in fis-Moll mit 104 BPM. Fläche, Bass, Glasfiguren, Rhythmus, Stimmen und Melodie spielen AF Vector, dazu Schlagzeug und AF Keys. Die Automation schiebt den Ort der Fläche über die Karte. Tipp: Öffne den Editor der Spur „Fläche“ und sieh beim Abspielen auf die Klangkarte.</value>
+  </data>
+  <data name="Demo_VectorWander" xml:space="preserve">
+    <value>Wanderung</value>
+  </data>
+  <data name="Help_Demo_VectorWander" xml:space="preserve">
+    <value>Akkorde, die sich Ton für Ton aufbauen und lange klingen – so siehst und hörst du den ganzen Weg.</value>
+  </data>
+  <data name="Demo_VectorLine" xml:space="preserve">
+    <value>Linie</value>
+  </data>
+  <data name="Help_Demo_VectorLine" xml:space="preserve">
+    <value>Kurze und lange Töne im Wechsel – jeder Anschlag beginnt seine eigene Reise über die Karte.</value>
+  </data>
+  <data name="Demo_VectorPulse" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="Help_Demo_VectorPulse" xml:space="preserve">
+    <value>Gehaltene Quinten mit Achteln darüber – für Klänge, die sich im Takt bewegen.</value>
+  </data>
+  <data name="Vector_VectorBlend_Mix" xml:space="preserve">
+    <value>Überblenden</value>
+  </data>
+  <data name="Vector_VectorBlend_Merge" xml:space="preserve">
+    <value>Verschmelzen</value>
+  </data>
+  <data name="Vector_VectorBlend_Modulate" xml:space="preserve">
+    <value>Modulieren</value>
+  </data>
+  <data name="Vector_VectorSourceKind_Wave" xml:space="preserve">
+    <value>Welle</value>
+  </data>
+  <data name="Vector_VectorSourceKind_Fm" xml:space="preserve">
+    <value>FM</value>
+  </data>
+  <data name="Vector_VectorSourceKind_Noise" xml:space="preserve">
+    <value>Rauschen</value>
+  </data>
+  <data name="Vector_VectorSourceKind_Recording" xml:space="preserve">
+    <value>Aufnahme</value>
+  </data>
+  <data name="Vector_VectorPathShape_Still" xml:space="preserve">
+    <value>Stillstand</value>
+  </data>
+  <data name="Vector_VectorPathShape_Circle" xml:space="preserve">
+    <value>Kreis</value>
+  </data>
+  <data name="Vector_VectorPathShape_Eight" xml:space="preserve">
+    <value>Acht</value>
+  </data>
+  <data name="Vector_VectorPathShape_Spiral" xml:space="preserve">
+    <value>Spirale</value>
+  </data>
+  <data name="Vector_VectorPathShape_Star" xml:space="preserve">
+    <value>Stern</value>
+  </data>
+  <data name="Vector_VectorPathShape_Zigzag" xml:space="preserve">
+    <value>Zickzack</value>
+  </data>
+  <data name="Vector_VectorPathShape_Custom" xml:space="preserve">
+    <value>Eigener</value>
+  </data>
+  <data name="Vector_VectorPathEnd_Loop" xml:space="preserve">
+    <value>Schleife</value>
+  </data>
+  <data name="Vector_VectorPathEnd_PingPong" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Vector_VectorPathEnd_Stay" xml:space="preserve">
+    <value>Bleiben</value>
+  </data>
+  <data name="Vector_VectorPathScope_Note" xml:space="preserve">
+    <value>Je Note</value>
+  </data>
+  <data name="Vector_VectorPathScope_Shared" xml:space="preserve">
+    <value>Gemeinsam</value>
+  </data>
+  <data name="Vector_VectorPathScope_Song" xml:space="preserve">
+    <value>Im Songtakt</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_Off" xml:space="preserve">
+    <value>Fließend</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_Half" xml:space="preserve">
+    <value>1/2</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_Quarter" xml:space="preserve">
+    <value>1/4</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_Eighth" xml:space="preserve">
+    <value>1/8</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_EighthTriplet" xml:space="preserve">
+    <value>1/8 T</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_Sixteenth" xml:space="preserve">
+    <value>1/16</value>
+  </data>
+  <data name="Vector_VectorTimeGrid_ThirtySecond" xml:space="preserve">
+    <value>1/32</value>
+  </data>
+  <data name="Vector_VectorOrbitShape_Circle" xml:space="preserve">
+    <value>Kreis</value>
+  </data>
+  <data name="Vector_VectorOrbitShape_Pendulum" xml:space="preserve">
+    <value>Pendel</value>
+  </data>
+  <data name="Vector_VectorOrbitShape_Flower" xml:space="preserve">
+    <value>Blume</value>
+  </data>
+  <data name="Vector_VectorOrbitShape_Jitter" xml:space="preserve">
+    <value>Zittern</value>
+  </data>
+  <data name="Vector_VectorSequenceMode_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Vector_VectorSequenceMode_Forward" xml:space="preserve">
+    <value>Vorwärts</value>
+  </data>
+  <data name="Vector_VectorSequenceMode_PingPong" xml:space="preserve">
+    <value>Hin und her</value>
+  </data>
+  <data name="Vector_VectorSequenceMode_Random" xml:space="preserve">
+    <value>Zufall</value>
+  </data>
+  <data name="Vector_VectorSequenceContent_Positions" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Vector_VectorSequenceContent_Tables" xml:space="preserve">
+    <value>Wavetable</value>
+  </data>
+  <data name="Vector_VectorModSource_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Vector_VectorModSource_Lfo1" xml:space="preserve">
+    <value>LFO 1</value>
+  </data>
+  <data name="Vector_VectorModSource_Lfo2" xml:space="preserve">
+    <value>LFO 2</value>
+  </data>
+  <data name="Vector_VectorModSource_Lfo3" xml:space="preserve">
+    <value>LFO 3</value>
+  </data>
+  <data name="Vector_VectorModSource_Envelope1" xml:space="preserve">
+    <value>Hüllkurve 1</value>
+  </data>
+  <data name="Vector_VectorModSource_Envelope2" xml:space="preserve">
+    <value>Hüllkurve 2</value>
+  </data>
+  <data name="Vector_VectorModSource_AmplitudeEnvelope" xml:space="preserve">
+    <value>Hüllk. Lautstärke</value>
+  </data>
+  <data name="Vector_VectorModSource_Steps" xml:space="preserve">
+    <value>Schritte</value>
+  </data>
+  <data name="Vector_VectorModSource_PlaceX" xml:space="preserve">
+    <value>Ort X</value>
+  </data>
+  <data name="Vector_VectorModSource_PlaceY" xml:space="preserve">
+    <value>Ort Y</value>
+  </data>
+  <data name="Vector_VectorModSource_Near1" xml:space="preserve">
+    <value>Nähe Quelle 1</value>
+  </data>
+  <data name="Vector_VectorModSource_Near2" xml:space="preserve">
+    <value>Nähe Quelle 2</value>
+  </data>
+  <data name="Vector_VectorModSource_Near3" xml:space="preserve">
+    <value>Nähe Quelle 3</value>
+  </data>
+  <data name="Vector_VectorModSource_Near4" xml:space="preserve">
+    <value>Nähe Quelle 4</value>
+  </data>
+  <data name="Vector_VectorModSource_Near5" xml:space="preserve">
+    <value>Nähe Quelle 5</value>
+  </data>
+  <data name="Vector_VectorModSource_Near6" xml:space="preserve">
+    <value>Nähe Quelle 6</value>
+  </data>
+  <data name="Vector_VectorModSource_Near7" xml:space="preserve">
+    <value>Nähe Quelle 7</value>
+  </data>
+  <data name="Vector_VectorModSource_Near8" xml:space="preserve">
+    <value>Nähe Quelle 8</value>
+  </data>
+  <data name="Vector_VectorModSource_Velocity" xml:space="preserve">
+    <value>Anschlag</value>
+  </data>
+  <data name="Vector_VectorModSource_KeyTrack" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Vector_VectorModSource_Aftertouch" xml:space="preserve">
+    <value>Druck</value>
+  </data>
+  <data name="Vector_VectorModSource_ModWheel" xml:space="preserve">
+    <value>Mod-Rad</value>
+  </data>
+  <data name="Vector_VectorModSource_PitchBend" xml:space="preserve">
+    <value>Pitchbend</value>
+  </data>
+  <data name="Vector_VectorModSource_Breath" xml:space="preserve">
+    <value>Atem</value>
+  </data>
+  <data name="Vector_VectorModSource_Slide" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="Vector_VectorModSource_RandomPerNote" xml:space="preserve">
+    <value>Zufall je Note</value>
+  </data>
+  <data name="Vector_VectorModSource_PadX" xml:space="preserve">
+    <value>Pad X</value>
+  </data>
+  <data name="Vector_VectorModSource_PadY" xml:space="preserve">
+    <value>Pad Y</value>
+  </data>
+  <data name="Vector_VectorModSource_PadZ" xml:space="preserve">
+    <value>Pad Z</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro1" xml:space="preserve">
+    <value>Makro 1</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro2" xml:space="preserve">
+    <value>Makro 2</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro3" xml:space="preserve">
+    <value>Makro 3</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro4" xml:space="preserve">
+    <value>Makro 4</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro5" xml:space="preserve">
+    <value>Makro 5</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro6" xml:space="preserve">
+    <value>Makro 6</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro7" xml:space="preserve">
+    <value>Makro 7</value>
+  </data>
+  <data name="Vector_VectorModSource_Macro8" xml:space="preserve">
+    <value>Makro 8</value>
+  </data>
+  <data name="Vector_VectorModDestination_None" xml:space="preserve">
+    <value>Keines</value>
+  </data>
+  <data name="Vector_VectorModDestination_Pitch" xml:space="preserve">
+    <value>Tonhöhe</value>
+  </data>
+  <data name="Vector_VectorModDestination_PlaceX" xml:space="preserve">
+    <value>Ort X</value>
+  </data>
+  <data name="Vector_VectorModDestination_PlaceY" xml:space="preserve">
+    <value>Ort Y</value>
+  </data>
+  <data name="Vector_VectorModDestination_Sharpness" xml:space="preserve">
+    <value>Schärfe</value>
+  </data>
+  <data name="Vector_VectorModDestination_Depth" xml:space="preserve">
+    <value>Tiefe</value>
+  </data>
+  <data name="Vector_VectorModDestination_PathSpeed" xml:space="preserve">
+    <value>Weg: Tempo</value>
+  </data>
+  <data name="Vector_VectorModDestination_OrbitSize" xml:space="preserve">
+    <value>Umlauf: Größe</value>
+  </data>
+  <data name="Vector_VectorModDestination_OrbitSpeed" xml:space="preserve">
+    <value>Umlauf: Tempo</value>
+  </data>
+  <data name="Vector_VectorModDestination_WavePosition" xml:space="preserve">
+    <value>Alle Positionen</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave1" xml:space="preserve">
+    <value>Quelle 1: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave2" xml:space="preserve">
+    <value>Quelle 2: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave3" xml:space="preserve">
+    <value>Quelle 3: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave4" xml:space="preserve">
+    <value>Quelle 4: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave5" xml:space="preserve">
+    <value>Quelle 5: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave6" xml:space="preserve">
+    <value>Quelle 6: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave7" xml:space="preserve">
+    <value>Quelle 7: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Wave8" xml:space="preserve">
+    <value>Quelle 8: Position</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level1" xml:space="preserve">
+    <value>Quelle 1: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level2" xml:space="preserve">
+    <value>Quelle 2: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level3" xml:space="preserve">
+    <value>Quelle 3: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level4" xml:space="preserve">
+    <value>Quelle 4: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level5" xml:space="preserve">
+    <value>Quelle 5: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level6" xml:space="preserve">
+    <value>Quelle 6: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level7" xml:space="preserve">
+    <value>Quelle 7: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Level8" xml:space="preserve">
+    <value>Quelle 8: Pegel</value>
+  </data>
+  <data name="Vector_VectorModDestination_Space" xml:space="preserve">
+    <value>Hall je Ort</value>
+  </data>
+  <data name="Vector_VectorModDestination_Cutoff" xml:space="preserve">
+    <value>Filter: Cutoff</value>
+  </data>
+  <data name="Vector_VectorModDestination_Resonance" xml:space="preserve">
+    <value>Filter: Resonanz</value>
+  </data>
+  <data name="Vector_VectorModDestination_FilterDrive" xml:space="preserve">
+    <value>Filter: Drive</value>
+  </data>
+  <data name="Vector_VectorModDestination_Amplitude" xml:space="preserve">
+    <value>Lautstärke</value>
+  </data>
+  <data name="Vector_VectorModDestination_Pan" xml:space="preserve">
+    <value>Panorama</value>
+  </data>
+  <data name="Vector_VectorModDestination_Lfo1Rate" xml:space="preserve">
+    <value>LFO 1: Tempo</value>
+  </data>
+  <data name="Vector_VectorModDestination_Lfo2Rate" xml:space="preserve">
+    <value>LFO 2: Tempo</value>
+  </data>
+  <data name="Vector_VectorModDestination_Lfo3Rate" xml:space="preserve">
+    <value>LFO 3: Tempo</value>
+  </data>
+  <data name="Vector_VectorModDestination_FxDrive" xml:space="preserve">
+    <value>Effekt: Drive</value>
+  </data>
+  <data name="Vector_VectorModDestination_FxChorus" xml:space="preserve">
+    <value>Effekt: Chorus</value>
+  </data>
+  <data name="Vector_VectorModDestination_FxDelay" xml:space="preserve">
+    <value>Effekt: Delay</value>
+  </data>
+  <data name="Vector_VectorModDestination_FxReverb" xml:space="preserve">
+    <value>Effekt: Hall</value>
+  </data>
+  <data name="Help_Vector_SignalPath" xml:space="preserve">
+    <value>Signalweg: neun Karten in der Reihenfolge des Signals, jede mit zwei Hauptreglern und einem kleinen Bild. Ein Klick zeigt alle Regler im Detailfeld. Ein violetter Punkt heißt: Etwas bewegt die Karte.</value>
+  </data>
+  <data name="Help_Vector_Detail" xml:space="preserve">
+    <value>Detailfeld: alle Regler der gewählten Karte, immer an denselben Plätzen. Gesperrte Regler bleiben stehen – ein Klick zeigt den Grund und die Lösung.</value>
+  </data>
+  <data name="Help_Vector_ModulationStrip" xml:space="preserve">
+    <value>Modulation: ein Reiter je Quelle oder Werkzeug. Ziehe eine Quelle auf einen Regler, um sie zu verbinden; der Regler zeigt dann einen violetten Ring.</value>
+  </data>
+  <data name="Help_Vector_Pages" xml:space="preserve">
+    <value>Klang: Signalweg, Klangkarte, Detailfeld, Mischung oder Pad und Modulationsleiste. Effekte: Drive, Chorus, Delay und Hall. Klänge: der Browser mit Werksklängen und deinen eigenen.</value>
+  </data>
+  <data name="Help_Vector_VoiceDisplay" xml:space="preserve">
+    <value>Ein Feld je Stimme: gefüllt, solange sie klingt, umrandet, wenn sie schweigt.</value>
+  </data>
+  <data name="Help_Vector_Stage" xml:space="preserve">
+    <value>Die Klangkarte: Jede Quelle ist ein Ort. Die hellen Punkte sind deine Noten, sie klingen nach dem, was in ihrer Nähe liegt. Ziehe eine Quelle, um sie zu verschieben. Halte eine freie Stelle gedrückt, um genau dort zu spielen, und zieh weiter, um die Karte abzuhören. Ein Doppelklick legt eine neue Quelle an. Rechts siehst du die Obertöne der letzten Note, vorn der Klang von jetzt.</value>
+  </data>
+  <data name="Help_Vector_Sources" xml:space="preserve">
+    <value>Bis zu acht Quellen. Ein Klick zeigt die Regler der Quelle, „+“ legt eine neue an die freieste Stelle der Karte.</value>
+  </data>
+  <data name="Help_Vector_RemoveSource" xml:space="preserve">
+    <value>Nimmt die gewählte Quelle von der Karte. Eine Quelle bleibt immer übrig. Mit Strg+Z kommt sie zurück.</value>
+  </data>
+  <data name="Help_Vector_ChooseSource" xml:space="preserve">
+    <value>Woraus die Quelle besteht: eine der Wavetables, FM, Rauschen, eine Aufnahme oder deine eigene Wavetable. Bei einer Aufnahme wird der Grundton erkannt; du kannst ihn danach ändern.</value>
+  </data>
+  <data name="Help_Vector_Blend" xml:space="preserve">
+    <value>Was zwischen den Orten geschieht. Überblenden mischt die Quellen und hält die Lautstärke gleich. Verschmelzen verschiebt die Obertöne vom einen Klang zum anderen, sodass echte Zwischenklänge entstehen. Modulieren lässt die nahen Quellen die stärkste verbiegen – rauer und lebendiger.</value>
+  </data>
+  <data name="Help_Vector_Mix" xml:space="preserve">
+    <value>Mischung zeigt, aus welchen Quellen die letzte Note gerade besteht. Pad zeigt stattdessen das X/Y-Pad zum Spielen und Steuern.</value>
+  </data>
+  <data name="Help_Vector_DrawPath" xml:space="preserve">
+    <value>Einschalten und mit gedrückter Maustaste über die Karte ziehen: Der Strich wird zum Weg der Noten. Auf der Karte „Weg“ lassen sich seine Punkte danach einzeln ziehen.</value>
+  </data>
+  <data name="Help_Vector_Source" xml:space="preserve">
+    <value>Quelle: der Klang an einem Ort der Karte, mit eigener Tonhöhe, eigenem Filterversatz und Hallanteil.</value>
+  </data>
+  <data name="Help_Vector_Sequence" xml:space="preserve">
+    <value>Wellenfolge: Die gewählte Quelle wechselt im Takt ihre Welle. Jede Quelle hat ihre eigene Folge.</value>
+  </data>
+  <data name="Help_Vector_Map" xml:space="preserve">
+    <value>Karte: wo die Noten beginnen, wie scharf die Orte getrennt sind und wie Tonhöhe und Anschlag den Ort verschieben.</value>
+  </data>
+  <data name="Help_Vector_Path" xml:space="preserve">
+    <value>Weg: die große Bewegung jeder Note über die Karte.</value>
+  </data>
+  <data name="Help_Vector_Orbit" xml:space="preserve">
+    <value>Umlauf: eine kleine, schnellere Bahn um den Punkt auf dem Weg. Sie hält den Klang lebendig.</value>
+  </data>
+  <data name="Help_Vector_Position" xml:space="preserve">
+    <value>Welche Welle der Wavetable klingt. Bei FM die Stärke der Modulation, beim Rauschen die Farbe, bei einer Aufnahme der Startpunkt.</value>
+  </data>
+  <data name="Help_Vector_Level" xml:space="preserve">
+    <value>Lautstärke dieser Quelle.</value>
+  </data>
+  <data name="Help_Vector_Reach" xml:space="preserve">
+    <value>Wie weit die Quelle auf der Karte zu hören ist. Der gestrichelte Kreis zeigt es.</value>
+  </data>
+  <data name="Help_Vector_Pitch" xml:space="preserve">
+    <value>Tonhöhe der Quelle in Halbtönen. Quellen gleicher Tonhöhe verschmelzen, andere klingen als Schicht dazu.</value>
+  </data>
+  <data name="Help_Vector_Fine" xml:space="preserve">
+    <value>Feinstimmung in Cent. Verstimmte Quellen schweben gegeneinander.</value>
+  </data>
+  <data name="Help_Vector_Phase" xml:space="preserve">
+    <value>Verschiebt den Anfang der Welle. Das ändert, wie sie sich beim Überblenden mit anderen mischt.</value>
+  </data>
+  <data name="Help_Vector_RootNote" xml:space="preserve">
+    <value>Die Taste, auf der die Aufnahme in ihrer eigenen Tonhöhe klingt.</value>
+  </data>
+  <data name="Help_Vector_FilterOffset" xml:space="preserve">
+    <value>Verschiebt das Filter, wenn eine Note in die Nähe dieser Quelle kommt: nach links dunkler, nach rechts heller.</value>
+  </data>
+  <data name="Help_Vector_Space" xml:space="preserve">
+    <value>Wie viel Hall eine Note in der Nähe dieser Quelle bekommt. Größe und Länge stehen auf der Seite „Effekte“ beim Hall.</value>
+  </data>
+  <data name="Help_Vector_Pan" xml:space="preserve">
+    <value>Wohin eine Note in der Nähe dieser Quelle im Stereobild rückt.</value>
+  </data>
+  <data name="Help_Vector_VelocityToLevel" xml:space="preserve">
+    <value>Wie stark dein Anschlag den Pegel dieser Quelle steuert.</value>
+  </data>
+  <data name="Help_Vector_SequenceSteps" xml:space="preserve">
+    <value>Zeichne die Schritte mit der Maus. Je nach Einstellung wählt jeder Balken eine Position in der Wavetable oder eine andere Wavetable derselben Familie.</value>
+  </data>
+  <data name="Help_Vector_StepDivision" xml:space="preserve">
+    <value>Länge eines Schritts im Takt des Songs.</value>
+  </data>
+  <data name="Help_Vector_StepCount" xml:space="preserve">
+    <value>Zahl der Schritte, bevor die Folge von vorn beginnt.</value>
+  </data>
+  <data name="Help_Vector_StepContent" xml:space="preserve">
+    <value>Ob die Schritte die Position in der Wavetable wechseln oder gleich die ganze Wavetable.</value>
+  </data>
+  <data name="Help_Vector_Crossfade" xml:space="preserve">
+    <value>Wie weich ein Schritt in den nächsten übergeht: links hart, rechts über den ganzen Schritt.</value>
+  </data>
+  <data name="Help_Vector_Chance" xml:space="preserve">
+    <value>Wie wahrscheinlich ein Schritt wechselt. Sonst bleibt die vorige Welle.</value>
+  </data>
+  <data name="Help_Vector_Swing" xml:space="preserve">
+    <value>Jeder zweite Schritt kommt etwas später.</value>
+  </data>
+  <data name="Help_Vector_Center" xml:space="preserve">
+    <value>Mitte der Bewegung auf der Karte. Ohne Weg klingt jede Note genau hier.</value>
+  </data>
+  <data name="Help_Vector_Sharpness" xml:space="preserve">
+    <value>Wie hart die Orte getrennt sind: links gehen alle Quellen ineinander über, rechts klingt fast nur die nächste.</value>
+  </data>
+  <data name="Help_Vector_Depth" xml:space="preserve">
+    <value>Wie weit der Weg ausgreift. Bei null bleiben alle Noten in der Mitte.</value>
+  </data>
+  <data name="Help_Vector_KeyToX" xml:space="preserve">
+    <value>Verschiebt hohe Töne nach rechts und tiefe nach links (oder umgekehrt).</value>
+  </data>
+  <data name="Help_Vector_VelocityToY" xml:space="preserve">
+    <value>Verschiebt harte Anschläge nach oben und leise nach unten (oder umgekehrt).</value>
+  </data>
+  <data name="Help_Vector_Duration" xml:space="preserve">
+    <value>Wie lange ein ganzer Durchgang des Wegs dauert.</value>
+  </data>
+  <data name="Help_Vector_PathSync" xml:space="preserve">
+    <value>Die Dauer zählt in Takten und folgt dem Tempo des Songs.</value>
+  </data>
+  <data name="Help_Vector_PathEnd" xml:space="preserve">
+    <value>Was am Ende des Wegs geschieht: von vorn, denselben Weg zurück oder stehen bleiben.</value>
+  </data>
+  <data name="Help_Vector_LoopStart" xml:space="preserve">
+    <value>Punkt, ab dem sich der Weg wiederholt. Die Punkte davor klingen nur einmal.</value>
+  </data>
+  <data name="Help_Vector_Smoothness" xml:space="preserve">
+    <value>Links eckig von Punkt zu Punkt, rechts in weichen Bögen.</value>
+  </data>
+  <data name="Help_Vector_Spread" xml:space="preserve">
+    <value>Noten beginnen an verschiedenen Stellen des Wegs. Akkorde werden dadurch breiter.</value>
+  </data>
+  <data name="Help_Vector_TimeGrid" xml:space="preserve">
+    <value>Die Noten springen im Takt von Ort zu Ort, statt zu fließen.</value>
+  </data>
+  <data name="Help_Vector_Snap" xml:space="preserve">
+    <value>Jede Note rastet auf die nächste Quelle ein. Zusammen mit dem Zeitraster entstehen Rhythmen aus Klangfarben.</value>
+  </data>
+  <data name="Help_Vector_OrbitSize" xml:space="preserve">
+    <value>Größe der kleinen Bahn. Bei null ist der Umlauf aus.</value>
+  </data>
+  <data name="Help_Vector_OrbitRate" xml:space="preserve">
+    <value>Umläufe je Sekunde.</value>
+  </data>
+  <data name="Help_Vector_Oval" xml:space="preserve">
+    <value>Höhe der Bahn gegenüber ihrer Breite.</value>
+  </data>
+  <data name="Help_Vector_Rotation" xml:space="preserve">
+    <value>Dreht die Bahn.</value>
+  </data>
+  <data name="Help_Vector_FilterEnvelope" xml:space="preserve">
+    <value>Hub der Hüllkurve 1 auf die Grenzfrequenz.</value>
+  </data>
+  <data name="Help_Vector_FilterMorph" xml:space="preserve">
+    <value>Beim Multimode-Filter stufenlos von Tiefpass über Bandpass und Hochpass bis Kerbe, beim Formantfilter der Vokal.</value>
+  </data>
+  <data name="Help_Vector_Release" xml:space="preserve">
+    <value>Wie lange die Note nach dem Loslassen ausklingt. Sie wandert dabei weiter.</value>
+  </data>
+  <data name="Help_Vector_Hold" xml:space="preserve">
+    <value>Wie lange die volle Lautstärke gehalten wird, bevor Decay beginnt.</value>
+  </data>
+  <data name="Help_Vector_VoiceCount" xml:space="preserve">
+    <value>Wie viele Töne zugleich klingen dürfen. Mehr Stimmen brauchen mehr Rechenleistung.</value>
+  </data>
+  <data name="Help_Vector_Unison" xml:space="preserve">
+    <value>Mehrere Stimmen je Taste, leicht gegeneinander verstimmt.</value>
+  </data>
+  <data name="Help_Vector_UnisonCents" xml:space="preserve">
+    <value>Wie weit die Stimmen einer Taste gegeneinander verstimmt sind.</value>
+  </data>
+  <data name="Help_Vector_Scatter" xml:space="preserve">
+    <value>Verteilt die Unisono-Stimmen auf der Karte: Jede klingt an einem anderen Ort.</value>
+  </data>
+  <data name="Help_Vector_Drift" xml:space="preserve">
+    <value>Jede Note beginnt an einem etwas anderen Ort und schwebt leicht in der Tonhöhe. Im Song bleibt jede Note bei jeder Wiedergabe gleich.</value>
+  </data>
+  <data name="Help_Vector_Width" xml:space="preserve">
+    <value>Stereobreite des ganzen Klangs.</value>
+  </data>
+  <data name="Help_Vector_Tempo" xml:space="preserve">
+    <value>Macht Weg und Umlauf gemeinsam langsamer oder schneller.</value>
+  </data>
+  <data name="Help_Vector_Brightness" xml:space="preserve">
+    <value>Macht den ganzen Klang heller oder dunkler.</value>
+  </data>
+  <data name="Help_Vector_Variation" xml:space="preserve">
+    <value>Verschiebt Orte, Wellen, Schärfe, Weg und Umlauf ein Stück. Quellen, Stimmen und Lautstärke bleiben. Mit Strg+Z geht es zurück.</value>
+  </data>
+  <data name="Help_Vector_Envelope1" xml:space="preserve">
+    <value>Freie Hüllkurve. Sie bewegt auch das Filter, wenn dort „Hüllkurve“ aufgedreht ist.</value>
+  </data>
+  <data name="Help_Vector_Envelope2" xml:space="preserve">
+    <value>Freie Hüllkurve, voreingestellt als langsames Anschwellen.</value>
+  </data>
+  <data name="Help_Vector_TabEnvelope1" xml:space="preserve">
+    <value>Freie Hüllkurve. Sie bewegt auch das Filter, wenn dort „Hüllkurve“ aufgedreht ist.</value>
+  </data>
+  <data name="Help_Vector_TabEnvelope2" xml:space="preserve">
+    <value>Freie Hüllkurve, voreingestellt als langsames Anschwellen.</value>
+  </data>
+  <data name="Help_Vector_CenterX" xml:space="preserve">
+    <value>Mitte der Bewegung auf der Karte. Ohne Weg klingt jede Note genau hier.</value>
+  </data>
+  <data name="Help_Vector_CenterY" xml:space="preserve">
+    <value>Mitte der Bewegung auf der Karte. Ohne Weg klingt jede Note genau hier.</value>
+  </data>
+  <data name="Vector_NewSound" xml:space="preserve">
+    <value>Neuer Klang</value>
+  </data>
+  <data name="Help_Vector_NewSound" xml:space="preserve">
+    <value>Beginnt einen neuen Klang mit vier Quellen in den Ecken der Karte. Mit Strg+Z kommt der vorige zurück.</value>
+  </data>
 </root>

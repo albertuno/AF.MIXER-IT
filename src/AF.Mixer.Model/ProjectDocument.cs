@@ -284,6 +284,12 @@ public enum InstrumentKind
     /// Material zum Schwingen.
     /// </summary>
     Materia,
+
+    /// <summary>
+    /// AF Vector: Synthesizer mit einer Klangkarte – bis zu acht Quellen liegen als Orte darauf, jede Note wandert auf einem
+    /// Weg hindurch.
+    /// </summary>
+    Vector,
 }
 
 /// <summary>Hilfen zu <see cref="InstrumentKind"/>.</summary>

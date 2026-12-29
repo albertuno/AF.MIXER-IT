@@ -108,6 +108,9 @@ public static class MidiFileExport
             InstrumentKind.Swarm => 94,
             InstrumentKind.Materia when preset.Contains("BASS", StringComparison.Ordinal) => 32,
             InstrumentKind.Materia => 12,
+            InstrumentKind.Vector when preset.Contains("BASS", StringComparison.Ordinal) => 32,
+            InstrumentKind.Vector when preset.Contains("LEAD", StringComparison.Ordinal) => 81,
+            InstrumentKind.Vector => 95,
             _ => 0,
         };
     }

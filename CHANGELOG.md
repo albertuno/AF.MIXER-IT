@@ -2,6 +2,16 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## AF Vector: neuer Synthesizer mit Klangkarte
+
+- **Neues Instrument „AF Vector“:** Bis zu acht Quellen liegen als Orte auf einer Karte, jede Note wandert auf einem Weg hindurch und klingt nach dem, was in ihrer Nähe liegt. Eine Quelle ist eine von 120 Wavetables, FM, Rauschen, eine eigene Aufnahme oder eine eigene Wavetable, mit eigener Tonhöhe, eigenem Filterversatz, Hallanteil und Panorama.
+- **Drei Arten von Zwischenklang:** Überblenden bei gleicher Lautstärke, Verschmelzen (die Obertöne wandern vom einen Klang zum anderen) und Modulieren.
+- **Weg und Umlauf:** sechs Formen oder selbst gezeichnet, frei oder im Takt, je Note, gemeinsam oder nach der Position im Song. Mit Zeitraster und Einrasten springt der Klang im Rhythmus von Quelle zu Quelle. Jede Quelle kann zusätzlich eine Wellenfolge spielen.
+- **Klangkarte im Editor:** Alle klingenden Noten wandern sichtbar über die Karte, daneben die Obertöne als Landschaft. Quellen lassen sich ziehen, eine freie Stelle gedrückt halten spielt genau dort.
+- **Vollständige Modulation:** drei LFOs, zwei freie Hüllkurven, Schritte, acht Makros, 24 Matrix-Plätze (auch Ort und Nähe zu einer Quelle steuern), XY-Pad mit Morph, dazu Filter, Drive, Chorus, Delay und Hall.
+- **64 Werksklänge** in acht Gruppen: Flächen, Reisen, Stimmen, Glas und Glocken, Bass, Melodie, Rhythmus, Fremdes.
+- **Neues Beispielprojekt „Wanderkarte“:** Acht von zehn Spuren spielen AF Vector, eine Automation schiebt die Fläche quer über die Karte.
+
 ## AF Materia: neuer Synthesizer aus schwingenden Körpern
 
 - **Neues Instrument „AF Materia“:** Statt Oszillatoren schwingen zwei Körper. Du wählst ihre Form (Saite, Stab, Fell, Platte, Röhre, Glas, Glocke oder Fremdkörper) und ihr Material stufenlos von Gummi über Holz, Stein und Glas bis Stahl, schlägst sie an oder streichst sie mit Bogen, Atem, Rauschen oder Funken.

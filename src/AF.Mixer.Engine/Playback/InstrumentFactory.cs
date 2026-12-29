@@ -11,6 +11,7 @@ using AF.Mixer.Dsp.Instruments.Sampler;
 using AF.Mixer.Dsp.Instruments.Rack;
 using AF.Mixer.Dsp.Instruments.Saw;
 using AF.Mixer.Dsp.Instruments.Materia;
+using AF.Mixer.Dsp.Instruments.Vectors;
 using AF.Mixer.Dsp.Instruments.Swarm;
 using AF.Mixer.Dsp.Instruments.Wave;
 using AF.Mixer.Dsp.Sampling;
@@ -77,6 +78,7 @@ public static class InstrumentFactory
             InstrumentKind.Rack => new InstrumentCreationResult(new RackInstrument((RackPatch)parameters), null),
             InstrumentKind.Swarm => new InstrumentCreationResult(new SwarmSynthesizer((SwarmParameters)parameters), null),
             InstrumentKind.Materia => new InstrumentCreationResult(new MateriaSynthesizer((MateriaParameters)parameters), null),
+            InstrumentKind.Vector => CreateVector((VectorParameters)parameters),
             InstrumentKind.Sampler => CreateSampler((SamplerParameters)parameters),
             InstrumentKind.GmSynth => CreateGmSynth((GmSynthParameters)parameters),
             InstrumentKind.Audio => new InstrumentCreationResult(new Audio.SilentInstrument(), null),
@@ -116,6 +118,8 @@ public static class InstrumentFactory
                 ?? (SwarmPresets.FindByIdentifier(presetIdentifier) ?? SwarmPresets.Default).CreateParameters(),
             InstrumentKind.Materia => MateriaSerializer.TryDecode(trackDefinition.InstrumentData)
                 ?? (MateriaPresets.FindByIdentifier(presetIdentifier) ?? MateriaPresets.Default).CreateParameters(),
+            InstrumentKind.Vector => VectorSerializer.TryDecode(trackDefinition.InstrumentData)
+                ?? (VectorPresets.FindByIdentifier(presetIdentifier) ?? VectorPresets.Default).CreateParameters(),
             InstrumentKind.Pads => PadsSerializer.TryDecode(trackDefinition.InstrumentData)
                 ?? (PadsKits.FindByIdentifier(presetIdentifier) ?? PadsKits.Default).CreateParameters(),
             InstrumentKind.Wavetable => WaveSerializer.TryDecode(trackDefinition.InstrumentData)
@@ -139,6 +143,13 @@ public static class InstrumentFactory
     {
         PadsInstrument pads = new(parameters);
         return new InstrumentCreationResult(pads, pads.MissingFileCount > 0 ? "missing:" + pads.MissingFileCount.ToString(CultureInfo.InvariantCulture) : null);
+    }
+
+    // Fehlende Aufnahmen einer Quelle meldet die Karte wie bei AF Pads; die übrigen Quellen klingen weiter.
+    private static InstrumentCreationResult CreateVector(VectorParameters parameters)
+    {
+        VectorSynthesizer synthesizer = new(parameters);
+        return new InstrumentCreationResult(synthesizer, synthesizer.MissingFileCount > 0 ? "missing:" + synthesizer.MissingFileCount.ToString(CultureInfo.InvariantCulture) : null);
     }
 
     // Die Einstellungen kommen vorbereitet (Klang in der Projekt-Bank gesucht) aus InstrumentMacros.Apply.

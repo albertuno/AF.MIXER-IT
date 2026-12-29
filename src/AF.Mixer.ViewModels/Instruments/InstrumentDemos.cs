@@ -26,6 +26,9 @@ public enum DemoFamily
     /// <summary>AF Materia (Nachklang, Muster, gehaltene Töne).</summary>
     Materia,
 
+    /// <summary>AF Vector (Wanderung, Linie, Takt).</summary>
+    Vector,
+
     /// <summary>Schlagzeug und Pads.</summary>
     Drums,
 
@@ -71,6 +74,7 @@ public static class InstrumentDemos
         DemoFamily.Fm => [FmChords(), FmBells(), FmBass()],
         DemoFamily.Swarm => [SwarmJourney(), SwarmProgression(), SwarmMelody()],
         DemoFamily.Materia => [MateriaResonance(), MateriaPattern(), MateriaSinging()],
+        DemoFamily.Vector => [VectorWander(), VectorLine(), VectorPulse()],
         DemoFamily.Drums => [DrumsRock(), DrumsFunk(), DrumsElectro()],
         _ => [GeneralChords(), GeneralMelody(), GeneralRange()],
     };
@@ -134,6 +138,59 @@ public static class InstrumentDemos
             (0, 2.9, 67, 0.7), (3, 0.9, 70, 0.6), (4, 2.4, 74, 0.8), (6.5, 1.4, 72, 0.65), (8, 2.9, 67, 0.7), (11, 0.9, 65, 0.55), (12, 1.9, 66, 0.75), (14, 1.7, 69, 0.6),
         ]);
         return phrase.Build("Demo_MateriaSinging", 66);
+    }
+
+    // ----- AF Vector -----------------------------------------------------------------------------------------------
+
+    // Wanderung in e-Moll, 76 BPM: gehaltene Akkorde, die sich Ton für Ton aufbauen – genug Zeit für den ganzen Weg.
+    private static InstrumentDemo VectorWander()
+    {
+        Phrase phrase = new(20);
+        int[][] chords = [[40, 47, 55, 59, 66], [36, 48, 55, 59, 64], [43, 50, 57, 59, 66], [38, 45, 54, 57, 64]];
+        for (int bar = 0; bar < chords.Length; bar++)
+        {
+            for (int voice = 0; voice < 5; voice++)
+            {
+                phrase.Add((bar * 4.0) + (voice * 0.25), 3.9 - (voice * 0.25), chords[bar][voice], 0.55 + (voice * 0.06));
+            }
+        }
+
+        return phrase.Build("Demo_VectorWander", 76);
+    }
+
+    // Linie in c-Moll, 88 BPM: kurze und lange Töne wechseln – jeder Anschlag beginnt seine eigene Reise.
+    private static InstrumentDemo VectorLine()
+    {
+        Phrase phrase = new(24);
+        phrase.AddRange(
+        [
+            (0, 1.4, 60, 0.8), (1.5, 0.45, 63, 0.6), (2, 1.9, 67, 0.85), (4, 0.9, 68, 0.75), (5, 0.9, 67, 0.65), (6, 1.9, 63, 0.7),
+            (8, 1.4, 62, 0.8), (9.5, 0.45, 65, 0.6), (10, 1.9, 70, 0.9), (12, 0.9, 68, 0.75), (13, 0.9, 65, 0.65), (14, 1.9, 67, 0.75),
+            (16, 0.45, 72, 0.9), (16.5, 0.45, 70, 0.7), (17, 0.9, 67, 0.75), (18, 1.9, 63, 0.7), (20, 1.9, 60, 0.8), (22, 1.8, 48, 0.85),
+        ]);
+        return phrase.Build("Demo_VectorLine", 88);
+    }
+
+    // Takt in d-Moll, 118 BPM: gehaltene Quinten für alles, was sich im Takt bewegt, darüber Achtel auf wechselnden Stufen.
+    private static InstrumentDemo VectorPulse()
+    {
+        Phrase phrase = new(28);
+        int[] roots = [38, 38, 34, 36, 38, 38, 31];
+        int[] steps = [24, 27, 31, 24, 36, 31, 27, 34];
+        for (int bar = 0; bar < roots.Length; bar++)
+        {
+            double start = bar * 4.0;
+            phrase.AddChord(start, 3.8, [roots[bar], roots[bar] + 7], 0.7);
+            for (int step = 0; step < steps.Length; step++)
+            {
+                if (bar % 2 == 1 || step % 3 == 0)
+                {
+                    phrase.Add(start + (step * 0.5), 0.4, 38 + steps[step], step % 4 == 0 ? 0.85 : 0.55);
+                }
+            }
+        }
+
+        return phrase.Build("Demo_VectorPulse", 118);
     }
 
     // ----- Tasten ---------------------------------------------------------------------------------------------------

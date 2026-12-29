@@ -346,6 +346,19 @@ public sealed class MateriaPresetLibrary : UserPresetLibrary
     public static string DefaultFolder => Path.Combine(ProjectFolders.DefaultProjectsRoot, "Presets", "Materia");
 }
 
+/// <summary>Eigene Klänge von AF Vector (Standard: &lt;Arbeitsordner&gt;\Presets\Vector).</summary>
+public sealed class VectorPresetLibrary : UserPresetLibrary
+{
+    /// <summary>Erzeugt die Bibliothek im Standardordner.</summary>
+    public VectorPresetLibrary()
+        : base(InstrumentKind.Vector, DefaultFolder, "AF Vector", data => AF.Mixer.Dsp.Instruments.Vectors.VectorSerializer.TryDecode(data) is not null)
+    {
+    }
+
+    /// <summary>Standardordner.</summary>
+    public static string DefaultFolder => Path.Combine(ProjectFolders.DefaultProjectsRoot, "Presets", "Vector");
+}
+
 /// <summary>Eigene Kits von AF Pads (Standard: &lt;Arbeitsordner&gt;\Presets\Pads).</summary>
 public sealed class PadsPresetLibrary : UserPresetLibrary
 {
