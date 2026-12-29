@@ -57,7 +57,7 @@ public sealed class PrismaFactorySpectrum
 
 /// <summary>
 /// Die Werksspektren von AF Prisma. Gehaltene Klänge entstehen durch Zerlegen der berechneten Aufnahmen von AF Nebula;
-/// Angeschlagenes und freie Formen werden Teilton für Teilton aufgestellt. Kein Download, klare Rechte.
+/// echte Instrumente spielt dabei AF GMSynth. Glas, Metall und freie Formen werden Teilton für Teilton aufgestellt. Kein Download, klare Rechte.
 /// </summary>
 public static class PrismaFactorySpectra
 {
@@ -81,23 +81,23 @@ public static class PrismaFactorySpectra
         analyzed("strings.cello", "Cello", "Cello", PrismaSpectrumFamily.Strings),
         analyzed("strings.violin", "Violin", "Geige", PrismaSpectrumFamily.Strings),
         analyzed("strings.ensemble", "String Ensemble", "Streicher", PrismaSpectrumFamily.Strings),
-        struck("strings.guitar", "Nylon Guitar", "Konzertgitarre", PrismaSpectrumFamily.Strings, () => plucked(164.81, 0.13, 0.52, 5.0, 0.00006, 0.35, 0.5, 31)),
-        struck("strings.harp", "Harp", "Harfe", PrismaSpectrumFamily.Strings, () => plucked(261.63, 0.42, 0.34, 6.0, 0.00003, 0.3, 0.25, 32)),
-        struck("strings.piano", "Grand Piano", "Flügel", PrismaSpectrumFamily.Strings, () => plucked(220.0, 0.12, 0.28, 9.0, 0.0003, 0.28, 0.6, 33)),
+        struck("strings.guitar", "Nylon Guitar", "Konzertgitarre", PrismaSpectrumFamily.Strings, () => sampled(0, 24, 52, 6.0) ?? plucked(164.81, 0.13, 0.52, 5.0, 0.00006, 0.35, 0.5, 31)),
+        struck("strings.harp", "Harp", "Harfe", PrismaSpectrumFamily.Strings, () => sampled(0, 46, 60, 4.0) ?? plucked(261.63, 0.42, 0.34, 6.0, 0.00003, 0.3, 0.25, 32)),
+        struck("strings.piano", "Grand Piano", "Flügel", PrismaSpectrumFamily.Strings, () => sampled(0, 0, 57, 9.0) ?? plucked(220.0, 0.12, 0.28, 9.0, 0.0003, 0.28, 0.6, 33)),
         analyzed("winds.flute", "Flute", "Flöte", PrismaSpectrumFamily.Winds),
         analyzed("winds.bamboo", "Bamboo Flute", "Bambusflöte", PrismaSpectrumFamily.Winds),
         analyzed("winds.clarinet", "Clarinet", "Klarinette", PrismaSpectrumFamily.Winds),
         analyzed("winds.horn", "Horn", "Horn", PrismaSpectrumFamily.Winds),
-        new("winds.organ", new LocalizedName("Pipe Organ", "Kirchenorgel"), PrismaSpectrumFamily.Winds, isDecaying: false, organ),
-        struck("struck.bell", "Church Bell", "Kirchenglocke", PrismaSpectrumFamily.Struck, () => ringing(220.0, s_bell, 0.88, 12.0, 0.18, 0.05, 0.5, 41)),
+        new("winds.organ", new LocalizedName("Pipe Organ", "Kirchenorgel"), PrismaSpectrumFamily.Winds, isDecaying: false, () => BankRecorder.HasBank ? PrismaAnalyzer.Analyze(NebulaRecording.LoadFactory("winds.organ")) : organ()),
+        struck("struck.bell", "Church Bell", "Kirchenglocke", PrismaSpectrumFamily.Struck, () => sampled(8, 14, 57, 8.0) ?? ringing(220.0, s_bell, 0.88, 12.0, 0.18, 0.05, 0.5, 41)),
         struck("struck.bowl", "Singing Bowl", "Klangschale", PrismaSpectrumFamily.Struck, () => ringing(220.0, [1.0, 2.83, 5.42, 8.77, 12.85, 17.6], 0.62, 16.0, 0.1, 0.1, 0.12, 42)),
         struck("struck.plate", "Steel Plate", "Stahlplatte", PrismaSpectrumFamily.Struck, () => ringing(220.0, s_plate, 0.95, 9.0, 0.25, 0.05, 0.7, 43)),
         struck("struck.glass", "Wine Glass", "Weinglas", PrismaSpectrumFamily.Struck, () => ringing(440.0, [1.0, 2.32, 4.25, 6.63, 9.38, 12.6, 16.1], 0.7, 7.0, 0.4, 0.25, 0.3, 44)),
         struck("struck.chimes", "Glass Chimes", "Glasspiel", PrismaSpectrumFamily.Struck, () => ringing(880.0, [1.0, 2.01, 2.76, 4.07, 5.4, 7.2, 8.93], 0.8, 4.0, 0.7, 0.3, 0.35, 45)),
-        struck("struck.musicbox", "Music Box", "Spieluhr", PrismaSpectrumFamily.Struck, () => ringing(523.25, [1.0, 2.0, 3.01, 6.27, 9.1, 17.5], 0.62, 4.5, 0.5, 0.5, 0.5, 46)),
-        struck("struck.tine", "Electric Piano", "E-Piano", PrismaSpectrumFamily.Struck, () => ringing(220.0, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 17.6, 18.6], 0.55, 7.0, 0.35, 0.5, 0.2, 47)),
-        struck("struck.kalimba", "Kalimba", "Kalimba", PrismaSpectrumFamily.Struck, () => ringing(293.66, [1.0, 2.0, 5.9, 6.4, 11.9, 17.1], 0.5, 3.5, 0.6, 0.9, 0.6, 48)),
-        struck("struck.marimba", "Marimba", "Marimba", PrismaSpectrumFamily.Struck, () => ringing(220.0, [1.0, 3.93, 9.55, 17.4, 26.9], 0.42, 2.2, 1.4, 2.2, 0.7, 49)),
+        struck("struck.musicbox", "Music Box", "Spieluhr", PrismaSpectrumFamily.Struck, () => sampled(0, 10, 72, 1.6) ?? ringing(523.25, [1.0, 2.0, 3.01, 6.27, 9.1, 17.5], 0.62, 4.5, 0.5, 0.5, 0.5, 46)),
+        struck("struck.tine", "Electric Piano", "E-Piano", PrismaSpectrumFamily.Struck, () => sampled(0, 4, 57, 6.0) ?? ringing(220.0, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 17.6, 18.6], 0.55, 7.0, 0.35, 0.5, 0.2, 47)),
+        struck("struck.kalimba", "Kalimba", "Kalimba", PrismaSpectrumFamily.Struck, () => sampled(0, 108, 62, 1.2) ?? ringing(293.66, [1.0, 2.0, 5.9, 6.4, 11.9, 17.1], 0.5, 3.5, 0.6, 0.9, 0.6, 48)),
+        struck("struck.marimba", "Marimba", "Marimba", PrismaSpectrumFamily.Struck, () => sampled(0, 12, 57, 2.0) ?? ringing(220.0, [1.0, 3.93, 9.55, 17.4, 26.9], 0.42, 2.2, 1.4, 2.2, 0.7, 49)),
         shape("shape.saw", "Bright Row", "Helle Reihe", (partial, _) => 1.0 / partial),
         shape("shape.odd", "Hollow Row", "Hohle Reihe", (partial, _) => partial % 2 == 1 ? 1.0 / partial : 0.0),
         shape("shape.soft", "Soft Row", "Weiche Reihe", (partial, _) => 1.0 / Math.Pow(partial, 1.9)),
@@ -136,6 +136,20 @@ public static class PrismaFactorySpectra
 
     private static PrismaFactorySpectrum analyzed(string identifier, string english, string german, PrismaSpectrumFamily family)
         => new(identifier, new LocalizedName(english, german), family, isDecaying: false, () => PrismaAnalyzer.Analyze(NebulaRecording.LoadFactory(identifier)));
+
+    // Ein Anschlag eines echten Instruments, gespielt von AF GMSynth aus der mitgelieferten Klangbank; null ohne Bank.
+    private static PrismaSpectrum? sampled(int bankNumber, int program, int key, double seconds)
+    {
+        NebulaStudio studio = new(seconds, (uint)(program + 1));
+        if (!BankRecorder.Play(studio, bankNumber, program, key, [new BankNote(0.0, 0.8, seconds)], room: 0.0))
+        {
+            return null;
+        }
+
+        (float[] left, float[] right) = studio.Finish();
+        double root = 440.0 * Math.Pow(2.0, (key - 69) / 12.0);
+        return PrismaAnalyzer.Analyze(new NebulaRecording(string.Empty, left, right, NebulaFactoryRecordings.SampleRate, root, isSteady: true));
+    }
 
     private static PrismaFactorySpectrum struck(string identifier, string english, string german, PrismaSpectrumFamily family, Func<PrismaSpectrum> create)
         => new(identifier, new LocalizedName(english, german), family, isDecaying: true, create);

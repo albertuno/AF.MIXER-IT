@@ -59,6 +59,7 @@ Cowgill, Copyright (c) 2014-17; adaptation by S. Christian Collins, Copyright (c
 Copyright (c) 2002; Drumline Percussion by Michael Schorsch, Copyright (c) 2016. The full text is next to the file
 (`FluidR3Mono_License.md`). The sound set that ships with Windows (`gm.dls`, sounds licensed by Microsoft from Roland)
 is not distributed: AF.MIXER only reads it from the Windows folder of the user's own installation.
+AF Nebula also renders its factory recordings of real instruments from this bundled bank.
 SoundFont is a registered trademark of Creative Technology Ltd.
 
 Visualizer:

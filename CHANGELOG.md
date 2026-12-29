@@ -9,7 +9,7 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 - **Magnet:** Teiltöne rasten auf Halbtöne, die Tonleiter des Songs oder die gerade gespielten Töne ein. So klingen auch Glocken und Metall rein zu jedem Akkord.
 - **Relief:** Ein Filter, das jeden Teilton einzeln einstellt: Tiefpass von sanft bis senkrecht, Band, Kamm, Vokal oder eine frei gezeichnete Kurve. Der Bass-Schutz erhält das Fundament.
 - **Ausklang und Fächer:** Jeder Teilton bekommt eigenen Einsatz, Ausklang und Platz im Raum. Verwischen macht aus Sprache oder Musik eine Fläche.
-- **Quellen:** 39 Werksspektren, von Hand gezeichnete Teiltöne, eigene Dateien, der Klang einer anderen Spur, Audio-Clips oder der Live-Eingang. Eigene Aufnahmen werden im Klang mitgespeichert.
+- **Quellen:** 39 Werksspektren (echte Instrumente spielt AF GMSynth aus der mitgelieferten Klangbank), von Hand gezeichnete Teiltöne, eigene Dateien, der Klang einer anderen Spur, Audio-Clips oder der Live-Eingang. Eigene Aufnahmen werden im Klang mitgespeichert.
 - **Bühne im Editor:** Zwei Lichtstrahlen laufen in ein Glasprisma, jeder Teilton tritt als farbiger Strahl aus. Ziehen am Prisma verwandelt den Klang, ein Klick auf einen Strahl spielt nur diesen Teilton.
 - **Vollständige Modulation und Effekte** wie bei AF Nebula, dazu 64 Werksklänge in acht Gruppen.
 - **Neues Beispielprojekt „Spektralfarben“:** Zehn von zwölf Spuren spielen AF Prisma.
@@ -18,7 +18,8 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 
 - **Neues Instrument „AF Nebula“:** Bis zu vier Wolken aus kurzen Klangstücken (Körnern), jede mit eigener Aufnahme. Der Ort wandert durch die Aufnahme, steht still oder läuft rückwärts, je Note, gemeinsam oder nach der Position im Song.
 - **Drei Stimmungen:** Frei lässt die Aufnahme, wie sie ist. Gestimmt zieht jedes Korn auf den gespielten Ton. Im Gleichklang schwingen alle Körner zusammen, das ergibt einen klaren, ruhigen Ton. Formant hält die Klangfarbe über die Tastatur fest.
-- **Aufnahmen aus vielen Quellen:** 35 vom Programm berechnete Werksaufnahmen, eigene Dateien, der Klang einer anderen Spur, Audio-Clips des Songs oder der Live-Eingang (Spur, Mikrofon oder Datei). Der Live-Eingang lässt sich einfrieren und als Aufnahme übernehmen.
+- **Aufnahmen aus vielen Quellen:** 35 Werksaufnahmen, eigene Dateien, der Klang einer anderen Spur, Audio-Clips des Songs oder der Live-Eingang (Spur, Mikrofon oder Datei). Der Live-Eingang lässt sich einfrieren und als Aufnahme übernehmen.
+- **Echte Instrumente:** Cello, Geige, Streicher, Konzertgitarre, Harfe, Klavier, Flöte, Bambusflöte, Klarinette, Horn, Orgel, Chor, Spieluhr, Glocke, Kalimba und Marimba spielt AF GMSynth aus der mitgelieferten Klangbank. Stimmen, Glas, Natur und Elektronik werden berechnet.
 - **Eigene Aufnahmen reisen mit:** Bis zu 60 Sekunden je Wolke stehen verlustfrei gepackt im Projekt und im gespeicherten Klang. Dateien aus einer Sample-Bibliothek werden nur verknüpft.
 - **Ordnung nach Klang:** Auf Wunsch liegen alle Stellen aller Aufnahmen als Sternkarte vor dir, von dunkel bis hell und von glatt bis rau.
 - **Bühne im Editor:** Jedes klingende Korn leuchtet dort auf, wo es gelesen wird, daneben fallen die Körner der letzten zwei Sekunden mit Länge und Tonhöhe. Ein Klick in die Aufnahme spielt genau diese Stelle.

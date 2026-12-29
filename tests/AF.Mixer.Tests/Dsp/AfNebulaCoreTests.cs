@@ -117,6 +117,23 @@ public sealed class AfNebulaCoreTests
         Assert.NotEqual(renderAt(sound.Clone(), 12.0), renderAt(sound.Clone(), 13.0));
     }
 
+    [Theory]
+    [InlineData("strings.cello")]
+    [InlineData("strings.violin")]
+    [InlineData("winds.clarinet")]
+    [InlineData("winds.organ")]
+    [InlineData("voice.choir")]
+    public void RealInstruments_ComeFromTheSoundBank_InTuneAndWithoutGaps(string identifier)
+    {
+        NebulaFactoryRecording recipe = NebulaFactoryRecordings.Find(identifier)!;
+        (float[] left, float[] right) = recipe.Render();
+        NebulaRecording recording = new(identifier, left, right, SampleRate, recipe.RootFrequency);
+        double[] cents = [.. Enumerable.Range(1, 40).Select(step => 1_200.0 * Math.Log2(recording.FrequencyAt(step * SampleRate / 5.0) / recipe.RootFrequency))];
+        Assert.InRange(cents.Average(), -8.0, 8.0);
+        double[] levels = [.. Enumerable.Range(1, 16).Select(step => 20.0 * Math.Log10(level(left, step * 0.5, (step * 0.5) + 0.3)))];
+        Assert.True(levels.Max() - levels.Min() < 14.0, string.Join(" ", levels.Select(value => value.ToString("0", System.Globalization.CultureInfo.InvariantCulture))));
+    }
+
     [Fact]
     public void Rendering_AllocatesNoMemory()
     {
