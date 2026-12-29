@@ -2,6 +2,12 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Version 2.0.0 (29.12.2026)
+
+- Versionsnummer auf 2.0.0 angehoben (Directory.Build.props). Programm, Über-Dialog, Startbild, Installer und portable ZIP übernehmen sie von dort.
+- Neu seit 1.8.0: die Synthesizer AF Materia, AF Vector, AF Nebula und AF Prisma mit eigenen Beispielprojekten, die Visualizer-Stile „Androidin“, „Neon-Racer“ und „Neon-Blaster“ sowie der fairere Vergleich im Master-Assistenten.
+- Readme: alle 17 Instrumente, die 22 Effekte und der Visualizer mit aktuellen Bildern.
+
 ## Master-Assistent: fairer Vergleich
 
 - Behoben: „Gleich laut vergleichen“ war nicht gleich laut, wenn auf der Summe schon Geräte lagen. „Original“ konnte dann über 10 dB lauter sein als „Gemastert“. Jetzt zählt, was wirklich zu hören ist, samt vorhandener Geräte und Plugins.

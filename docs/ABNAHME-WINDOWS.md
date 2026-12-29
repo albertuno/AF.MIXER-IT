@@ -2453,3 +2453,9 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 240.1 Beispielprojekt „Sonntag auf der Veranda“ laden, Master-Assistenten durchlaufen und bei laufendem Song zwischen „Original“ und „Gemastert“ wechseln: Beide sind etwa gleich laut.
 - [ ] 240.2 „Gleich laut vergleichen“ ausschalten: Der echte Lautstärkeunterschied ist zu hören.
 - [ ] 240.3 Mit einem Referenztrack als Ziel: Alle drei Varianten sind etwa gleich laut.
+
+## 241. Version 2.0.0
+
+- [ ] 241.1 Hilfe → Über AF.MIXER und das Startbild zeigen „Version 2.0.0“.
+- [ ] 241.2 Release-Build: artifacts\installer enthält AF.MIXER-2.0.0-setup-x64.exe und AF.MIXER-2.0.0-win-x64-portable.zip.
+- [ ] 241.3 Setup über eine installierte Version 1.8.0 laufen lassen: Einstellungen, eigene Klänge und Projekte bleiben erhalten.
