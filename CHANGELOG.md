@@ -2,6 +2,18 @@
 
 Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abschnitt 10.
 
+## Drum-Editor: eigene Länge je Zeile
+
+- **Muster mit eigener Länge:** Jede Zeile kann kürzer sein als der Clip und wiederholt sich dann von selbst, etwa Bassdrum 2 Takte und Hi-Hat 4 Takte. Einstellen über den Knopf im Zeilenkopf oder durch Ziehen am rechten Ende des Musters.
+- **Wiederholungen** sind blass. Eine Änderung an einer Stelle gilt für alle. Wird der Clip länger, füllen sich kurze Zeilen von selbst.
+- **Krumme Längen** (etwa 3 Viertel gegen 4) sind erlaubt. Der Editor zeigt, wann sich alle Zeilen wieder treffen, und verlängert den Clip auf Wunsch bis dorthin.
+- **Länger als der Clip:** Eine Zeile lässt sich auch länger machen. Der Clip wächst mit, die anderen Zeilen wiederholen sich.
+- **Nur hier:** Alt+Klick setzt oder löscht einen Schlag in nur einer Wiederholung. In der Bedienkarte bekommt ein Schlag mit „Gilt: Nur hier“ eigene Werte.
+- **Jedes n. Mal:** Schläge spielen auf Wunsch nur jedes 2., 3., 4. oder 8. Mal, nur beim ersten oder letzten Mal oder immer außer dann.
+- Variation und Fill ändern bei solchen Zeilen nur ihre Stelle. „Wie der Clip“ macht aus allen Wiederholungen einzelne Schläge.
+- Funktioniert auch in Launcher-Clips und auf dem Spielplatz. Export und Visualizer spielen die Wiederholungen mit.
+- Behoben: In einer stummgeschalteten Zeile klang ein neu gesetzter Schlag trotzdem.
+
 ## Version 2.0.0 (29.12.2026)
 
 - Versionsnummer auf 2.0.0 angehoben (Directory.Build.props). Programm, Über-Dialog, Startbild, Installer und portable ZIP übernehmen sie von dort.
