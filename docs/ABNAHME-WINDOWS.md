@@ -2430,3 +2430,4 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 238.10 Aus jeder der acht Gruppen einen Klang anhören, tief und hoch: Nichts ist auffällig lauter als der Rest.
 - [ ] 238.11 Beispielprojekt „Sternwarte“ abspielen, dabei den Editor der Spur „Fläche“ offen lassen: Die Marke wandert mit der Automation durch die Aufnahme.
 - [ ] 238.12 AF Nebula auf dem Spielplatz als Instrument wählen und eine Szene starten.
+- [ ] 238.13 Werksaufnahmen „Cello“, „Geige“, „Konzertgitarre“, „Klavier“ und „Chor“ nacheinander wählen: Sie klingen wie die Instrumente aus AF GMSynth.

@@ -6,7 +6,8 @@ Neueste Etappe oben. Die Reihenfolge der kommenden Etappen steht im Konzept, Abs
 
 - **Neues Instrument „AF Nebula“:** Bis zu vier Wolken aus kurzen Klangstücken (Körnern), jede mit eigener Aufnahme. Der Ort wandert durch die Aufnahme, steht still oder läuft rückwärts, je Note, gemeinsam oder nach der Position im Song.
 - **Drei Stimmungen:** Frei lässt die Aufnahme, wie sie ist. Gestimmt zieht jedes Korn auf den gespielten Ton. Im Gleichklang schwingen alle Körner zusammen, das ergibt einen klaren, ruhigen Ton. Formant hält die Klangfarbe über die Tastatur fest.
-- **Aufnahmen aus vielen Quellen:** 35 vom Programm berechnete Werksaufnahmen, eigene Dateien, der Klang einer anderen Spur, Audio-Clips des Songs oder der Live-Eingang (Spur, Mikrofon oder Datei). Der Live-Eingang lässt sich einfrieren und als Aufnahme übernehmen.
+- **Aufnahmen aus vielen Quellen:** 35 Werksaufnahmen, eigene Dateien, der Klang einer anderen Spur, Audio-Clips des Songs oder der Live-Eingang (Spur, Mikrofon oder Datei). Der Live-Eingang lässt sich einfrieren und als Aufnahme übernehmen.
+- **Echte Instrumente:** Cello, Geige, Streicher, Konzertgitarre, Harfe, Klavier, Flöte, Bambusflöte, Klarinette, Horn, Orgel, Chor, Spieluhr, Glocke, Kalimba und Marimba spielt AF GMSynth aus der mitgelieferten Klangbank. Stimmen, Glas, Natur und Elektronik werden berechnet.
 - **Eigene Aufnahmen reisen mit:** Bis zu 60 Sekunden je Wolke stehen verlustfrei gepackt im Projekt und im gespeicherten Klang. Dateien aus einer Sample-Bibliothek werden nur verknüpft.
 - **Ordnung nach Klang:** Auf Wunsch liegen alle Stellen aller Aufnahmen als Sternkarte vor dir, von dunkel bis hell und von glatt bis rau.
 - **Bühne im Editor:** Jedes klingende Korn leuchtet dort auf, wo es gelesen wird, daneben fallen die Körner der letzten zwei Sekunden mit Länge und Tonhöhe. Ein Klick in die Aufnahme spielt genau diese Stelle.

@@ -38,7 +38,8 @@ public sealed record NebulaFactoryRecording(string Identifier, LocalizedName Nam
 }
 
 /// <summary>
-/// Die Werksaufnahmen von AF Nebula. Sie sind vollständig berechnet: kein Download, klare Rechte. Eigene Dateien und
+/// Die Werksaufnahmen von AF Nebula: Instrumente spielt AF GMSynth aus der mitgelieferten Klangbank, alles andere wird
+/// berechnet – kein Download, klare Rechte. Eigene Dateien und
 /// Sample-Bibliotheken kommen über <see cref="NebulaCloudSettings.FilePath"/> dazu.
 /// </summary>
 public static partial class NebulaFactoryRecordings
@@ -52,30 +53,30 @@ public static partial class NebulaFactoryRecordings
     /// <summary>Alle Werksaufnahmen.</summary>
     public static IReadOnlyList<NebulaFactoryRecording> All { get; } =
     [
-        create("voice.choir", "Choir", "Chor", NebulaRecordingFamily.Voice, 220.0, false, choir),
+        create("voice.choir", "Choir", "Chor", NebulaRecordingFamily.Voice, 220.0, false, sampledChoir),
         create("voice.woman", "Woman Singing", "Frauenstimme", NebulaRecordingFamily.Voice, 220.0, false, () => singer(220.0, true, 11)),
         create("voice.man", "Man Singing", "Männerstimme", NebulaRecordingFamily.Voice, 110.0, false, () => singer(110.0, false, 12)),
         create("voice.throat", "Throat Singing", "Kehlgesang", NebulaRecordingFamily.Voice, 110.0, false, throat),
         create("voice.whisper", "Whisper", "Flüstern", NebulaRecordingFamily.Voice, 0.0, false, whisper),
-        create("strings.cello", "Cello", "Cello", NebulaRecordingFamily.Strings, 110.0, false, () => bowed(110.0, 1, 21)),
-        create("strings.violin", "Violin", "Geige", NebulaRecordingFamily.Strings, 440.0, false, () => bowed(440.0, 1, 22)),
-        create("strings.ensemble", "String Ensemble", "Streicher", NebulaRecordingFamily.Strings, 220.0, false, () => bowed(220.0, 9, 23)),
-        create("strings.guitar", "Nylon Guitar", "Konzertgitarre", NebulaRecordingFamily.Strings, 164.8138, true, guitar),
-        create("strings.harp", "Harp", "Harfe", NebulaRecordingFamily.Strings, 261.6256, true, harp),
-        create("strings.piano", "Felt Piano", "Filzklavier", NebulaRecordingFamily.Strings, 220.0, true, piano),
-        create("winds.flute", "Flute", "Flöte", NebulaRecordingFamily.Winds, 440.0, false, flute),
-        create("winds.bamboo", "Bamboo Flute", "Bambusflöte", NebulaRecordingFamily.Winds, 293.6648, false, bamboo),
-        create("winds.clarinet", "Clarinet", "Klarinette", NebulaRecordingFamily.Winds, 220.0, false, clarinet),
-        create("winds.horn", "Horn", "Horn", NebulaRecordingFamily.Winds, 174.6141, false, horn),
-        create("winds.organ", "Pipe Organ", "Kirchenorgel", NebulaRecordingFamily.Winds, 220.0, true, organ),
+        create("strings.cello", "Cello", "Cello", NebulaRecordingFamily.Strings, 110.0, false, sampledCello),
+        create("strings.violin", "Violin", "Geige", NebulaRecordingFamily.Strings, 440.0, false, sampledViolin),
+        create("strings.ensemble", "String Ensemble", "Streicher", NebulaRecordingFamily.Strings, 220.0, false, sampledEnsemble),
+        create("strings.guitar", "Nylon Guitar", "Konzertgitarre", NebulaRecordingFamily.Strings, 164.8138, true, sampledGuitar),
+        create("strings.harp", "Harp", "Harfe", NebulaRecordingFamily.Strings, 261.6256, true, sampledHarp),
+        create("strings.piano", "Felt Piano", "Filzklavier", NebulaRecordingFamily.Strings, 220.0, true, sampledPiano),
+        create("winds.flute", "Flute", "Flöte", NebulaRecordingFamily.Winds, 440.0, false, sampledFlute),
+        create("winds.bamboo", "Bamboo Flute", "Bambusflöte", NebulaRecordingFamily.Winds, 293.6648, false, sampledBamboo),
+        create("winds.clarinet", "Clarinet", "Klarinette", NebulaRecordingFamily.Winds, 220.0, false, sampledClarinet),
+        create("winds.horn", "Horn", "Horn", NebulaRecordingFamily.Winds, 174.6141, false, sampledHorn),
+        create("winds.organ", "Pipe Organ", "Kirchenorgel", NebulaRecordingFamily.Winds, 220.0, true, sampledOrgan),
         create("glass.harp", "Glass Harp", "Glasharfe", NebulaRecordingFamily.Struck, 440.0, true, glassHarp),
         create("glass.chimes", "Glass Chimes", "Glasspiel", NebulaRecordingFamily.Struck, 880.0, true, chimes),
-        create("glass.musicbox", "Music Box", "Spieluhr", NebulaRecordingFamily.Struck, 523.2511, true, musicBox),
-        create("metal.bell", "Church Bell", "Kirchenglocke", NebulaRecordingFamily.Struck, 220.0, true, churchBell),
+        create("glass.musicbox", "Music Box", "Spieluhr", NebulaRecordingFamily.Struck, 523.2511, true, sampledMusicBox),
+        create("metal.bell", "Church Bell", "Kirchenglocke", NebulaRecordingFamily.Struck, 220.0, true, sampledBell),
         create("metal.bowl", "Singing Bowl", "Klangschale", NebulaRecordingFamily.Struck, 220.0, true, bowl),
         create("metal.gong", "Gong", "Gong", NebulaRecordingFamily.Struck, 0.0, false, gong),
-        create("wood.kalimba", "Kalimba", "Kalimba", NebulaRecordingFamily.Struck, 293.6648, true, kalimba),
-        create("wood.marimba", "Marimba", "Marimba", NebulaRecordingFamily.Struck, 220.0, true, marimba),
+        create("wood.kalimba", "Kalimba", "Kalimba", NebulaRecordingFamily.Struck, 293.6648, true, sampledKalimba),
+        create("wood.marimba", "Marimba", "Marimba", NebulaRecordingFamily.Struck, 220.0, true, sampledMarimba),
         create("nature.rain", "Rain", "Regen", NebulaRecordingFamily.Nature, 0.0, false, rain),
         create("nature.wind", "Wind", "Wind", NebulaRecordingFamily.Nature, 0.0, false, wind),
         create("nature.waves", "Waves", "Meeresbrandung", NebulaRecordingFamily.Nature, 0.0, false, waves),

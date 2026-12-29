@@ -8,7 +8,7 @@ namespace AF.Mixer.Dsp.Instruments.Nebula;
 /// <summary>Woher eine Wolke ihre Körner nimmt.</summary>
 public enum NebulaSourceKind
 {
-    /// <summary>Werksaufnahme, vom Programm berechnet.</summary>
+    /// <summary>Werksaufnahme.</summary>
     Factory,
 
     /// <summary>Eigene Aufnahme, im Klang gespeichert oder aus einer Sample-Bibliothek.</summary>

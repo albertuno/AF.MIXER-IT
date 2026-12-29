@@ -44,6 +44,9 @@ public static class InstrumentFactory
             .ToDictionary(entry => entry.identifier, entry => entry.Data!, StringComparer.Ordinal);
         EmbeddedAudioFiles.Receiver = EmbeddedAudio.Register;
 
+        // Werksaufnahmen echter Instrumente für AF Nebula: AF GMSynth spielt sie aus der mitgelieferten Bank.
+        BankRecorder.BankProvider = GmBankLocator.OpenBuiltInBank;
+
         // Werksklänge des AF Sampler: aus den eigenen Instrumenten gerechnet.
         SamplerFactorySounds.Register();
 
