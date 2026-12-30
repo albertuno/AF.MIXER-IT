@@ -798,7 +798,7 @@ public sealed partial class MainViewModel
             RaiseThemeChanged();
         }
 
-        if (_settings.Language is "de" or "en" && _localizationService.CurrentCulture.TwoLetterISOLanguageName != _settings.Language)
+        if ((_settings.Language is "de" or "en" or "it") && _localizationService.CurrentCulture.TwoLetterISOLanguageName != _settings.Language)
         {
             _localizationService.SetCulture(CultureInfo.GetCultureInfo(_settings.Language));
         }

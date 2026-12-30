@@ -7,7 +7,7 @@
     <RootNamespace>AF.Mixer.App</RootNamespace>
     <AssemblyName>AF.Mixer</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;de;it</SatelliteResourceLanguages>
     <!-- Programm-Icon (Explorer, Taskleiste, Alt+Tab); erzeugt von design/brand/generate_assets.py. -->
     <ApplicationIcon>Assets\AF.Mixer.ico</ApplicationIcon>
     <!--

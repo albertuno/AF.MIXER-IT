@@ -49,7 +49,7 @@ public partial class App : Application
 
         // Startbildschirm, solange geladen wird: in Farbschema, Akzentfarbe und Sprache der Einstellungen. Er läuft in
         // einem eigenen Thread, damit seine Bewegung nicht stockt, während hier geladen wird.
-        if (startupSettings.Language is "de" or "en" && LocalizationService.Instance.CurrentCulture.TwoLetterISOLanguageName != startupSettings.Language)
+        if ((startupSettings.Language is "de" or "en" or "it") && LocalizationService.Instance.CurrentCulture.TwoLetterISOLanguageName != startupSettings.Language)
         {
             LocalizationService.Instance.SetCulture(System.Globalization.CultureInfo.GetCultureInfo(startupSettings.Language));
         }

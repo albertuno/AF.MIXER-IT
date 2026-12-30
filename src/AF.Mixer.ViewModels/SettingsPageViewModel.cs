@@ -478,11 +478,30 @@ public sealed class SettingsPageViewModel : ObservableObject
     /// <summary>Schriftgröße als Text.</summary>
     public string FontScaleText => Settings.FontScalePercent.ToString(CultureInfo.InvariantCulture) + " %";
 
-    /// <summary>Sprache („de“ oder „en“).</summary>
+    /// <summary>Sprache („de“, „en“ oder „it“).</summary>
     public int LanguageIndex
     {
-        get => _localizationService.CurrentCulture.TwoLetterISOLanguageName == "de" ? 0 : 1;
-        set => _main.SetLanguageCommand.Execute(value == 0 ? "de" : "en");
+        get => _localizationService.CurrentCulture.TwoLetterISOLanguageName switch
+        {
+            "de" => 0,
+            "it" => 2,
+            _ => 1
+        };
+        set
+        {
+            if (value is < 0 or > 2 || value == LanguageIndex)
+            {
+                return;
+            }
+
+            string languageCode = value switch
+            {
+                0 => "de",
+                2 => "it",
+                _ => "en"
+            };
+            _main.SetLanguageCommand.Execute(languageCode);
+        }
     }
 
     /// <summary>Bereiche mit Stufe.</summary>
