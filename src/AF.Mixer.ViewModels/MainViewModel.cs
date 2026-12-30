@@ -645,8 +645,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     };
 
     /// <summary>Beschriftung des Sprach-Knopfs (zeigt die nächste Sprache).</summary>
-    public string LanguageToggleLabel => NextToggleLanguageCode.ToUpperInvariant();
-
+    public string LanguageToggleLabel =>  _localizationService.CurrentCulture.TwoLetterISOLanguageName.ToUpperInvariant();
     /// <summary>Statusmeldung (Audiogerät, Fehler, Speichern).</summary>
     public string StatusText
     {
