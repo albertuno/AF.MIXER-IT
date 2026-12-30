@@ -2472,3 +2472,12 @@ Der Editor folgt im nächsten Schritt; bis dahin zeigt das Instrumentfenster die
 - [ ] 242.8 Clip mit 1 Takt, Hi-Hat auf „Länger“ → „4 Takte“: Der Clip wächst auch im Arrangement auf 4 Takte, die anderen Zeilen wiederholen sich.
 - [ ] 242.9 Clip im Arrangement länger und kürzer ziehen und teilen: Kein Schlag geht verloren.
 - [ ] 242.10 Dasselbe in einem Launcher-Clip und in einem Schlagzeug-Platz auf dem Spielplatz. Projekt speichern und neu öffnen: Längen und Ausnahmen sind erhalten.
+
+## 243. Drum-Editor: Schläge verteilen
+
+- [ ] 243.1 Rechtsklick auf den Kopf der Hi-Hat → „Schläge verteilen …“: Die Karte öffnet sich unter der Zeile, die Schläge bleiben sichtbar.
+- [ ] 243.2 „Schläge“ auf 5 ziehen: „5 auf 16“ steht daneben, das Raster folgt sofort. Mit Wiedergabe in Schleife ist der neue Rhythmus nach dem Loslassen zu hören.
+- [ ] 243.3 „Versatz“ ziehen: Das Muster wandert nach rechts und läuft vorne wieder herein.
+- [ ] 243.4 „Auf“ von „1 Takt“ auf „2 Takte“ stellen: „Schläge“ reicht jetzt bis 32, der Griff des Reglers steht richtig.
+- [ ] 243.5 „Muster von vorher“ stellt die alten Schläge mit ihren Lautstärken her. Strg+Z nimmt jeden Zug einzeln zurück und schließt die Karte.
+- [ ] 243.6 Zeile mit eigener Länge „3 Viertel“: Verteilt wird auf 12 Schritte, die blassen Wiederholungen folgen.
