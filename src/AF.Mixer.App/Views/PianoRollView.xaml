@@ -336,6 +336,69 @@
             <StackPanel>
               <TextBlock Text="{loc:Loc Editor_ChordHelper}" Style="{StaticResource Text.Heading}" />
 
+              <!-- Independent chord progression generator. -->
+              <Border Margin="0,12,0,0" Padding="10" CornerRadius="{StaticResource Radius.Lg}"
+                      Background="{DynamicResource Brush.Surface.Raised}"
+                      Visibility="{Binding IsDrumTrack, Converter={StaticResource InverseBooleanToVisibility}}">
+                <StackPanel>
+                  <TextBlock Text="{loc:Loc ChordGenerator_Title}" Style="{StaticResource Text.BodyStrong}" />
+                  <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="72" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{loc:Loc ChordGenerator_Tonic}" Style="{StaticResource Text.Caption}" />
+                    <TextBlock Grid.Column="1" Text="{loc:Loc ChordGenerator_Scale}" Style="{StaticResource Text.Caption}" />
+                  </Grid>
+                  <Grid Margin="0,3,0,8">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="72" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox ItemsSource="{Binding GeneratorRoots}" SelectedIndex="{Binding GeneratorRoot, Mode=TwoWay}"
+                              Margin="0,0,6,0" AutomationProperties.Name="{loc:Loc ChordGenerator_Tonic}" />
+                    <ComboBox Grid.Column="1" SelectedIndex="{Binding GeneratorScaleIndex, Mode=TwoWay}"
+                              AutomationProperties.Name="{loc:Loc ChordGenerator_Scale}">
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_Major}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_NaturalMinor}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_HarmonicMinor}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_MelodicMinor}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_Dorian}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_Phrygian}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_Lydian}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_Mixolydian}" />
+                      <ComboBoxItem Content="{loc:Loc ChordGenerator_Locrian}" />
+                    </ComboBox>
+                  </Grid>
+                  <TextBlock Text="{loc:Loc ChordGenerator_Triads}" Style="{StaticResource Text.Caption}" Margin="0,0,0,4" />
+                  <ItemsControl ItemsSource="{Binding GeneratorChords}" ItemTemplate="{StaticResource ChordChoiceTemplate}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                  </ItemsControl>
+                  <TextBlock Text="{loc:Loc ChordGenerator_Usage}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" />
+                  <TextBlock Text="{loc:Loc ChordGenerator_Bars}" Style="{StaticResource Text.Caption}" Margin="0,8,0,3" />
+                  <ComboBox SelectedIndex="{Binding GeneratorLengthIndex, Mode=TwoWay}" AutomationProperties.Name="{loc:Loc ChordGenerator_Bars}">
+                    <ComboBoxItem Content="4" />
+                    <ComboBoxItem Content="8" />
+                  </ComboBox>
+                  <Button Style="{StaticResource Button.Primary}" Command="{Binding GenerateProgressionCommand}"
+                          Content="{loc:Loc ChordGenerator_Generate}" Margin="0,8,0,0" />
+                  <Border Margin="0,8,0,0" Padding="8" CornerRadius="{StaticResource Radius.Lg}"
+                          Background="{DynamicResource Brush.Surface.Base}"
+                          Visibility="{Binding HasGeneratedProgression, Converter={StaticResource BooleanToVisibility}}">
+                    <TextBlock Text="{Binding GeneratedProgressionText}" TextWrapping="Wrap" Style="{StaticResource Text.BodyStrong}" />
+                  </Border>
+                  <Button Style="{StaticResource Button.Secondary}" Command="{Binding PreviewGeneratedProgressionCommand}"
+                          IsEnabled="{Binding HasGeneratedProgression}" Content="{loc:Loc ChordGenerator_Preview}" Margin="0,6,0,0" />
+                  <StackPanel Visibility="{Binding IsExternalClip, Converter={StaticResource InverseBooleanToVisibility}}">
+                    <Button Style="{StaticResource Button.Secondary}" Command="{Binding InsertGeneratedProgressionCommand}"
+                            IsEnabled="{Binding HasGeneratedProgression}" Content="{loc:Loc ChordGenerator_Insert}" Margin="0,6,0,0" />
+                    <TextBlock Text="{loc:Loc ChordGenerator_InsertHint}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,5,0,0" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
               <!-- Aktueller Akkord mit kleiner Klaviatur -->
               <Border Margin="0,12,0,0" Padding="12" CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface.Raised}" loc:ContextHelp.Key="Help_CurrentChord">
                 <StackPanel>

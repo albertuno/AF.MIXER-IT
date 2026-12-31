@@ -26528,4 +26528,61 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="Edit_DrumSuggestion" xml:space="preserve">
     <value>New drum suggestion</value>
   </data>
+  <data name="ChordGenerator_Title" xml:space="preserve">
+    <value>Chord progression generator</value>
+  </data>
+  <data name="ChordGenerator_Tonic" xml:space="preserve">
+    <value>Tonic</value>
+  </data>
+  <data name="ChordGenerator_Scale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="ChordGenerator_Major" xml:space="preserve">
+    <value>Major</value>
+  </data>
+  <data name="ChordGenerator_NaturalMinor" xml:space="preserve">
+    <value>Natural minor</value>
+  </data>
+  <data name="ChordGenerator_HarmonicMinor" xml:space="preserve">
+    <value>Harmonic minor</value>
+  </data>
+  <data name="ChordGenerator_MelodicMinor" xml:space="preserve">
+    <value>Melodic minor (ascending)</value>
+  </data>
+  <data name="ChordGenerator_Dorian" xml:space="preserve">
+    <value>Dorian</value>
+  </data>
+  <data name="ChordGenerator_Phrygian" xml:space="preserve">
+    <value>Phrygian</value>
+  </data>
+  <data name="ChordGenerator_Lydian" xml:space="preserve">
+    <value>Lydian</value>
+  </data>
+  <data name="ChordGenerator_Mixolydian" xml:space="preserve">
+    <value>Mixolydian</value>
+  </data>
+  <data name="ChordGenerator_Locrian" xml:space="preserve">
+    <value>Locrian</value>
+  </data>
+  <data name="ChordGenerator_Triads" xml:space="preserve">
+    <value>Diatonic triads</value>
+  </data>
+  <data name="ChordGenerator_Usage" xml:space="preserve">
+    <value>Click a chord to insert it; right-click to listen. The project key is unchanged.</value>
+  </data>
+  <data name="ChordGenerator_Bars" xml:space="preserve">
+    <value>Bars</value>
+  </data>
+  <data name="ChordGenerator_Generate" xml:space="preserve">
+    <value>Generate / new variation</value>
+  </data>
+  <data name="ChordGenerator_Preview" xml:space="preserve">
+    <value>Listen to progression</value>
+  </data>
+  <data name="ChordGenerator_Insert" xml:space="preserve">
+    <value>Insert into Piano Roll</value>
+  </data>
+  <data name="ChordGenerator_InsertHint" xml:space="preserve">
+    <value>Adds notes at the chord helper insertion position, extending the clip if needed. Does not erase existing notes. Uses the initial project meter.</value>
+  </data>
 </root>

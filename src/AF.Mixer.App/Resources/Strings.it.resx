@@ -24512,4 +24512,61 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
   <data name="Help_Vector_NewSound" xml:space="preserve">
     <value>Crea un nuovo suono con quattro sorgenti agli angoli della mappa. Ctrl+Z ripristina quello precedente.</value>
   </data>
+  <data name="ChordGenerator_Title" xml:space="preserve">
+    <value>Generatore di accordi</value>
+  </data>
+  <data name="ChordGenerator_Tonic" xml:space="preserve">
+    <value>Tonica</value>
+  </data>
+  <data name="ChordGenerator_Scale" xml:space="preserve">
+    <value>Scala</value>
+  </data>
+  <data name="ChordGenerator_Major" xml:space="preserve">
+    <value>Maggiore</value>
+  </data>
+  <data name="ChordGenerator_NaturalMinor" xml:space="preserve">
+    <value>Minore naturale</value>
+  </data>
+  <data name="ChordGenerator_HarmonicMinor" xml:space="preserve">
+    <value>Minore armonica</value>
+  </data>
+  <data name="ChordGenerator_MelodicMinor" xml:space="preserve">
+    <value>Minore melodica (asc.)</value>
+  </data>
+  <data name="ChordGenerator_Dorian" xml:space="preserve">
+    <value>Dorica</value>
+  </data>
+  <data name="ChordGenerator_Phrygian" xml:space="preserve">
+    <value>Frigia</value>
+  </data>
+  <data name="ChordGenerator_Lydian" xml:space="preserve">
+    <value>Lidia</value>
+  </data>
+  <data name="ChordGenerator_Mixolydian" xml:space="preserve">
+    <value>Misolidia</value>
+  </data>
+  <data name="ChordGenerator_Locrian" xml:space="preserve">
+    <value>Locria</value>
+  </data>
+  <data name="ChordGenerator_Triads" xml:space="preserve">
+    <value>Triadi della scala</value>
+  </data>
+  <data name="ChordGenerator_Usage" xml:space="preserve">
+    <value>Clic per inserire un accordo; clic destro per ascoltare. La tonalità del progetto non cambia.</value>
+  </data>
+  <data name="ChordGenerator_Bars" xml:space="preserve">
+    <value>Battute</value>
+  </data>
+  <data name="ChordGenerator_Generate" xml:space="preserve">
+    <value>Genera / nuova variante</value>
+  </data>
+  <data name="ChordGenerator_Preview" xml:space="preserve">
+    <value>Ascolta progressione</value>
+  </data>
+  <data name="ChordGenerator_Insert" xml:space="preserve">
+    <value>Inserisci nel Piano Roll</value>
+  </data>
+  <data name="ChordGenerator_InsertHint" xml:space="preserve">
+    <value>Aggiunge note dalla posizione di inserimento dell’assistente e allunga la clip se necessario. Non cancella le note esistenti. Usa il metro iniziale del progetto.</value>
+  </data>
 </root>

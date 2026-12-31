@@ -1458,6 +1458,7 @@ public sealed partial class PianoRollViewModel : ObservableObject
         _suggestProgressionCommand?.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(IsLauncherClip));
+        OnPropertyChanged(nameof(IsExternalClip));
         OnPropertyChanged(nameof(LauncherCaption));
         OnPropertyChanged(nameof(ColorResourceKey));
         OnPropertyChanged(nameof(IsDrumTrack));

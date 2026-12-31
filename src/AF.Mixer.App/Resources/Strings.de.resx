@@ -26529,4 +26529,61 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   <data name="Edit_DrumSuggestion" xml:space="preserve">
     <value>Neuer Drum-Vorschlag</value>
   </data>
+  <data name="ChordGenerator_Title" xml:space="preserve">
+    <value>Akkordfolgen-Generator</value>
+  </data>
+  <data name="ChordGenerator_Tonic" xml:space="preserve">
+    <value>Grundton</value>
+  </data>
+  <data name="ChordGenerator_Scale" xml:space="preserve">
+    <value>Tonleiter</value>
+  </data>
+  <data name="ChordGenerator_Major" xml:space="preserve">
+    <value>Dur</value>
+  </data>
+  <data name="ChordGenerator_NaturalMinor" xml:space="preserve">
+    <value>Natürlich Moll</value>
+  </data>
+  <data name="ChordGenerator_HarmonicMinor" xml:space="preserve">
+    <value>Harmonisch Moll</value>
+  </data>
+  <data name="ChordGenerator_MelodicMinor" xml:space="preserve">
+    <value>Melodisch Moll (aufwärts)</value>
+  </data>
+  <data name="ChordGenerator_Dorian" xml:space="preserve">
+    <value>Dorisch</value>
+  </data>
+  <data name="ChordGenerator_Phrygian" xml:space="preserve">
+    <value>Phrygisch</value>
+  </data>
+  <data name="ChordGenerator_Lydian" xml:space="preserve">
+    <value>Lydisch</value>
+  </data>
+  <data name="ChordGenerator_Mixolydian" xml:space="preserve">
+    <value>Mixolydisch</value>
+  </data>
+  <data name="ChordGenerator_Locrian" xml:space="preserve">
+    <value>Lokrisch</value>
+  </data>
+  <data name="ChordGenerator_Triads" xml:space="preserve">
+    <value>Leitereigene Dreiklänge</value>
+  </data>
+  <data name="ChordGenerator_Usage" xml:space="preserve">
+    <value>Klick fügt einen Akkord ein; Rechtsklick hört ihn vor. Die Projekttonart bleibt unverändert.</value>
+  </data>
+  <data name="ChordGenerator_Bars" xml:space="preserve">
+    <value>Takte</value>
+  </data>
+  <data name="ChordGenerator_Generate" xml:space="preserve">
+    <value>Erzeugen / neue Variante</value>
+  </data>
+  <data name="ChordGenerator_Preview" xml:space="preserve">
+    <value>Akkordfolge vorhören</value>
+  </data>
+  <data name="ChordGenerator_Insert" xml:space="preserve">
+    <value>In Piano-Roll einfügen</value>
+  </data>
+  <data name="ChordGenerator_InsertHint" xml:space="preserve">
+    <value>Fügt Noten an der Einfügeposition des Akkord-Helfers ein und verlängert bei Bedarf den Clip. Vorhandene Noten bleiben erhalten. Verwendet die anfängliche Taktart.</value>
+  </data>
 </root>
