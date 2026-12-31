@@ -5,7 +5,7 @@ using AF.Mixer.ViewModels.Services;
 namespace AF.Mixer.App.Services;
 
 /// <summary>
-/// Liefert Texte aus den .resx-Ressourcen (Englisch neutral, Deutsch als Satellit) und
+/// Liefert Texte aus den .resx-Ressourcen (Englisch neutral, Deutsch und Italienisch als Satelliten) und
 /// benachrichtigt alle Bindungen beim Sprachwechsel – ohne Neustart.
 /// </summary>
 public sealed class LocalizationService : ILocalizationService
@@ -18,9 +18,12 @@ public sealed class LocalizationService : ILocalizationService
 
     private LocalizationService()
     {
-        _currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de"
-            ? CultureInfo.GetCultureInfo("de")
-            : CultureInfo.GetCultureInfo("en");
+        _currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName switch
+        {
+            "de" => CultureInfo.GetCultureInfo("de"),
+            "it" => CultureInfo.GetCultureInfo("it"),
+            _ => CultureInfo.GetCultureInfo("en")
+        };
     }
 
     /// <summary>Gemeinsame Instanz, auch für XAML-Bindungen über <see cref="LocExtension"/>.</summary>

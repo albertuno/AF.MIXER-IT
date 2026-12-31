@@ -640,9 +640,16 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public bool IsDarkTheme => _themeService.IsDarkTheme;
 
 
-    /// <summary>Beschriftung des Sprach-Knopfs (zeigt die andere Sprache).</summary>
-    public string LanguageToggleLabel => _localizationService.CurrentCulture.TwoLetterISOLanguageName == "de" ? "EN" : "DE";
+    private string NextToggleLanguageCode => _localizationService.CurrentCulture.TwoLetterISOLanguageName switch
+    {
+        "de" => "en",
+        "en" => "it",
+        "it" => "de",
+        _ => "en"
+    };
 
+    /// <summary>Beschriftung des Sprach-Knopfs (zeigt die nächste Sprache).</summary>
+    public string LanguageToggleLabel =>  _localizationService.CurrentCulture.TwoLetterISOLanguageName.ToUpperInvariant();
     /// <summary>Statusmeldung (Audiogerät, Fehler, Speichern).</summary>
     public string StatusText
     {
@@ -1775,8 +1782,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void ToggleLanguage()
     {
-        bool isGerman = _localizationService.CurrentCulture.TwoLetterISOLanguageName == "de";
-        _localizationService.SetCulture(CultureInfo.GetCultureInfo(isGerman ? "en" : "de"));
+        _localizationService.SetCulture(CultureInfo.GetCultureInfo(NextToggleLanguageCode));
     }
 
     private async Task OpenProjectAsync()

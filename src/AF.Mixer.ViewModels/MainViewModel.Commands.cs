@@ -971,6 +971,7 @@ public sealed partial class MainViewModel
         [
             Choice("Deutsch", new RelayCommand(() => SetLanguageCommand.Execute("de")), () => _localizationService.CurrentCulture.TwoLetterISOLanguageName == "de", "Help_Language"),
             Choice("English", new RelayCommand(() => SetLanguageCommand.Execute("en")), () => _localizationService.CurrentCulture.TwoLetterISOLanguageName == "en", "Help_Language"),
+            Choice("Italiano", new RelayCommand(() => SetLanguageCommand.Execute("it")), () => _localizationService.CurrentCulture.TwoLetterISOLanguageName == "it", "Help_Language"),
             MenuEntryViewModel.Separator(),
             Entry("options.language"),
         ]);
