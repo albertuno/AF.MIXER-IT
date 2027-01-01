@@ -958,6 +958,80 @@ public sealed partial class TrackViewModel : ObservableObject, IDisposable
     /// <summary>Position eines Clips in der Liste; −1, wenn er nicht (mehr) zur Spur gehört.</summary>
     public int IndexOfClip(ClipViewModel clip) => Clips.IndexOf(clip);
 
+    internal bool CanShiftClipOctave(ClipViewModel clip)
+        => Clips.Contains(clip) && ChordFollow.CanFollow(_trackRuntime.Definition)
+            && !clip.IsAudio && !clip.IsRondo && clip.Definition.DrumLanes is null;
+
+    internal void ShiftClipOctave(ClipViewModel clip, int octaves)
+    {
+        if (!CanShiftClipOctave(clip))
+        {
+            return;
+        }
+
+        int index = Clips.IndexOf(clip);
+        MidiClipDefinition before = clip.Definition.Clone();
+        MidiClipDefinition after = before.Clone();
+        TrackDefinition track = _trackRuntime.Definition;
+        ProjectDocument project = _playbackEngine.Project;
+        if (!after.ChordFollowMaterialized && ChordFollow.IsEnabled(track))
+        {
+            ChordFollow.ApplyEditableChords(project, track, after, project.ChordTrack, null);
+        }
+
+        if (!ChordSectionPreview.TryShiftClipOctave(after, octaves))
+        {
+            ReportStatus?.Invoke(_localizationService["SmartChord_ClipOctaveRange"]);
+            return;
+        }
+
+        void Apply(MidiClipDefinition snapshot)
+        {
+            if (index >= Clips.Count)
+            {
+                return;
+            }
+
+            ClipViewModel current = Clips[index];
+            current.Definition.Notes = [.. snapshot.Notes.Select(note => note.Clone())];
+            current.Definition.ChordFollowMaterialized = snapshot.ChordFollowMaterialized;
+            current.RefreshFromDefinition();
+            _playbackEngine.RebuildTrackSequence(_trackRuntime);
+            ClipsReplaced?.Invoke(this, EventArgs.Empty);
+            ClipsEdited?.Invoke(this, EventArgs.Empty);
+        }
+
+        Apply(after);
+        _undoHistory.Record(new DelegateEdit(() => Apply(before), () => Apply(after), "SmartChord_ClipOctave"));
+    }
+
+    /// <summary>Replace only the MIDI notes and follow state; keep the arrangement clip selection and identity.</summary>
+    internal void RestoreChordNotes(IReadOnlyList<MidiClipDefinition> snapshots)
+    {
+        if (snapshots.Count != Clips.Count)
+        {
+            return;
+        }
+
+        for (int index = 0; index < snapshots.Count; index++)
+        {
+            ClipViewModel clip = Clips[index];
+            MidiClipDefinition snapshot = snapshots[index];
+            if (clip.IsAudio)
+            {
+                continue;
+            }
+
+            clip.Definition.Notes = [.. snapshot.Notes.Select(note => note.Clone())];
+            clip.Definition.ChordFollowMaterialized = snapshot.ChordFollowMaterialized;
+            clip.RefreshFromDefinition();
+        }
+
+        _playbackEngine.RebuildTrackSequence(_trackRuntime);
+        ClipsReplaced?.Invoke(this, EventArgs.Empty);
+        ClipsEdited?.Invoke(this, EventArgs.Empty);
+    }
+
     /// <summary>Ersetzt alle Clips (Rückgängig/Wiederholen) und übernimmt sie in die Wiedergabe.</summary>
     internal void RestoreClips(List<MidiClipDefinition> restoredClips)
     {
@@ -1402,6 +1476,9 @@ public sealed class ClipViewModel : ObservableObject
     private IReadOnlyList<float> _waveformRms = [];
     private int _lowestNoteNumber = 60;
     private int _highestNoteNumber = 60;
+    private int _previewLowestNote = 60;
+    private int _previewHighestNote = 60;
+    private bool _previewRangeInitialized;
     private bool _isSelected;
 
     /// <summary>Erzeugt die Anzeige eines Clips.</summary>
@@ -1491,6 +1568,10 @@ public sealed class ClipViewModel : ObservableObject
 
     /// <summary>Höchste Note.</summary>
     public int HighestNoteNumber => _highestNoteNumber;
+
+    /// <summary>Stable MIDI pitch bounds for arrangement previews, with room for octave edits.</summary>
+    public int PreviewLowestNoteNumber => _previewLowestNote;
+    public int PreviewHighestNoteNumber => _previewHighestNote;
 
     /// <summary>True für Audio-Clips (Wellenform statt Noten).</summary>
     public bool IsAudio => Definition.Audio is not null;
@@ -1661,6 +1742,22 @@ public sealed class ClipViewModel : ObservableObject
         _notes = [.. Definition.Notes.Select(note => new NotePreview(note.StartBeat, note.LengthBeats, note.NoteNumber, note.Velocity))];
         _lowestNoteNumber = _notes.Count > 0 ? _notes.Min(note => note.NoteNumber) : 60;
         _highestNoteNumber = _notes.Count > 0 ? _notes.Max(note => note.NoteNumber) : 60;
+        if (_notes.Count > 0)
+        {
+            if (!_previewRangeInitialized)
+            {
+                int center = (_lowestNoteNumber + _highestNoteNumber) / 2;
+                _previewLowestNote = Math.Min(_lowestNoteNumber, Math.Clamp(center - 24, 0, 79));
+                _previewHighestNote = Math.Max(_highestNoteNumber, _previewLowestNote + 48);
+                _previewRangeInitialized = true;
+            }
+            else
+            {
+                _previewLowestNote = Math.Min(_previewLowestNote, _lowestNoteNumber);
+                _previewHighestNote = Math.Max(_previewHighestNote, _highestNoteNumber);
+            }
+        }
+
         OnPropertyChanged(nameof(Notes));
         OnPropertyChanged(nameof(LowestNoteNumber));
         OnPropertyChanged(nameof(HighestNoteNumber));

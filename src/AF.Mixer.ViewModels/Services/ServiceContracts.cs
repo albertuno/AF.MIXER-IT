@@ -324,9 +324,9 @@ public interface IDialogService
     /// <summary>Fragt nach einem kurzen Text (z. B. einem Namen); null bei Abbruch.</summary>
     string? PromptText(string title, string label, string initialText);
 
-    /// <summary>Edits a section; the commit callback must succeed before the editor closes with OK.</summary>
+    /// <summary>Opens a modeless section editor. Commit returns refreshed pages on success; null means failure.</summary>
     bool PromptChordSection(string title, string hint, string invalidMessage, string lockedMessage, string saveFailedMessage,
-        string pageFormat, IReadOnlyList<ChordBarPage> pages, int selectedPage, Func<int, IReadOnlyDictionary<int, string[]>, bool> commit) => false;
+        string pageFormat, IReadOnlyList<ChordBarPage> pages, int selectedPage, Func<int, IReadOnlyDictionary<int, string[]>, IReadOnlyDictionary<Guid, int>, IReadOnlyList<ChordBarPage>?> commit, int tonic = 0, int scaleIndex = 0, ChordSectionAudition? audition = null) => false;
 
     /// <summary>
     /// Fragt nach einem kurzen Text und lässt darunter in Auswahlfeldern je einen Eintrag wählen (z. B. Name, Art und

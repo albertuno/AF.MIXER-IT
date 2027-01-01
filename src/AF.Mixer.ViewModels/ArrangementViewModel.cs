@@ -191,6 +191,8 @@ public sealed partial class ArrangementViewModel : ObservableObject
                 _openClip(clipToOpen);
             }
         });
+        ClipOctaveDownCommand = new RelayCommand(() => ShiftSelectedClip(-1), CanShiftSelectedClip);
+        ClipOctaveUpCommand = new RelayCommand(() => ShiftSelectedClip(1), CanShiftSelectedClip);
         SeekCommand = new RelayCommand<double>(beatPosition => _seekToBeat(Math.Max(0.0, beatPosition)));
         ZoomInCommand = new RelayCommand(() => ZoomAround(_viewportWidthPixels / 2.0, ZoomStepFactor));
         ZoomOutCommand = new RelayCommand(() => ZoomAround(_viewportWidthPixels / 2.0, 1.0 / ZoomStepFactor));
@@ -371,6 +373,22 @@ public sealed partial class ArrangementViewModel : ObservableObject
 
     /// <summary>Öffnet den ausgewählten Clip im Piano-Roll (Eingabe).</summary>
     public IRelayCommand OpenSelectedClipCommand { get; }
+
+    /// <summary>Transpose only the selected MIDI clip by one octave.</summary>
+    public IRelayCommand ClipOctaveDownCommand { get; }
+
+    /// <summary>Transpose only the selected MIDI clip by one octave.</summary>
+    public IRelayCommand ClipOctaveUpCommand { get; }
+
+    private bool CanShiftSelectedClip() => _selectedClip is { } clip && clip.Track.CanShiftClipOctave(clip);
+
+    private void ShiftSelectedClip(int octaves)
+    {
+        if (_selectedClip is { } clip && CanShiftSelectedClip())
+        {
+            clip.Track.ShiftClipOctave(clip, octaves);
+        }
+    }
 
     /// <summary>Ausgewählter Clip.</summary>
     public ClipViewModel? SelectedClip => _selectedClip;
@@ -620,6 +638,8 @@ public sealed partial class ArrangementViewModel : ObservableObject
         }
 
         OnPropertyChanged(nameof(SelectedClip));
+        ClipOctaveDownCommand.NotifyCanExecuteChanged();
+        ClipOctaveUpCommand.NotifyCanExecuteChanged();
     }
 
     /// <summary>Laufendes Ziehen eines Clips über Spuren hinweg (null: keines) – die Spuren zeigen daran, ob sie ihn aufnehmen.</summary>

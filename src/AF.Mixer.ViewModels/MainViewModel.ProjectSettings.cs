@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using AF.Mixer.Model;
 using AF.Mixer.ViewModels.Devices;
 using AF.Mixer.ViewModels.Editing;
@@ -451,6 +451,7 @@ public sealed partial class MainViewModel
         _project.TempoBeatsPerMinute = values.Tempo;
         _project.KeyRootPitchClass = values.KeyRoot;
         _project.KeyIsMinor = values.IsMinor;
+        RefreshChordFollowers();
         if (isTempoChanged)
         {
             TempoTrack.Reload();

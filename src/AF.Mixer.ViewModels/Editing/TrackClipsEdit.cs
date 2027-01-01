@@ -76,6 +76,7 @@ public static class ClipSnapshots
         if (firstClip.Name != secondClip.Name
             || !AreClose(firstClip.StartBeat, secondClip.StartBeat)
             || !AreClose(firstClip.LengthBeats, secondClip.LengthBeats)
+            || firstClip.ChordFollowMaterialized != secondClip.ChordFollowMaterialized
             || firstClip.Notes.Count != secondClip.Notes.Count
             || !AreClose(firstClip.SwingPercent, secondClip.SwingPercent)
             || !AreSameAudio(firstClip.Audio, secondClip.Audio)

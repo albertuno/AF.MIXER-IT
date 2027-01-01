@@ -44,9 +44,16 @@ public static class MidiFileExport
             }
 
             MidiFileTrack midiTrack = CreateInstrumentTrack(track, channel);
-            foreach (MidiClipDefinition clip in track.Clips.Where(clip => !clip.IsAudio))
+            if (ChordFollow.IsEnabled(track) && ChordFollow.HasHarmony(project))
             {
-                AddClipNotes(midiTrack, clip, clip.StartBeat, channel);
+                AddFollowedNotes(midiTrack, ChordFollow.Render(project, track, track.Clips), 0.0, channel);
+            }
+            else
+            {
+                foreach (MidiClipDefinition clip in track.Clips.Where(clip => !clip.IsAudio))
+                {
+                    AddClipNotes(midiTrack, clip, clip.StartBeat, channel);
+                }
             }
 
             file.Tracks.Add(midiTrack);
@@ -66,7 +73,14 @@ public static class MidiFileExport
         file.Tracks.Add(CreateConductorTrack(project, name, clip.StartBeat));
         int channel = track.IsDrumTrack() ? DrumChannel : 0;
         MidiFileTrack midiTrack = CreateInstrumentTrack(track, channel);
-        AddClipNotes(midiTrack, clip, 0.0, channel);
+        if (ChordFollow.IsEnabled(track) && ChordFollow.HasHarmony(project))
+        {
+            AddFollowedNotes(midiTrack, ChordFollow.Render(project, track, [clip]), -clip.StartBeat, channel);
+        }
+        else
+        {
+            AddClipNotes(midiTrack, clip, 0.0, channel);
+        }
         file.Tracks.Add(midiTrack);
         return file;
     }
@@ -245,6 +259,18 @@ public static class MidiFileExport
                 midiTrack.Events.Add(new MidiFileEvent(startTick, MidiFileEventKind.NoteOn, channel, Math.Clamp(note.NoteNumber, 0, 127), velocity));
                 midiTrack.Events.Add(new MidiFileEvent(endTick, MidiFileEventKind.NoteOff, channel, Math.Clamp(note.NoteNumber, 0, 127), 64));
             }
+        }
+    }
+
+    private static void AddFollowedNotes(MidiFileTrack midiTrack, IReadOnlyList<ChordFollowNote> notes, double offset, int channel)
+    {
+        foreach (ChordFollowNote note in notes)
+        {
+            long start = ToTicks(note.StartBeat + offset);
+            long end = Math.Max(start + 1, ToTicks(note.EndBeat + offset));
+            int velocity = Math.Clamp((int)Math.Round(note.Velocity * 127.0), 1, 127);
+            midiTrack.Events.Add(new MidiFileEvent(start, MidiFileEventKind.NoteOn, channel, note.NoteNumber, velocity));
+            midiTrack.Events.Add(new MidiFileEvent(end, MidiFileEventKind.NoteOff, channel, note.NoteNumber, 64));
         }
     }
 

@@ -72,6 +72,39 @@ public sealed class SmartChordTrackTests
     }
 
     [Fact]
+    public void MoveChordToEmptyCellChangesTheStartWithoutDuplicatingIt()
+    {
+        string[] slots = Enumerable.Repeat(string.Empty, 32).ToArray();
+        slots[0] = "C";
+        slots[8] = "Am";
+        ChordBarPage page = new(1, 4, 4, 0, 32, slots);
+        Assert.True(SmartChordTrack.TryMoveChordSlot(page, slots, 8, 12));
+        Assert.Equal(string.Empty, slots[8]);
+        Assert.Equal("Am", slots[12]);
+        Assert.True(SmartChordTrack.TryBuildBar(slots, 0, 4, 4, out var chords));
+        Assert.Equal(new SongChord(0, 1.5, 0, "Major"), chords[0]);
+        Assert.Equal(new SongChord(1.5, 2.5, 9, "Minor"), chords[1]);
+    }
+
+    [Fact]
+    public void MoveChordSwapsOccupiedCellAndProtectsStopAndOutOfSectionCells()
+    {
+        string[] slots = Enumerable.Repeat(string.Empty, 32).ToArray();
+        slots[8] = "C";
+        slots[16] = "Am";
+        slots[24] = "-";
+        ChordBarPage page = new(1, 4, 4, 8, 32, slots);
+        Assert.True(SmartChordTrack.TryMoveChordSlot(page, slots, 8, 16));
+        Assert.Equal("Am", slots[8]);
+        Assert.Equal("C", slots[16]);
+        string[] snapshot = [.. slots];
+        Assert.False(SmartChordTrack.TryMoveChordSlot(page, slots, 8, 0));
+        Assert.False(SmartChordTrack.TryMoveChordSlot(page, slots, 8, 24));
+        Assert.False(SmartChordTrack.TryMoveChordSlot(page with { Slots = null }, slots, 8, 17));
+        Assert.Equal(snapshot, slots);
+    }
+
+    [Fact]
     public void ChordCanBeginLaterWithinAQuarter()
     {
         string[] slots = Enumerable.Repeat(string.Empty, 32).ToArray();
@@ -170,5 +203,239 @@ public sealed class SmartChordTrackTests
         Assert.Equal(project.ChordTrack, restored.ChordTrack);
         Assert.Empty(ProjectSerializer.FromJson("{}").ChordTrack);
         Assert.Empty(ProjectSerializer.FromJson("{\"chordTrack\":null}").ChordTrack);
+    }
+
+    [Fact]
+    public void GenerateInsidePagesWithTwoChordsPerBar()
+    {
+        ChordBarPage[] pages = [.. Enumerable.Range(1, 4).Select(bar => new ChordBarPage(bar, 4, 4, 0, 32, new string[32]))];
+        Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 4, 0, 0, 2, new Random(42), out var edits));
+        Assert.Equal(4, edits.Count);
+        Assert.Equal("C", edits[1][0]);
+        Assert.All(edits.Values, slots =>
+        {
+            Assert.Equal(2, slots.Count(value => value.Length > 0));
+            Assert.NotEmpty(slots[0]);
+        });
+        Assert.False(SmartChordTrack.TryGeneratePages(pages, 1, 4, 0, 0, 1, new Random(42), out _));
+    }
+    [Fact]
+    public void ExpandedChordSymbolsRoundTripAndFitScale()
+    {
+        foreach (ChordQuality quality in Enum.GetValues<ChordQuality>())
+        {
+            for (int root = 0; root < 12; root++)
+            {
+                string symbol = new Chord(root, quality, 0).Name(CultureInfo.InvariantCulture);
+                Assert.True(SmartChordTrack.TryParseSymbol(symbol, 0, 1, out SongChord? chord), symbol);
+                Assert.Equal(root, chord!.RootPitchClass);
+                Assert.Equal(quality.ToString(), chord.QualityKey);
+                ProjectDocument project = new() { ChordTrack = [chord] };
+                Assert.True(ChordFollow.HasHarmony(project));
+            }
+        }
+
+        Assert.Equal(0, ChordProgressionGenerator.OutsideScaleCount(0, ChordQuality.Major9, 0, 0));
+        Assert.Equal(1, ChordProgressionGenerator.OutsideScaleCount(0, ChordQuality.Dominant7, 0, 0));
+        Assert.Equal(2, ChordProgressionGenerator.OutsideScaleCount(0, ChordQuality.Dominant7Flat9, 0, 0));
+    }
+
+    [Fact]
+    public void EveryStyleHonorsScaleAndFirstCellAndExplicitDensity()
+    {
+        ChordBarPage[] pages = [.. Enumerable.Range(1, 8).Select(bar => new ChordBarPage(bar, 4, 4, 0, 32, new string[32]))];
+        foreach (ChordGenerationStyle style in Enum.GetValues<ChordGenerationStyle>())
+        {
+            for (int scale = 0; scale < 9; scale++)
+            {
+                int tonic = (scale * 5 + (int)style) % 12;
+                Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 4, tonic, scale, 4,
+                    new Random(scale), out var edits, style));
+                Assert.Equal(4, edits.Count);
+                foreach (string[] slots in edits.Values)
+                {
+                    Assert.NotEmpty(slots[0]);
+                    Assert.Equal(4, slots.Count(value => value.Length > 0));
+                    foreach (string symbol in slots.Where(value => value.Length > 0))
+                    {
+                        Assert.True(SmartChordTrack.TryParseSymbol(symbol, 0, 1, out SongChord? chord));
+                        Assert.Equal(0, ChordProgressionGenerator.OutsideScaleCount(chord!.RootPitchClass,
+                            Enum.Parse<ChordQuality>(chord.QualityKey), tonic, scale));
+                    }
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void StylesHaveDifferentHarmonicRhythmsAndChordColors()
+    {
+        ChordBarPage[] pages = [.. Enumerable.Range(1, 8).Select(bar => new ChordBarPage(bar, 4, 4, 0, 32, new string[32]))];
+        (int Starts, int Rich, int Offbeat, int Holds) Sample(ChordGenerationStyle style, int density)
+        {
+            int starts = 0;
+            int rich = 0;
+            int offbeat = 0;
+            int holds = 0;
+            for (int seed = 0; seed < 100; seed++)
+            {
+                Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 8, 0, 0, density, new Random(seed), out var edits, style));
+                int previousRoot = -1;
+                foreach (string[] slots in edits.Values)
+                {
+                    for (int slot = 0; slot < slots.Length; slot++)
+                    {
+                        if (slots[slot].Length == 0)
+                        {
+                            continue;
+                        }
+
+                        Assert.True(SmartChordTrack.TryParseSymbol(slots[slot], 0, 1, out SongChord? chord));
+                        starts++;
+                        if (slot != 0 && slot % 8 == 4)
+                        {
+                            offbeat++;
+                        }
+
+                        if (slot == 0 && chord!.RootPitchClass == previousRoot)
+                        {
+                            holds++;
+                        }
+
+                        previousRoot = chord!.RootPitchClass;
+                        if (Enum.Parse<ChordQuality>(chord.QualityKey) is not
+                            (ChordQuality.Major or ChordQuality.Minor or ChordQuality.Diminished or ChordQuality.Augmented))
+                        {
+                            rich++;
+                        }
+                    }
+                }
+            }
+
+            return (starts, rich, offbeat, holds);
+        }
+
+        var techno = Sample(ChordGenerationStyle.Techno, 0);
+        var jazz = Sample(ChordGenerationStyle.Jazz, 0);
+        var rock = Sample(ChordGenerationStyle.Rock, 3);
+        var house = Sample(ChordGenerationStyle.House, 3);
+        Assert.True(jazz.Starts > 2 * techno.Starts);
+        Assert.True(techno.Holds > jazz.Holds);
+        Assert.True(house.Offbeat > rock.Offbeat);
+        Assert.True(jazz.Rich * rock.Starts > rock.Rich * jazz.Starts);
+        Assert.True(house.Rich > rock.Rich);
+    }
+
+    [Fact]
+    public void MusicalGenerationFavorsQuarterAndEighthBeatsAndCadences()
+    {
+        ChordBarPage[] pages = [.. Enumerable.Range(1, 8).Select(bar => new ChordBarPage(bar, 4, 4, 0, 32, new string[32]))];
+        int strong = 0;
+        int eighth = 0;
+        int other = 0;
+        int typical = 0;
+        for (int seed = 0; seed < 100; seed++)
+        {
+            Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 8, 0, 0, 0, new Random(seed), out var edits));
+            foreach (string[] slots in edits.Values)
+            {
+                Assert.NotEmpty(slots[0]);
+                int count = 0;
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    if (slots[i].Length == 0)
+                    {
+                        continue;
+                    }
+
+                    count++;
+                    if (i % 8 == 0)
+                    {
+                        strong++;
+                    }
+                    else if (i % 8 == 4)
+                    {
+                        eighth++;
+                    }
+                    else
+                    {
+                        other++;
+                    }
+
+                    Assert.True(SmartChordTrack.TryParseSymbol(slots[i], 0, 1, out SongChord? chord));
+                    Assert.Equal(0, ChordProgressionGenerator.OutsideScaleCount(chord!.RootPitchClass,
+                        Enum.Parse<ChordQuality>(chord.QualityKey), 0, 0));
+                }
+
+                if (count is >= 2 and <= 4)
+                {
+                    typical++;
+                }
+            }
+
+            for (int bar = 4; bar <= 8; bar += 4)
+            {
+                string last = edits[bar].Last(value => value.Length > 0);
+                Assert.True(last is "C" or "F" or "G");
+            }
+        }
+
+        Assert.True(strong > 2 * (eighth + other));
+        Assert.True(eighth > other);
+        Assert.True(other > 0);
+        Assert.True(typical > 560);
+    }
+
+    [Fact]
+    public void MusicalGenerationStaysInsidePartialMeasuresAndHonorsExplicitDensity()
+    {
+        ChordBarPage[] pages = [new ChordBarPage(1, 4, 4, 5, 13, new string[32])];
+        Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 1, 0, 0, 8, new Random(2), out var edits));
+        Assert.All(edits[1].Take(5), value => Assert.Empty(value));
+        Assert.All(edits[1].Skip(5).Take(8), value => Assert.NotEmpty(value));
+        Assert.All(edits[1].Skip(13), value => Assert.Empty(value));
+    }
+
+    [Fact]
+    public void GenerationUsesVariablePositionsAndLeavesOtherMeasuresUntouched()
+    {
+        ChordBarPage[] pages = [.. Enumerable.Range(1, 8).Select(bar => new ChordBarPage(bar, 4, 4, 0, 32, new string[32]))];
+        Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 4, 0, 0, 4, new Random(7), out var edits));
+        Assert.Equal(new[] { 1, 2, 3, 4 }, edits.Keys);
+        Assert.All(edits.Values, slots =>
+        {
+            Assert.NotEmpty(slots[0]);
+            Assert.Equal(4, slots.Count(value => value.Length > 0));
+        });
+        Assert.True(SmartChordTrack.TryGeneratePages(pages, 0, 8, 0, 0, 0, new Random(8), out var random));
+        Assert.Equal(8, random.Count);
+        Assert.All(random.Values, slots => Assert.InRange(slots.Count(value => value.Length > 0), 1, 8));
+        Assert.True(random.Values.Select(slots => slots.Count(value => value.Length > 0)).Distinct().Count() > 1);
+    }
+
+    [Fact]
+    public void FourAndEightRowsGenerateOneAndTwoMeasures_NotFourAndEightRepeats()
+    {
+        ChordBarPage[] pages = [.. Enumerable.Range(1, 8).Select(bar =>
+            new ChordBarPage(bar, 4, 4, 0, 32, Enumerable.Repeat(string.Empty, 32).ToArray()))];
+        Assert.True(SmartChordTrack.TryGenerateRows(pages, 4, 0, 0, 4, new Random(11), out var four));
+        Assert.Equal(new[] { 1 }, four.Keys);
+        Assert.Equal(4, four[1].Count(value => !string.IsNullOrEmpty(value)));
+        Assert.True(SmartChordTrack.TryGenerateRows(pages, 8, 0, 0, 4, new Random(11), out var eight));
+        Assert.Equal(new[] { 1, 2 }, eight.Keys);
+    }
+
+    [Fact]
+    public void Rows_CutInsideMeasureAndPreserveFollowingHarmony()
+    {
+        string[] old = Enumerable.Repeat(string.Empty, 48).ToArray();
+        old[0] = "G";
+        old[40] = "Am";
+        ChordBarPage[] pages = [new(1, 6, 8, 0, 48, old)];
+        Assert.True(SmartChordTrack.TryGenerateRows(pages, 4, 0, 0, 2, new Random(12), out var edits));
+        Assert.Equal("G", edits[1][32]);
+        Assert.Equal("Am", edits[1][40]);
+        Assert.Equal(2, edits[1].Take(32).Count(value => !string.IsNullOrEmpty(value)));
+        Assert.False(SmartChordTrack.TryGenerateRows(pages, 8, 0, 0, 0, new Random(12), out _));
     }
 }

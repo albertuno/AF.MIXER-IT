@@ -15,38 +15,57 @@ public sealed class NoteEventSequence
     private UInt128 _soundingNotes;
 
     /// <summary>Baut die Ereignisliste aus den Clips einer Spur.</summary>
-    public NoteEventSequence(IEnumerable<MidiClipDefinition> clips)
+    public NoteEventSequence(IEnumerable<MidiClipDefinition> clips, ProjectDocument? project = null, TrackDefinition? track = null)
     {
         List<TimedNoteEvent> collectedEvents = [];
-        foreach (MidiClipDefinition clip in clips)
+        if (project is not null && track is not null && ChordFollow.IsEnabled(track) && ChordFollow.HasHarmony(project))
         {
-            double clipEndBeat = clip.StartBeat + clip.LengthBeats;
-            foreach (NoteDefinition note in clip.Notes)
+            foreach (ChordFollowNote note in ChordFollow.Render(project, track, clips))
             {
-                double noteStartBeat = clip.StartBeat + NoteTiming.PlayedStartBeat(clip, note);
-                if (clip.StartBeat + note.StartBeat >= clipEndBeat || !NoteTiming.Sounds(clip, note, clip.StartBeat + note.StartBeat))
-                {
-                    continue;
-                }
-
-                double noteEndBeat = Math.Min(noteStartBeat + note.LengthBeats, clipEndBeat);
                 float velocity = (float)Math.Clamp(note.Velocity, 0.0, 1.0);
                 float pan = (float)Math.Clamp(double.IsFinite(note.Pan) ? note.Pan : 0.0, -1.0, 1.0);
-                int repeatCount = NoteTiming.RepeatCount(note);
-                double repeatLength = (noteEndBeat - noteStartBeat) / repeatCount;
-                for (int repeatIndex = 0; repeatIndex < repeatCount; repeatIndex++)
+                if (note.Locks is { IsEmpty: false } locks)
                 {
-                    double repeatStart = noteStartBeat + (repeatIndex * repeatLength);
-                    double repeatEnd = repeatIndex == repeatCount - 1 ? noteEndBeat : repeatStart + (repeatLength * 0.9);
-                    if (note.Locks is { IsEmpty: false } locks)
+                    AddLocks(collectedEvents, note.StartBeat, note.NoteNumber, locks);
+                }
+
+                collectedEvents.Add(new TimedNoteEvent(note.StartBeat, MidiEventType.NoteOn, note.NoteNumber, velocity, pan));
+                collectedEvents.Add(new TimedNoteEvent(note.EndBeat, MidiEventType.NoteOff, note.NoteNumber, 0f, 0f));
+            }
+        }
+        else
+        {
+            foreach (MidiClipDefinition clip in clips)
+            {
+                double clipEndBeat = clip.StartBeat + clip.LengthBeats;
+                foreach (NoteDefinition note in clip.Notes)
+                {
+                    double noteStartBeat = clip.StartBeat + NoteTiming.PlayedStartBeat(clip, note);
+                    if (clip.StartBeat + note.StartBeat >= clipEndBeat || !NoteTiming.Sounds(clip, note, clip.StartBeat + note.StartBeat))
                     {
-                        AddLocks(collectedEvents, repeatStart, note.NoteNumber, locks);
+                        continue;
                     }
 
-                    collectedEvents.Add(new TimedNoteEvent(repeatStart, MidiEventType.NoteOn, note.NoteNumber, velocity, pan));
-                    collectedEvents.Add(new TimedNoteEvent(repeatEnd, MidiEventType.NoteOff, note.NoteNumber, 0f, 0f));
+                    double noteEndBeat = Math.Min(noteStartBeat + note.LengthBeats, clipEndBeat);
+                    float velocity = (float)Math.Clamp(note.Velocity, 0.0, 1.0);
+                    float pan = (float)Math.Clamp(double.IsFinite(note.Pan) ? note.Pan : 0.0, -1.0, 1.0);
+                    int repeatCount = NoteTiming.RepeatCount(note);
+                    double repeatLength = (noteEndBeat - noteStartBeat) / repeatCount;
+                    for (int repeatIndex = 0; repeatIndex < repeatCount; repeatIndex++)
+                    {
+                        double repeatStart = noteStartBeat + (repeatIndex * repeatLength);
+                        double repeatEnd = repeatIndex == repeatCount - 1 ? noteEndBeat : repeatStart + (repeatLength * 0.9);
+                        if (note.Locks is { IsEmpty: false } locks)
+                        {
+                            AddLocks(collectedEvents, repeatStart, note.NoteNumber, locks);
+                        }
+
+                        collectedEvents.Add(new TimedNoteEvent(repeatStart, MidiEventType.NoteOn, note.NoteNumber, velocity, pan));
+                        collectedEvents.Add(new TimedNoteEvent(repeatEnd, MidiEventType.NoteOff, note.NoteNumber, 0f, 0f));
+                    }
                 }
             }
+
         }
 
         // Gleichzeitige Ereignisse: zuerst Loslassen, dann Parameter-Locks, dann Anschlagen – so bleibt keine Note

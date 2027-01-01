@@ -74,7 +74,8 @@ public static class ContextHelp
 
     /// <summary>Kein Tooltip für dieses Element und seinen Inhalt (z. B. große Zeichenflächen mit eigener Anzeige).</summary>
     public static readonly DependencyProperty IsSuppressedProperty = DependencyProperty.RegisterAttached(
-        "IsSuppressed", typeof(bool), typeof(ContextHelp), new PropertyMetadata(false));
+        "IsSuppressed", typeof(bool), typeof(ContextHelp),
+        new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits));
 
     // Höhe, ab der ein Element als „groß“ gilt und der Tooltip an der Maus statt darunter erscheint.
     private const double LargeElementHeight = 72.0;

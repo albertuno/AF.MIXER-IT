@@ -17,14 +17,14 @@ public sealed class TrackRuntime
     private NoteEventSequence? _pendingEventSequence;
     private NoteEventSequence? _ringingSequence;
 
-    internal TrackRuntime(int trackIndex, TrackDefinition definition, InstrumentNode instrumentNode, ChannelStripNode channelStrip, IReadOnlyList<SendNode> sends)
+    internal TrackRuntime(int trackIndex, TrackDefinition definition, InstrumentNode instrumentNode, ChannelStripNode channelStrip, IReadOnlyList<SendNode> sends, ProjectDocument projectDocument)
     {
         Sends = sends;
         TrackIndex = trackIndex;
         Definition = definition;
         InstrumentNode = instrumentNode;
         ChannelStrip = channelStrip;
-        _eventSequence = new NoteEventSequence(definition.Clips);
+        _eventSequence = new NoteEventSequence(definition.Clips, projectDocument, definition);
     }
 
     /// <summary>Position der Spur im Projekt.</summary>
@@ -240,6 +240,7 @@ public sealed partial class PlaybackEngine : IDisposable
     private double _loopStartBeat;
     private double _loopEndBeat;
     private double _songEndBeat;
+    private double _playUntilBeat = -1;
     private volatile bool _stopsAtSongEnd = true;
     private long _renderCallStartSample;
     private long _renderCallStartTimestamp;
@@ -324,7 +325,7 @@ public sealed partial class PlaybackEngine : IDisposable
                 sends.Add(sendNode);
             }
 
-            _tracks.Add(new TrackRuntime(_tracks.Count, trackDefinition, instrumentNode, channelStrip, sends)
+            _tracks.Add(new TrackRuntime(_tracks.Count, trackDefinition, instrumentNode, channelStrip, sends, projectDocument)
             {
                 InstrumentLoadProblem = creationResult.LoadProblem,
                 OutputDelay = trackDelay,
@@ -633,7 +634,7 @@ public sealed partial class PlaybackEngine : IDisposable
     /// </param>
     public void RebuildTrackSequence(TrackRuntime track, bool letsNotesRing = false)
     {
-        track.SchedulePendingSequence(new NoteEventSequence(track.Definition.Clips) { LetsPreviousNotesRing = letsNotesRing });
+        track.SchedulePendingSequence(new NoteEventSequence(track.Definition.Clips, Project, track.Definition) { LetsPreviousNotesRing = letsNotesRing });
         RefreshRondoMotion(track);
         RefreshSongEnd();
         refreshNoteAudition(track);
@@ -839,8 +840,12 @@ public sealed partial class PlaybackEngine : IDisposable
     public long LastRenderTimestamp => Interlocked.Read(ref _renderCallStartTimestamp);
 
     /// <summary>Startet die Wiedergabe ab der aktuellen Position.</summary>
-    public void Play()
+    public void Play() => PlayUntil(-1);
+
+    /// <summary>Play the arrangement once, optionally stopping at an absolute beat without rewinding.</summary>
+    public void PlayUntil(double endBeat)
     {
+        SetPlaybackEnd(endBeat);
         // Einen bereits angeforderten Sprung nicht überschreiben; sonst ab der aktuellen Position starten.
         Interlocked.CompareExchange(ref _pendingSeekSample, PositionSamples, NoPendingSeek);
         _isPlaying = true;
@@ -849,6 +854,7 @@ public sealed partial class PlaybackEngine : IDisposable
     /// <summary>Hält an; klingende Töne werden losgelassen (ihre Ausklingphase bleibt hörbar).</summary>
     public void Stop()
     {
+        SetPlaybackEnd(-1);
         Interlocked.Exchange(ref _countInRemaining, 0);
         _isPlaying = false;
         _stopRequested = true;
@@ -891,12 +897,20 @@ public sealed partial class PlaybackEngine : IDisposable
     /// <summary>Springt an eine Position in Schlägen.</summary>
     public void SeekToBeat(double beatPosition) => RequestSeek(BeatToSample(Math.Max(0.0, beatPosition)));
 
+    /// <summary>Set or clear the one-shot transport end. Negative values disable it.</summary>
+    public void SetPlaybackEnd(double endBeat)
+        => Volatile.Write(ref _playUntilBeat, double.IsFinite(endBeat) && endBeat >= 0 ? endBeat : -1);
+
     /// <summary>Schaltet eine Wiedergabeschleife ein (Ende größer als Anfang) oder aus.</summary>
     public void SetLoop(bool isEnabled, double startBeat = 0.0, double endBeat = 0.0)
     {
         _loopStartBeat = Math.Max(0.0, startBeat);
         _loopEndBeat = Math.Max(_loopStartBeat, endBeat);
         _isLooping = isEnabled && _loopEndBeat > _loopStartBeat;
+        if (_isLooping)
+        {
+            SetPlaybackEnd(-1);
+        }
     }
 
     /// <summary>
@@ -1003,6 +1017,25 @@ public sealed partial class PlaybackEngine : IDisposable
                 isPlaying = false;
             }
 
+            double oneShotBeat = Volatile.Read(ref _playUntilBeat);
+            long oneShotSample = oneShotBeat >= 0 && !_isLooping ? tempoMap.BeatToSample(oneShotBeat, _sampleRate) : -1;
+            if (isPlaying && oneShotSample >= 0)
+            {
+                long remaining = oneShotSample - blockStartSample;
+                if (remaining <= 0)
+                {
+                    _isPlaying = false;
+                    isPlaying = false;
+                    SetPlaybackEnd(-1);
+                    ReleaseAllNotes();
+                    StopAllLaunchersNow();
+                }
+                else
+                {
+                    blockFrameCount = (int)Math.Min(blockFrameCount, remaining);
+                }
+            }
+
             if (isPlaying && _isLooping)
             {
                 long loopEndSample = tempoMap.BeatToSample(_loopEndBeat, _sampleRate);
@@ -1076,7 +1109,17 @@ public sealed partial class PlaybackEngine : IDisposable
                     ReanchorLaunchers(loopEndPosition, nextPosition);
                 }
 
-                else if (!_isLooping && _stopsAtSongEnd && !IsAnyLauncherActive && HasCrossedSongEnd(blockStartSample, nextPosition))
+                else if (!_isLooping && oneShotSample >= 0 && nextPosition >= oneShotSample
+                    && Volatile.Read(ref _playUntilBeat) == oneShotBeat)
+                {
+                    _isPlaying = false;
+                    SetPlaybackEnd(-1);
+                    ReleaseAllNotes();
+                    StopAllLaunchersNow();
+                    nextPosition = oneShotSample;
+                    SeekSequences(nextPosition);
+                }
+                else if (!_isLooping && oneShotSample < 0 && _stopsAtSongEnd && !IsAnyLauncherActive && HasCrossedSongEnd(blockStartSample, nextPosition))
                 {
                     // Song zu Ende: anhalten und für das nächste Abspielen an den Anfang springen.
                     _isPlaying = false;

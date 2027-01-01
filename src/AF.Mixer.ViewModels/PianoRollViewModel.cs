@@ -707,6 +707,12 @@ public sealed partial class PianoRollViewModel : ObservableObject
         _track = track;
         _clip = clip;
         _clipIndex = track.IndexOfClip(clip);
+        if (!clip.Definition.ChordFollowMaterialized && ChordFollow.IsEnabled(track.Runtime.Definition))
+        {
+            // New clips recorded or imported after project load are made editable on first opening.
+            track.EditClip(clip, definition => ChordFollow.ApplyEditableChords(project, track.Runtime.Definition, definition, project.ChordTrack, null),
+                "ChordFollow_ApplyEditable");
+        }
         _keyRootPitchClass = project.KeyRootPitchClass;
         _keyIsMinor = project.KeyIsMinor;
         _beatsPerBar = MeterMap.FromProject(project).StartBeatsPerBar;

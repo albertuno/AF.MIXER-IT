@@ -221,6 +221,7 @@
         <TextBlock Text="{Binding SongTracksText}" Style="{StaticResource Text.Small}" Foreground="{DynamicResource Brush.Text.Secondary}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0" />
         <TextBlock Text="{Binding SongFactsText}" Style="{StaticResource Text.Small}" Foreground="{DynamicResource Brush.Text.Secondary}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0" />
       </StackPanel>
+      <StackPanel VerticalAlignment="Center">
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <Button Style="{StaticResource Button.Secondary}" Content="−" Width="30" Padding="0" Command="{Binding ZoomOutCommand}"
                 loc:ContextHelp.Title="{loc:Loc Arrangement_ZoomOut}" AutomationProperties.Name="{loc:Loc Arrangement_ZoomOut}" loc:ContextHelp.Key="Help_Zoom" />
@@ -243,6 +244,22 @@
         <ToggleButton Style="{StaticResource ToggleButton.Small}" Width="Auto" Height="30" Padding="10,0" Margin="8,0,0,0"
                       Content="{loc:Loc Arrangement_Follow}" IsChecked="{Binding FollowPlayhead}" loc:ContextHelp.Key="Help_Follow"
                       Visibility="{Binding DataContext.Complexity.Arrangement.IsAtLeastStandard, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BooleanToVisibility}}" />
+      </StackPanel>
+      <!-- Direct access to the existing, persisted global tooltip setting. -->
+      <ToggleButton Width="Auto" Height="22" Padding="8,0" HorizontalAlignment="Left"
+                    IsChecked="{Binding DataContext.SettingsPage.ShowToolTips, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
+                    AutomationProperties.Name="{loc:Loc Settings_ShowToolTips}" loc:ContextHelp.IsSuppressed="True">
+        <ToggleButton.Style>
+          <Style TargetType="ToggleButton" BasedOn="{StaticResource ToggleButton.Small}">
+            <Setter Property="Content" Value="{loc:Loc SmartChord_ShowHelp}" />
+            <Style.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Content" Value="{loc:Loc Arrangement_HideHelp}" />
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </ToggleButton.Style>
+      </ToggleButton>
       </StackPanel>
       </DockPanel>
     </Border>
@@ -355,9 +372,20 @@
       <DockPanel VerticalAlignment="Center">
         <Button DockPanel.Dock="Right" Style="{StaticResource Button.MenuText}" Content="⋯" Padding="8,4"
                 Click="ChordActions_Click" ToolTip="{loc:Loc SmartChord_Actions}" AutomationProperties.Name="{loc:Loc SmartChord_Actions}" />
-        <StackPanel>
-          <TextBlock Text="{loc:Loc SmartChord_Title}" Style="{StaticResource Text.Small}" FontWeight="SemiBold" />
-          <TextBlock Text="{Binding ActiveChordText}" Style="{StaticResource Text.Caption}" />
+        <StackPanel DockPanel.Dock="Right" Margin="4,0,2,0" VerticalAlignment="Center">
+          <TextBlock Text="{loc:Loc SmartChord_ClipOctave}" Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Style="{StaticResource Button.Secondary}" Width="25" Height="22" MinHeight="0" Padding="0"
+                    Content="−" Command="{Binding ClipOctaveDownCommand}"
+                    ToolTip="{loc:Loc SmartChord_ClipOctaveDown}" AutomationProperties.Name="{loc:Loc SmartChord_ClipOctaveDown}" />
+            <Button Style="{StaticResource Button.Secondary}" Width="25" Height="22" MinHeight="0" Padding="0" Margin="3,0,0,0"
+                    Content="+" Command="{Binding ClipOctaveUpCommand}"
+                    ToolTip="{loc:Loc SmartChord_ClipOctaveUp}" AutomationProperties.Name="{loc:Loc SmartChord_ClipOctaveUp}" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{loc:Loc SmartChord_Title}" Style="{StaticResource Text.Small}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{Binding ActiveChordText}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" />
         </StackPanel>
       </DockPanel>
     </Border>

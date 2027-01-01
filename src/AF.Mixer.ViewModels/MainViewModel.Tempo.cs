@@ -30,6 +30,7 @@ public sealed partial class MainViewModel
             _playbackEngine.RefreshSongEnd();
         }
 
+        RefreshChordFollowers();
         Arrangement.SetMeter(TempoTrack.MeterMap, TempoTrack.MeterMap.StartBeatsPerBar);
         _automationView?.NotifyMeterChanged();
         PianoRoll.RefreshProjectKey(_project);

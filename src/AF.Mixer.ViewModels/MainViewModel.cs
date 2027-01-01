@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using AF.Mixer.Dsp;
 using AF.Mixer.Dsp.Instruments.Fm;
 using AF.Mixer.Dsp.Sampling;
@@ -834,6 +834,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         CloseAraSessions();
 
         InstrumentCatalog.MigrateLegacyInstrumentData(projectDocument);
+        MaterializeProjectChordFollowers(projectDocument);
         _project = projectDocument;
         _projectFilePath = projectFilePath;
         AdoptMovedWorkingDirectory(projectDocument, projectFilePath);

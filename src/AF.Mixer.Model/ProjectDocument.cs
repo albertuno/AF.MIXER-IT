@@ -1,4 +1,4 @@
-﻿namespace AF.Mixer.Model;
+namespace AF.Mixer.Model;
 
 /// <summary>
 /// Ein AF.MIXER-Projekt: Tempo, Taktart, Tonart, Song-Abschnitte und Spuren.
@@ -368,6 +368,10 @@ public sealed class TrackDefinition
     /// <summary>Vom Begleitmusiker erzeugt: Rolle („drums“, „bass“, „keys“, „pad“); leer = eigene Spur.</summary>
     public string AccompanistPart { get; set; } = string.Empty;
 
+    /// <summary>Saved harmony role. The default (legacy Off) now selects an automatic role.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public ChordFollowMode ChordFollowMode { get; set; }
+
     /// <summary>Spurfarbe als Token-Name des Design-Systems.</summary>
     public string ColorToken { get; set; } = "track-blue";
 
@@ -552,6 +556,10 @@ public sealed class MidiClipDefinition
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsAudio => Audio is not null;
 
+    /// <summary>MIDI notes already reflect the global chord track; do not transpose again at playback.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ChordFollowMaterialized { get; set; }
+
     /// <summary>Tiefe Kopie (für Rückgängig und Duplizieren).</summary>
     public MidiClipDefinition Clone() => new()
     {
@@ -565,6 +573,7 @@ public sealed class MidiClipDefinition
         DrumRows = DrumRows,
         SwingPercent = SwingPercent,
         SoloNoteNumbers = [.. SoloNoteNumbers],
+        ChordFollowMaterialized = ChordFollowMaterialized,
     };
 }
 

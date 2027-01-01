@@ -1159,8 +1159,10 @@ public sealed partial class TrackLaneView : TimelineElementBase
             return;
         }
 
-        int lowestNote = clip.LowestNoteNumber - 1;
-        int noteRange = Math.Max(4, clip.HighestNoteNumber + 1 - lowestNote);
+        bool stablePitch = clip.Definition.DrumLanes is null && AF.Mixer.Model.ChordFollow.CanFollow(clip.Track.Runtime.Definition);
+        int lowestNote = (stablePitch ? clip.PreviewLowestNoteNumber : clip.LowestNoteNumber) - 1;
+        int highestNote = (stablePitch ? clip.PreviewHighestNoteNumber : clip.HighestNoteNumber) + 1;
+        int noteRange = Math.Max(4, highestNote - lowestNote);
         double noteRowHeight = noteAreaHeight / noteRange;
         double noteBarHeight = Math.Clamp(noteRowHeight, 2.0, 6.0);
         (double firstVisibleBeat, double lastVisibleBeat) = VisibleBeatRange();
@@ -1180,7 +1182,7 @@ public sealed partial class TrackLaneView : TimelineElementBase
 
             double noteLeft = BeatToPixel(noteStartBeat);
             double noteWidth = Math.Max(2.0, (note.LengthBeats * PixelsPerBeat) - 1.0);
-            double noteTop = noteAreaTop + ((clip.HighestNoteNumber + 1 - note.NoteNumber) * noteRowHeight) - (noteBarHeight / 2);
+            double noteTop = noteAreaTop + ((highestNote - note.NoteNumber) * noteRowHeight) - (noteBarHeight / 2);
             int velocityStep = (int)Math.Round(Math.Clamp(note.Velocity, 0.0, 1.0) * (VelocitySteps - 1));
             drawingContext.DrawRoundedRectangle(velocityBrushes[velocityStep], null, new Rect(noteLeft, noteTop, noteWidth, noteBarHeight), 1, 1);
         }

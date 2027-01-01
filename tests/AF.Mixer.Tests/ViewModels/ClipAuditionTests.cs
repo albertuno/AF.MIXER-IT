@@ -73,6 +73,25 @@ public sealed class ClipAuditionTests
     }
 
     [Fact]
+    public async Task DetachedPreviewOctaveDoesNotRestartOrModifyOriginalClip()
+    {
+        (MainViewModel main, PlaybackEngine engine) = create();
+        using MainViewModel disposable = main;
+        ClipViewModel clip = openNotes(main);
+        await engine.StartClipAuditionAsync(clip.Track.Runtime, clip.Definition, isDetached: true);
+        render(engine, 0.5, main);
+        double position = engine.ClipAuditionBeat;
+        Assert.True(engine.TryShiftDetachedAudition(clip.Track.Runtime, 12));
+        render(engine, 0.25, main);
+        Assert.True(engine.ClipAuditionBeat > position);
+        Assert.Equal(60, clip.Definition.Notes[0].NoteNumber);
+        Assert.True(engine.TryShiftDetachedAudition(clip.Track.Runtime, -12));
+        engine.StopClipAudition();
+        Assert.False(engine.TryShiftDetachedAudition(clip.Track.Runtime, 12));
+        render(engine, 0.1, main);
+    }
+
+    [Fact]
     public async Task WithoutLoop_StopsAtTheEnd()
     {
         (MainViewModel main, PlaybackEngine engine) = create();

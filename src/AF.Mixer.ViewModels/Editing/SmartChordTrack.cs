@@ -59,6 +59,39 @@ public static class SmartChordTrack
             "m7" or "min7" => ChordQuality.Minor7,
             "m7b5" or "ø7" or "ø" => ChordQuality.HalfDiminished7,
             "5" => ChordQuality.Power,
+            "dim7" or "°7" => ChordQuality.Diminished7,
+            "mMaj7" => ChordQuality.MinorMajor7,
+            "6" => ChordQuality.Major6,
+            "m6" => ChordQuality.Minor6,
+            "add9" => ChordQuality.Add9,
+            "madd9" => ChordQuality.MinorAdd9,
+            "add11" => ChordQuality.Add11,
+            "madd11" => ChordQuality.MinorAdd11,
+            "6/9" => ChordQuality.SixNine,
+            "m6/9" => ChordQuality.MinorSixNine,
+            "9" => ChordQuality.Dominant9,
+            "maj9" => ChordQuality.Major9,
+            "m9" => ChordQuality.Minor9,
+            "11" => ChordQuality.Dominant11,
+            "maj11" => ChordQuality.Major11,
+            "m11" => ChordQuality.Minor11,
+            "13" => ChordQuality.Dominant13,
+            "maj13" => ChordQuality.Major13,
+            "m13" => ChordQuality.Minor13,
+            "7b5" => ChordQuality.Dominant7Flat5,
+            "7#5" => ChordQuality.Dominant7Sharp5,
+            "7b9" => ChordQuality.Dominant7Flat9,
+            "7#9" => ChordQuality.Dominant7Sharp9,
+            "7#11" => ChordQuality.Dominant7Sharp11,
+            "7b13" => ChordQuality.Dominant7Flat13,
+            "7sus4" => ChordQuality.Dominant7Sus4,
+            "9sus4" => ChordQuality.Dominant9Sus4,
+            "maj7#11" => ChordQuality.Major7Sharp11,
+            "maj7#5" => ChordQuality.AugmentedMajor7,
+            "maj7b5" => ChordQuality.Major7Flat5,
+            "m7b9" => ChordQuality.Minor7Flat9,
+            "mMaj9" => ChordQuality.MinorMajor9,
+            "m7#5" => ChordQuality.Minor7Sharp5,
             _ => null,
         };
         if (quality is null)
@@ -71,6 +104,213 @@ public static class SmartChordTrack
     }
 
     public const int SlotsPerBeat = 8;
+
+    /// <summary>Move a chord start within its editable measure. Swap occupied chord cells, preserving stop markers.</summary>
+    public static bool TryMoveChordSlot(ChordBarPage page, string[] slots, int source, int destination)
+    {
+        if (page.Slots is null || slots.Length != page.Slots.Count || source == destination
+            || source < page.FirstSlot || source >= page.EndSlot || destination < page.FirstSlot || destination >= page.EndSlot
+            || (uint)source >= (uint)slots.Length || (uint)destination >= (uint)slots.Length
+            || !TryParseSymbol(slots[source], 0, 1, out _)
+            || (!string.IsNullOrWhiteSpace(slots[destination]) && !TryParseSymbol(slots[destination], 0, 1, out _)))
+        {
+            return false;
+        }
+
+        (slots[source], slots[destination]) = (slots[destination], slots[source]);
+        return true;
+    }
+
+    /// <summary>Count visible metric rows (each consists of eight subdivisions).</summary>
+    public static int RowCount(ChordBarPage page) => Math.Max(0,
+        (page.EndSlot + SlotsPerBeat - 1) / SlotsPerBeat - page.FirstSlot / SlotsPerBeat);
+
+    /// <summary>Generate exactly the first N metric rows, not N complete measures or repetitions.</summary>
+    public static bool TryGenerateRows(IReadOnlyList<ChordBarPage> pages, int rows, int tonic, int scaleIndex,
+        int density, Random random, out Dictionary<int, string[]> edits, ChordGenerationStyle style = ChordGenerationStyle.Musical)
+    {
+        edits = [];
+        if (rows < 1 || rows > pages.Sum(RowCount))
+        {
+            return false;
+        }
+
+        List<ChordBarPage> limited = [];
+        int remaining = rows;
+        foreach (ChordBarPage page in pages)
+        {
+            if (remaining <= 0)
+            {
+                break;
+            }
+
+            int count = Math.Min(remaining, RowCount(page));
+            if (count <= 0)
+            {
+                continue;
+            }
+
+            int end = Math.Min(page.EndSlot, (page.FirstSlot / SlotsPerBeat + count) * SlotsPerBeat);
+            limited.Add(page with { EndSlot = end });
+            remaining -= count;
+        }
+
+        if (remaining != 0 || !TryGeneratePages(limited, 0, limited.Count, tonic, scaleIndex, density, random, out edits, style))
+        {
+            return false;
+        }
+
+        // If this range ends part-way through a measure, restore the original state at the
+        // cut, then all subsequent existing chord changes. A generated chord must not leak out.
+        ChordBarPage last = limited[^1];
+        ChordBarPage original = pages.First(page => page.BarNumber == last.BarNumber);
+        if (last.EndSlot < original.EndSlot && original.Slots is { } source)
+        {
+            string[] target = edits[last.BarNumber];
+            for (int slot = last.EndSlot; slot < original.EndSlot; slot++)
+            {
+                target[slot] = source[slot];
+            }
+
+            if (string.IsNullOrWhiteSpace(target[last.EndSlot]))
+            {
+                string state = "-";
+                for (int slot = last.EndSlot - 1; slot >= original.FirstSlot; slot--)
+                {
+                    if (!string.IsNullOrWhiteSpace(source[slot]))
+                    {
+                        state = source[slot];
+                        break;
+                    }
+                }
+
+                target[last.EndSlot] = state;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Stage a new progression in the selected measures, without touching other pages.</summary>
+    public static bool TryGeneratePages(IReadOnlyList<ChordBarPage> pages, int startPage, int count,
+        int tonic, int scaleIndex, int chordsPerBar, Random random, out Dictionary<int, string[]> edits,
+        ChordGenerationStyle style = ChordGenerationStyle.Musical)
+    {
+        edits = [];
+        if (startPage < 0 || startPage >= pages.Count || count < 1 || count > pages.Count - startPage
+            || chordsPerBar is < 0 or > 8 || tonic is < 0 or > 11 || scaleIndex is < 0 or > 8
+            || !Enum.IsDefined(style))
+        {
+            return false;
+        }
+
+        // Auto density changes with genre; an explicit count always takes precedence.
+        ChordStyleProfile profile = ChordStyleProfile.For(style);
+        List<int[]> placements = [];
+        int total = 0;
+        HashSet<int> phraseEnds = [];
+        HashSet<int> barStarts = [];
+        for (int i = startPage; i < startPage + count; i++)
+        {
+            ChordBarPage page = pages[i];
+            int available = page.EndSlot - page.FirstSlot;
+            if (page.Slots is null || available < Math.Max(1, chordsPerBar))
+            {
+                return false;
+            }
+
+            int density = chordsPerBar == 0 ? Math.Min(available, profile.Density(random)) : chordsPerBar;
+            barStarts.Add(total);
+            total += density;
+            if (total > 4096)
+            {
+                return false;
+            }
+
+            placements.Add(MusicalPlacements(page, density, random, profile));
+            if ((i - startPage + 1) % 4 == 0 || i == startPage + count - 1)
+            {
+                phraseEnds.Add(total - 1);
+            }
+        }
+
+        IReadOnlyList<Chord> chords = ChordProgressionGenerator.Generate(tonic, scaleIndex, total, random, phraseEnds, style, barStarts);
+        int chordIndex = 0;
+        for (int i = 0; i < count; i++)
+        {
+            ChordBarPage page = pages[startPage + i];
+            string[] slots = new string[page.Beats * SlotsPerBeat];
+            Array.Fill(slots, string.Empty);
+            int[] positions = placements[i];
+            for (int j = 0; j < positions.Length; j++)
+            {
+                int slot = positions[j];
+                int length = (j + 1 < positions.Length ? positions[j + 1] : page.EndSlot) - slot;
+                Chord chord = chords[chordIndex];
+                // Default retains its plain opening and cadences. Jazz and other colored styles may
+                // also decorate the tonic or final chord, without changing its degree or going outside the scale.
+                if (style != ChordGenerationStyle.Musical || (chordIndex > 0 && !phraseEnds.Contains(chordIndex)))
+                {
+                    chord = profile.ApplyColor(chord, length, tonic, scaleIndex, random);
+                }
+
+                slots[slot] = chord.Name(CultureInfo.InvariantCulture);
+                chordIndex++;
+            }
+
+            edits.Add(page.BarNumber, slots);
+        }
+
+        return true;
+    }
+
+    // Metrical accents first: quarters (slot 1), then eighths (slot 5).
+    // Rare subdivisions make syncopations possible, but short adjacent changes are penalized.
+    // Always retain the first available cell, including partial measures.
+    private static int[] MusicalPlacements(ChordBarPage page, int density, Random random, ChordStyleProfile profile)
+    {
+        List<int> chosen = [page.FirstSlot];
+        int[] candidates = [.. Enumerable.Range(page.FirstSlot + 1, page.EndSlot - page.FirstSlot - 1)];
+        int[] weights = new int[candidates.Length];
+        while (chosen.Count < density)
+        {
+            int total = 0;
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                int slot = candidates[i];
+                if (chosen.Contains(slot))
+                {
+                    weights[i] = 0;
+                    continue;
+                }
+
+                int weight = profile.PlacementWeight(slot, page.Beats);
+                int distance = page.EndSlot - slot;
+                foreach (int previous in chosen)
+                {
+                    distance = Math.Min(distance, Math.Abs(slot - previous));
+                }
+
+                weight = Math.Max(1, weight / (distance switch { 1 => 16, 2 => 5, 3 => 2, _ => 1 }));
+                weights[i] = weight;
+                total += weight;
+            }
+
+            int draw = random.Next(total);
+            for (int i = 0; i < weights.Length; i++)
+            {
+                if (draw < weights[i])
+                {
+                    chosen.Add(candidates[i]);
+                    break;
+                }
+
+                draw -= weights[i];
+            }
+        }
+
+        return [.. chosen.Order()];
+    }
 
     /// <summary>Read eight equal subdivisions per metric beat, without rounding existing chord boundaries.</summary>
     public static bool TryReadBar(IEnumerable<SongChord> chords, double start, double end, int beats, out string[] slots)

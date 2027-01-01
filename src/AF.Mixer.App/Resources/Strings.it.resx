@@ -24612,7 +24612,7 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
     <value>Sigla accordo, es. C, Am, F#maj7, Bb7, Dsus4:</value>
   </data>
   <data name="SmartChord_Invalid" xml:space="preserve">
-    <value>Sigla non valida. Usa C–B, # o b, e facoltativamente m, 7, maj7, m7, dim, aug, sus2, sus4, m7b5 o 5.</value>
+    <value>Sigla non valida. Seleziona un accordo dalla tavolozza oppure scrivi la sua sigla (es. Cmaj9, F#m7, G7b9).</value>
   </data>
   <data name="SmartChord_Replace" xml:space="preserve">
     <value>Sostituire gli accordi presenti in questo intervallo? Le note MIDI non cambieranno.</value>
@@ -24621,10 +24621,10 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
     <value>Impossibile generare accordi per questo intervallo (massimo 4096 battute).</value>
   </data>
   <data name="SmartChord_BarTitle" xml:space="preserve">
-    <value>Battuta {0} · {1}/{2}   ({3} di {4})</value>
+    <value>Misura {0} · {1}/{2}   ({3} di {4})</value>
   </data>
   <data name="SmartChord_BarHint" xml:space="preserve">
-    <value>8 caselle per movimento; in 4/4 sono 4 righe. Le caselle vuote prolungano l’accordo precedente; "-" interrompe l’accordo. Usa le frecce per cambiare battuta. OK salva tutte le modifiche della sezione.</value>
+    <value>Una fila = 8 caselle. In 4/4 quattro file formano una misura; otto file ne formano due. Le caselle vuote prolungano l’accordo; "-" lo interrompe. Le frecce cambiano misura.</value>
   </data>
   <data name="SmartChord_OffGrid" xml:space="preserve">
     <value>Questa battuta ha accordi o confini di sezione fuori dalla griglia. È protetta per non alterarne il ritmo. Puoi passare alle altre battute.</value>
@@ -24643,5 +24643,200 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
   </data>
   <data name="SmartChord_Saved" xml:space="preserve">
     <value>Accordi memorizzati nel progetto. Salva il progetto per conservarli anche dopo la chiusura di AF.MIXER.</value>
+  </data>
+  <data name="ChordFollow_Title" xml:space="preserve">
+    <value>Segui accordi</value>
+  </data>
+  <data name="ChordFollow_Off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="ChordFollow_Bass" xml:space="preserve">
+    <value>Basso (groove originale)</value>
+  </data>
+  <data name="ChordFollow_Harmony" xml:space="preserve">
+    <value>Armonia / arpeggio</value>
+  </data>
+  <data name="ChordFollow_Melody" xml:space="preserve">
+    <value>Melodia (sperimentale)</value>
+  </data>
+  <data name="SmartChord_PaletteHint" xml:space="preserve">
+    <value>Trascina un accordo dall’elenco alla casella desiderata, oppure seleziona la casella e clicca sull’accordo. Scegli una fondamentale per vedere tutti i tipi.</value>
+  </data>
+  <data name="SmartChord_SelectedSlot" xml:space="preserve">
+    <value>Selezionata: fila {0}, casella {1}</value>
+  </data>
+  <data name="SmartChord_FromHere4" xml:space="preserve">
+    <value>4 file (4/4)</value>
+  </data>
+  <data name="SmartChord_FromHere8" xml:space="preserve">
+    <value>8 file (2 misure in 4/4)</value>
+  </data>
+  <data name="SmartChord_WholeSection" xml:space="preserve">
+    <value>Intera sezione</value>
+  </data>
+  <data name="SmartChord_PerBar" xml:space="preserve">
+    <value>Accordi per misura</value>
+  </data>
+  <data name="SmartChord_GenerateRangeError" xml:space="preserve">
+    <value>Caselle modificabili insufficienti: scegli meno accordi o file. Le sezioni corte non possono essere allungate qui.</value>
+  </data>
+  <data name="SmartChord_GenerateConfirm" xml:space="preserve">
+    <value>Sostituire gli accordi a partire dalla prima battuta della sezione? Applica oppure OK salva le modifiche.</value>
+  </data>
+  <data name="ChordFollow_ApplyEditable" xml:space="preserve">
+    <value>Applica accordi alle note MIDI</value>
+  </data>
+  <data name="SmartChord_Play" xml:space="preserve">
+    <value>▶ Play</value>
+  </data>
+  <data name="SmartChord_Stop" xml:space="preserve">
+    <value>■ Stop</value>
+  </data>
+  <data name="SmartChord_Octave" xml:space="preserve">
+    <value>Ottava</value>
+  </data>
+  <data name="SmartChord_OctaveDown" xml:space="preserve">
+    <value>Abbassa ottava</value>
+  </data>
+  <data name="SmartChord_OctaveUp" xml:space="preserve">
+    <value>Alza ottava</value>
+  </data>
+  <data name="SmartChord_SoloRequired" xml:space="preserve">
+    <value>Play riproduce le tracce dell’Arranger. Seleziona una traccia MIDI per cambiarne l’ottava.</value>
+  </data>
+  <data name="SmartChord_SoloTrack" xml:space="preserve">
+    <value>Ottava della traccia: {0} · Play sincronizzato con l’Arranger</value>
+  </data>
+  <data name="SmartChord_AuditionHint" xml:space="preserve">
+    <value>Play applica gli accordi e avvia l’Arranger. Loop ripete l’intervallo scelto. Durante Play, Genera e la tavolozza aggiornano le note; Invio conferma una casella. Le modifiche applicate sono annullabili dalla cronologia.</value>
+  </data>
+  <data name="SmartChord_Playing" xml:space="preserve">
+    <value>Arranger in riproduzione sincronizzata.</value>
+  </data>
+  <data name="SmartChord_OctaveRange" xml:space="preserve">
+    <value>Nessuna nota MIDI modificabile nella sezione oppure ottava fuori dall’intervallo MIDI. Scegli un’altra ottava.</value>
+  </data>
+  <data name="SmartChord_NoPreviewNotes" xml:space="preserve">
+    <value>Nessuna nota MIDI da riprodurre su questa traccia nella sezione.</value>
+  </data>
+  <data name="SmartChord_ClipOctave" xml:space="preserve">
+    <value>Ottava clip</value>
+  </data>
+  <data name="SmartChord_ClipOctaveDown" xml:space="preserve">
+    <value>Abbassa di un’ottava il clip MIDI selezionato</value>
+  </data>
+  <data name="SmartChord_ClipOctaveUp" xml:space="preserve">
+    <value>Alza di un’ottava il clip MIDI selezionato</value>
+  </data>
+  <data name="SmartChord_ClipOctaveRange" xml:space="preserve">
+    <value>Clip senza note o ottava fuori dall’intervallo MIDI.</value>
+  </data>
+  <data name="SmartChord_AutoDensity" xml:space="preserve">
+    <value>Automatica</value>
+  </data>
+  <data name="SmartChord_PaletteRoot" xml:space="preserve">
+    <value>Fondamentale accordo</value>
+  </data>
+  <data name="SmartChord_Recommended" xml:space="preserve">
+    <value>Consigliati (tutta la scala)</value>
+  </data>
+  <data name="SmartChord_ColorGreen" xml:space="preserve">
+    <value>Verde · tutte le note nella scala</value>
+  </data>
+  <data name="SmartChord_ColorAmber" xml:space="preserve">
+    <value>Ambra · 1 nota fuori scala</value>
+  </data>
+  <data name="SmartChord_ColorRed" xml:space="preserve">
+    <value>Rosso · 2 o più note fuori scala</value>
+  </data>
+  <data name="SmartChord_GeneratedBars" xml:space="preserve">
+    <value>Generate {0} file dall’inizio, senza ripetizioni. Play o Applica aggiorna le tracce.</value>
+  </data>
+  <data name="SmartChord_Apply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="SmartChord_SessionChanged" xml:space="preserve">
+    <value>Il progetto o la sezione è cambiato: chiudi e riapri la finestra accordi. Le modifiche in sospeso non possono essere applicate alla nuova struttura.</value>
+  </data>
+  <data name="SmartChord_OctaveLive" xml:space="preserve">
+    <value>Ottava applicata alle note MIDI senza riavviare la riproduzione.</value>
+  </data>
+  <data name="SmartChord_OctaveStaged" xml:space="preserve">
+    <value>Ottava applicata alle note MIDI.</value>
+  </data>
+  <data name="SmartChord_FollowPlayback" xml:space="preserve">
+    <value>Segui riproduzione</value>
+  </data>
+  <data name="SmartChord_PlaybackPosition" xml:space="preserve">
+    <value>Misura {0} · Fila {1} · Casella {2} · Accordo: {3}</value>
+  </data>
+  <data name="SmartChord_GenerationStyle" xml:space="preserve">
+    <value>Stile</value>
+  </data>
+  <data name="SmartChord_GenerationStyleHint" xml:space="preserve">
+    <value>Lo stile modifica cadenze, durata, posizioni e tipi degli accordi. La scala rimane quella scelta; il groove delle tracce non viene sostituito.</value>
+  </data>
+  <data name="SmartChord_Style_Musical" xml:space="preserve">
+    <value>Musicale (libero)</value>
+  </data>
+  <data name="SmartChord_Style_Pop" xml:space="preserve">
+    <value>Pop</value>
+  </data>
+  <data name="SmartChord_Style_Rock" xml:space="preserve">
+    <value>Rock</value>
+  </data>
+  <data name="SmartChord_Style_Ballad" xml:space="preserve">
+    <value>Ballad</value>
+  </data>
+  <data name="SmartChord_Style_Jazz" xml:space="preserve">
+    <value>Jazz</value>
+  </data>
+  <data name="SmartChord_Style_FunkSoul" xml:space="preserve">
+    <value>Funk / Soul</value>
+  </data>
+  <data name="SmartChord_Style_Dance" xml:space="preserve">
+    <value>Dance</value>
+  </data>
+  <data name="SmartChord_Style_Techno" xml:space="preserve">
+    <value>Techno</value>
+  </data>
+  <data name="SmartChord_Style_House" xml:space="preserve">
+    <value>House</value>
+  </data>
+  <data name="SmartChord_Style_Trance" xml:space="preserve">
+    <value>Trance</value>
+  </data>
+  <data name="SmartChord_Style_Latin" xml:space="preserve">
+    <value>Latin</value>
+  </data>
+  <data name="SmartChord_Style_Reggae" xml:space="preserve">
+    <value>Reggae</value>
+  </data>
+  <data name="SmartChord_Style_Ambient" xml:space="preserve">
+    <value>Ambient</value>
+  </data>
+  <data name="SmartChord_Rows" xml:space="preserve">
+    <value>Battute (file da 8)</value>
+  </data>
+  <data name="SmartChord_LoopSelection" xml:space="preserve">
+    <value>Intervallo 4/8 file</value>
+  </data>
+  <data name="SmartChord_LoopSection" xml:space="preserve">
+    <value>Intera sezione</value>
+  </data>
+  <data name="SmartChord_LoopMeasure" xml:space="preserve">
+    <value>Misura visualizzata</value>
+  </data>
+  <data name="SmartChord_LoopRow" xml:space="preserve">
+    <value>Fila selezionata</value>
+  </data>
+  <data name="SmartChord_ShowHelp" xml:space="preserve">
+    <value>Mostra spiegazioni</value>
+  </data>
+  <data name="SmartChord_MouseHint" xml:space="preserve">
+    <value>Trascina un accordo per spostarlo. Su un altro accordo: scambio. Tasto destro: svuota la casella. Spazio: Play/Stop.</value>
+  </data>
+  <data name="Arrangement_HideHelp" xml:space="preserve">
+    <value>Togli spiegazioni</value>
   </data>
 </root>

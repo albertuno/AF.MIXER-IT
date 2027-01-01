@@ -8,7 +8,8 @@ namespace AF.Mixer.Engine.Playback;
 /// <param name="Track">Spur, durch deren Klang und Effekte der Clip läuft.</param>
 /// <param name="Clip">Kopie des Clips (Noten, Länge, Lage im Stück).</param>
 /// <param name="Audio">Audio-Fassungen (leer bei Noten).</param>
-internal sealed record ClipAuditionContent(TrackRuntime Track, MidiClipDefinition Clip, AudioClipPlayback[] Audio);
+/// <param name="IsDetached">True for a preview independent of arrangement clips.</param>
+internal sealed record ClipAuditionContent(TrackRuntime Track, MidiClipDefinition Clip, AudioClipPlayback[] Audio, bool IsDetached = false);
 
 /// <summary>Auftrag an die Clip-Wiedergabe.</summary>
 /// <param name="Content">Inhalt; null = anhalten.</param>
@@ -54,7 +55,8 @@ public sealed partial class PlaybackEngine
     /// </summary>
     /// <param name="track">Spur des Clips.</param>
     /// <param name="clip">Clip.</param>
-    public async Task StartClipAuditionAsync(TrackRuntime track, MidiClipDefinition clip)
+    /// <param name="isDetached">True for a temporary snapshot that must never be replaced by arrangement edits.</param>
+    public async Task StartClipAuditionAsync(TrackRuntime track, MidiClipDefinition clip, bool isDetached = false)
     {
         ArgumentNullException.ThrowIfNull(track);
         ArgumentNullException.ThrowIfNull(clip);
@@ -70,7 +72,7 @@ public sealed partial class PlaybackEngine
         {
             if (version == _auditionVersion && !_isPlaying)
             {
-                requestAudition(new ClipAuditionContent(track, snapshot, audio), restarts: true);
+                requestAudition(new ClipAuditionContent(track, snapshot, audio, isDetached), restarts: true);
             }
         }
     }
@@ -97,10 +99,43 @@ public sealed partial class PlaybackEngine
         ArgumentNullException.ThrowIfNull(clip);
         lock (_auditionLock)
         {
-            if (_requestedAudition is { Clip.IsAudio: false } requested && ReferenceEquals(requested.Track, track) && !clip.IsAudio && IsClipAuditionActive)
+            if (_requestedAudition is { Clip.IsAudio: false, IsDetached: false } requested && ReferenceEquals(requested.Track, track) && !clip.IsAudio && IsClipAuditionActive)
             {
                 requestAudition(new ClipAuditionContent(track, clip.Clone(), []), restarts: false);
             }
+        }
+    }
+
+    /// <summary>Transpose only the temporary MIDI preview, without rebuilding the arrangement or restarting playback.</summary>
+    public bool TryShiftDetachedAudition(TrackRuntime track, int semitones)
+    {
+        if (semitones is not (-12 or 12))
+        {
+            return false;
+        }
+
+        lock (_auditionLock)
+        {
+            if (_isPlaying || !IsClipAuditionActive
+                || _requestedAudition is not { IsDetached: true, Clip.IsAudio: false } requested
+                || !ReferenceEquals(requested.Track, track))
+            {
+                return false;
+            }
+
+            MidiClipDefinition snapshot = requested.Clip.Clone();
+            if (snapshot.Notes.Count == 0 || snapshot.Notes.Any(note => note.NoteNumber + semitones is < 0 or > 127))
+            {
+                return false;
+            }
+
+            foreach (NoteDefinition note in snapshot.Notes)
+            {
+                note.NoteNumber += semitones;
+            }
+
+            requestAudition(requested with { Clip = snapshot }, restarts: false);
+            return true;
         }
     }
 
@@ -130,7 +165,7 @@ public sealed partial class PlaybackEngine
     // Nach dem Neuaufbau der Noten einer Spur (auch „Rückgängig“ und Swing): laufende Clip-Wiedergabe nachziehen.
     private void refreshNoteAudition(TrackRuntime track)
     {
-        if (_requestedAudition is { Clip.IsAudio: false } requested && ReferenceEquals(requested.Track, track)
+        if (_requestedAudition is { Clip.IsAudio: false, IsDetached: false } requested && ReferenceEquals(requested.Track, track)
             && track.Definition.Clips.FirstOrDefault(clip => !clip.IsAudio && Math.Abs(clip.StartBeat - requested.Clip.StartBeat) < 1e-6) is { } edited)
         {
             RefreshClipAudition(track, edited);

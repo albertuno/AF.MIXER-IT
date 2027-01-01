@@ -9,6 +9,38 @@ public sealed class PlaybackEditingTests
     private const int BlockSize = 256;
 
     [Fact]
+    public void PlayUntil_StopsExactlyAtSelectedRange_AndNormalPlayResumes()
+    {
+        using PlaybackEngine playbackEngine = CreateEngine(CreateProject(clipLengthBeats: 16.0));
+        playbackEngine.SeekToBeat(4);
+        playbackEngine.PlayUntil(8);
+        RenderSeconds(playbackEngine, 3.0);
+        Assert.False(playbackEngine.IsPlaying);
+        Assert.Equal(8.0, playbackEngine.PositionBeats, 6);
+        playbackEngine.Play();
+        RenderSeconds(playbackEngine, 0.5);
+        Assert.True(playbackEngine.IsPlaying);
+        Assert.True(playbackEngine.PositionBeats > 8.0);
+    }
+
+    [Fact]
+    public void LoopOverridesOneShotAndRepeatsTheRealArrangementRange()
+    {
+        using PlaybackEngine playbackEngine = CreateEngine(CreateProject(clipLengthBeats: 16.0));
+        playbackEngine.SeekToBeat(4);
+        playbackEngine.PlayUntil(8);
+        playbackEngine.SetLoop(true, 4, 8);
+        RenderSeconds(playbackEngine, 3.0);
+        Assert.True(playbackEngine.IsPlaying);
+        Assert.InRange(playbackEngine.PositionBeats, 4.0, 8.0);
+        playbackEngine.SetLoop(false);
+        playbackEngine.SetPlaybackEnd(8);
+        RenderSeconds(playbackEngine, 3.0);
+        Assert.False(playbackEngine.IsPlaying);
+        Assert.Equal(8.0, playbackEngine.PositionBeats, 6);
+    }
+
+    [Fact]
     public void Playback_StopsAtSongEnd_AndReturnsToStart()
     {
         using PlaybackEngine playbackEngine = CreateEngine(CreateProject(clipLengthBeats: 4.0));

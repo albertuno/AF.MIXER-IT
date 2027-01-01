@@ -231,6 +231,7 @@ public sealed class FileDialogService : IFileDialogService
 public sealed class DialogService : IDialogService
 {
     private HelpCenterWindow? _helpCenterWindow;
+    private ChordBarWindow? _chordBarWindow;
 
     /// <inheritdoc />
     public bool ShowAudioSettings(AudioSettingsViewModel audioSettingsViewModel)
@@ -330,13 +331,27 @@ public sealed class DialogService : IDialogService
 
     /// <inheritdoc />
     public bool PromptChordSection(string title, string hint, string invalidMessage, string lockedMessage, string saveFailedMessage,
-        string pageFormat, IReadOnlyList<ChordBarPage> pages, int selectedPage, Func<int, IReadOnlyDictionary<int, string[]>, bool> commit)
+        string pageFormat, IReadOnlyList<ChordBarPage> pages, int selectedPage, Func<int, IReadOnlyDictionary<int, string[]>, IReadOnlyDictionary<Guid, int>, IReadOnlyList<ChordBarPage>?> commit, int tonic = 0, int scaleIndex = 0, ChordSectionAudition? audition = null)
     {
-        ChordBarWindow window = new(title, hint, invalidMessage, lockedMessage, saveFailedMessage, pageFormat, pages, selectedPage, commit)
+        if (_chordBarWindow is { IsLoaded: true } openWindow)
         {
-            Owner = FileDialogService.DialogOwner(),
+            if (openWindow.WindowState == WindowState.Minimized)
+            {
+                openWindow.WindowState = WindowState.Normal;
+            }
+
+            openWindow.Activate();
+            return false;
+        }
+
+        ChordBarWindow window = new(title, hint, invalidMessage, lockedMessage, saveFailedMessage, pageFormat, pages, selectedPage, commit, tonic, scaleIndex, audition)
+        {
+            Owner = Application.Current.MainWindow,
         };
-        return window.ShowDialog() == true;
+        _chordBarWindow = window;
+        window.Closed += (_, _) => _chordBarWindow = null;
+        window.Show();
+        return true;
     }
 
     /// <inheritdoc />

@@ -4,9 +4,38 @@
         xmlns:loc="clr-namespace:AF.Mixer.App.Services"
         xmlns:controls="clr-namespace:AF.Mixer.App.Controls"
         Style="{DynamicResource Window.Chrome.Dialog}"
-        Width="780" MaxHeight="720" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+        Width="1100" MaxHeight="760" SizeToContent="Height" ResizeMode="CanResizeWithGrip" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <controls:ChromeWindow.Resources>
+    <Style x:Key="ChordCell" TargetType="TextBox" BasedOn="{StaticResource TextBox.Field}">
+      <Setter Property="Background" Value="{DynamicResource Brush.Depth.Well}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="3,0" VerticalAlignment="Center" Focusable="False"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+          <Setter Property="BorderThickness" Value="2"/>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Opacity" Value="0.5"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </controls:ChromeWindow.Resources>
   <Grid Margin="24,20">
     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
@@ -21,15 +50,107 @@
       <TextBlock x:Name="PageText" Style="{StaticResource Text.Small}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </DockPanel>
     <TextBlock Grid.Row="1" x:Name="HintText" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,12"/>
-    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="420">
-      <StackPanel x:Name="RowsHost"/>
-    </ScrollViewer>
-    <TextBlock Grid.Row="3" x:Name="ValidationText" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
-    <DockPanel Grid.Row="4" Margin="0,16,0,0">
+    <StackPanel Grid.Row="2" Margin="0,0,0,12">
+      <WrapPanel Margin="0,0,0,6" VerticalAlignment="Center">
+        <TextBlock Text="{loc:Loc ChordGenerator_Tonic}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <ComboBox x:Name="RootBox" Width="76" Margin="0,0,15,0" SelectionChanged="ScaleChanged" AutomationProperties.Name="{loc:Loc ChordGenerator_Tonic}"/>
+        <TextBlock Text="{loc:Loc ChordGenerator_Scale}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <ComboBox x:Name="ScaleBox" Width="210" Margin="0,0,10,0" SelectionChanged="ScaleChanged" AutomationProperties.Name="{loc:Loc ChordGenerator_Scale}"/>
+        <TextBlock Text="{loc:Loc SmartChord_GenerationStyle}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <ComboBox x:Name="StyleBox" Width="140" Margin="0,0,6,0"
+                  ToolTip="{loc:Loc SmartChord_GenerationStyleHint}" AutomationProperties.Name="{loc:Loc SmartChord_GenerationStyle}"/>
+      </WrapPanel>
+      <WrapPanel VerticalAlignment="Center">
+        <TextBlock Text="{loc:Loc SmartChord_Rows}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+        <ComboBox x:Name="RangeBox" Width="172" SelectedIndex="2" Margin="0,0,10,0" AutomationProperties.Name="{loc:Loc SmartChord_Rows}">
+          <ComboBoxItem x:Name="FirstFour" Content="{loc:Loc SmartChord_FromHere4}"/>
+          <ComboBoxItem x:Name="FirstEight" Content="{loc:Loc SmartChord_FromHere8}"/>
+          <ComboBoxItem Content="{loc:Loc SmartChord_WholeSection}"/>
+        </ComboBox>
+        <TextBlock Text="{loc:Loc SmartChord_PerBar}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+        <ComboBox x:Name="DensityBox" Width="100" SelectedIndex="0" Margin="0,0,10,0" AutomationProperties.Name="{loc:Loc SmartChord_PerBar}">
+          <ComboBoxItem Content="{loc:Loc SmartChord_AutoDensity}"/>
+          <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/><ComboBoxItem Content="4"/>
+          <ComboBoxItem Content="5"/><ComboBoxItem Content="6"/><ComboBoxItem Content="7"/><ComboBoxItem Content="8"/>
+        </ComboBox>
+        <Button x:Name="GenerateButton" Style="{StaticResource Button.Primary}" Content="{loc:Loc ChordGenerator_Generate}" IsDefault="False" Click="GenerateButton_Click"/>
+      </WrapPanel>
+    </StackPanel>
+    <StackPanel Grid.Row="3" Margin="0,0,0,10">
+      <TextBlock x:Name="AuditionTrackText" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+      <WrapPanel x:Name="AuditionControls" VerticalAlignment="Center">
+        <Button x:Name="PlayButton" Content="{loc:Loc SmartChord_Play}" MinWidth="96" Click="PlayButton_Click" Margin="0,0,6,0">
+          <Button.Style>
+            <Style TargetType="Button" BasedOn="{StaticResource Button.Secondary}">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource Brush.Accent}"/>
+                  <Setter Property="Foreground" Value="{DynamicResource Brush.On.Accent}"/>
+                  <Setter Property="controls:Relief.Kind" Value="RaisedFilled"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Button.Style>
+        </Button>
+        <Button x:Name="StopButton" Style="{StaticResource Button.Secondary}" Content="{loc:Loc SmartChord_Stop}" IsEnabled="False" MinWidth="76" Click="StopButton_Click" Margin="0,0,6,0"/>
+        <ToggleButton x:Name="LoopButton" Style="{StaticResource ToggleButton.Small}" Content="{loc:Loc Transport_Loop}"
+                      Width="Auto" Height="30" Padding="10,0" Click="LoopButton_Click" Margin="0,0,5,0"/>
+        <ComboBox x:Name="LoopScopeBox" Width="140" SelectedIndex="0" SelectionChanged="LoopScopeChanged" Margin="0,0,16,0">
+          <ComboBoxItem Content="{loc:Loc SmartChord_LoopSelection}"/>
+          <ComboBoxItem Content="{loc:Loc SmartChord_LoopSection}"/>
+          <ComboBoxItem Content="{loc:Loc SmartChord_LoopMeasure}"/>
+          <ComboBoxItem Content="{loc:Loc SmartChord_LoopRow}"/>
+        </ComboBox>
+        <TextBlock Text="{loc:Loc SmartChord_Octave}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+        <Button x:Name="OctaveDownButton" Style="{StaticResource Button.Secondary}" Content="−" IsDefault="False" Click="OctaveDown_Click" MinWidth="36" AutomationProperties.Name="{loc:Loc SmartChord_OctaveDown}"/>
+        <TextBlock x:Name="OctaveText" Text="0" MinWidth="48" HorizontalAlignment="Center" TextAlignment="Center" VerticalAlignment="Center"/>
+        <Button x:Name="OctaveUpButton" Style="{StaticResource Button.Secondary}" Content="+" IsDefault="False" Click="OctaveUp_Click" MinWidth="36" AutomationProperties.Name="{loc:Loc SmartChord_OctaveUp}"/>
+      </WrapPanel>
+      <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
+        <CheckBox x:Name="FollowPlaybackBox" Content="{loc:Loc SmartChord_FollowPlayback}" IsChecked="True" Margin="0,0,18,0"/>
+        <CheckBox x:Name="ShowHelpBox" Content="{loc:Loc SmartChord_ShowHelp}" IsChecked="True" Click="ShowHelpBox_Click"/>
+      </WrapPanel>
+      <TextBlock x:Name="AuditionStatusText" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+    </StackPanel>
+    <Grid Grid.Row="4">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="300"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <DockPanel Grid.Column="0" Margin="0,0,12,0">
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock x:Name="PaletteHintText" Text="{loc:Loc SmartChord_PaletteHint}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+          <ComboBox x:Name="PaletteRootBox" SelectionChanged="ScaleChanged" Margin="0,0,0,6"
+                    AutomationProperties.Name="{loc:Loc SmartChord_PaletteRoot}"/>
+          <StackPanel x:Name="ColorLegend">
+            <TextBlock Text="{loc:Loc SmartChord_ColorGreen}" Foreground="#FFFFFF" Background="#265B45" Padding="5,2" TextWrapping="Wrap" Margin="0,1"/>
+            <TextBlock Text="{loc:Loc SmartChord_ColorAmber}" Foreground="#FFFFFF" Background="#785210" Padding="5,2" TextWrapping="Wrap" Margin="0,1"/>
+            <TextBlock Text="{loc:Loc SmartChord_ColorRed}" Foreground="#FFFFFF" Background="#773842" Padding="5,2" TextWrapping="Wrap" Margin="0,1,0,5"/>
+          </StackPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="240">
+          <WrapPanel x:Name="Palette"/>
+        </ScrollViewer>
+      </DockPanel>
+      <DockPanel Grid.Column="1">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+          <Border x:Name="PlaybackIndicator" Background="#FFD65A" CornerRadius="4" Padding="8,4" Visibility="Hidden" Margin="0,0,0,4">
+            <TextBlock x:Name="PlaybackText" Foreground="#171717" FontWeight="SemiBold" TextWrapping="Wrap" MinHeight="18"/>
+          </Border>
+          <TextBlock x:Name="SlotText" Style="{StaticResource Text.Caption}"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="420">
+          <StackPanel x:Name="RowsHost"/>
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+    <TextBlock Grid.Row="5" x:Name="ValidationText" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+    <DockPanel Grid.Row="6" Margin="0,16,0,0">
       <Button x:Name="ClearButton" DockPanel.Dock="Left" Style="{StaticResource Button.Secondary}" Content="{loc:Loc SmartChord_ClearBar}" Click="ClearButton_Click"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Style="{StaticResource Button.Secondary}" Content="{loc:Loc Dialog_Cancel}" IsCancel="True" MinWidth="96"/>
-        <Button Style="{StaticResource Button.Primary}" Content="{loc:Loc Dialog_Ok}" IsDefault="True" MinWidth="96" Margin="8,0,0,0" Click="OkButton_Click"/>
+        <Button Style="{StaticResource Button.Secondary}" Content="{loc:Loc Dialog_Cancel}" Click="CancelButton_Click" MinWidth="96"/>
+        <Button x:Name="ApplyButton" Style="{StaticResource Button.Secondary}" Content="{loc:Loc SmartChord_Apply}" MinWidth="96" Margin="8,0,0,0" Click="ApplyButton_Click"/>
+        <Button x:Name="OkButton" Style="{StaticResource Button.Primary}" Content="{loc:Loc Dialog_Ok}" IsDefault="True" MinWidth="96" Margin="8,0,0,0" Click="OkButton_Click"/>
       </StackPanel>
     </DockPanel>
   </Grid>

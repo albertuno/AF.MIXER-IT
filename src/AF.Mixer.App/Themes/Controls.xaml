@@ -184,9 +184,13 @@
   </Style>
 
   <Style x:Key="Button.Transport.Play" TargetType="Button" BasedOn="{StaticResource Button.Transport}">
-    <Setter Property="Background" Value="{DynamicResource Brush.Accent}" />
-    <Setter Property="Foreground" Value="{DynamicResource Brush.On.Accent}" />
-    <Setter Property="controls:Relief.Kind" Value="RaisedFilled" />
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Brush.Accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.On.Accent}" />
+        <Setter Property="controls:Relief.Kind" Value="RaisedFilled" />
+      </DataTrigger>
+    </Style.Triggers>
   </Style>
 
   <!-- Kleiner Schaltknopf (Stumm, Solo): aktiv = gefüllt, immer mit Buchstabe, nie nur Farbe. -->

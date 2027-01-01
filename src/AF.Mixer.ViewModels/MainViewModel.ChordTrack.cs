@@ -130,33 +130,154 @@ public sealed partial class MainViewModel
             pageIndex = Math.Clamp(remembered, 0, pages.Count - 1);
         }
 
+        var engine = _playbackEngine;
+        ChordSectionAudition audition = new(Target, CanPlay, PlaySection, StopSong, Position,
+            () => IsSessionValid() && engine?.IsPlaying == true,
+            () => IsSessionValid() && _project.IsLoopEnabled,
+            SetSectionLoop, IsSessionValid);
         _dialogService.PromptChordSection(
             title, _localizationService["SmartChord_BarHint"], _localizationService["SmartChord_Invalid"],
             _localizationService["SmartChord_OffGrid"], _localizationService["SmartChord_SaveFailed"],
-            _localizationService["SmartChord_BarTitle"], pages, pageIndex, CommitSection);
+            _localizationService["SmartChord_BarTitle"], pages, pageIndex, CommitSection,
+            _project.KeyRootPitchClass, _project.KeyIsMinor ? 1 : 0, audition);
 
-        bool CommitSection(int selectedPage, IReadOnlyDictionary<int, string[]> edits)
+        bool IsSessionValid()
         {
-            if (!ReferenceEquals(editingProject, _project)
-                || !editingProject.ChordTrack.SequenceEqual(original)
-                || !SmartChordTrack.TryApplyPages(original, meter, start, end, pages, edits, out List<SongChord> after))
+            if (!ReferenceEquals(editingProject, _project) || !ReferenceEquals(engine, _playbackEngine)
+                || !editingProject.ChordTrack.SequenceEqual(original))
             {
                 return false;
             }
 
-            ApplyChordTrack(after);
-            if (!_project.ChordTrack.SequenceEqual(after))
+            // Section and meter edits can invalidate the saved grid. Refuse rather than write at the wrong position.
+            if (sectionIndex >= 0 && (sectionIndex >= _project.Sections.Count
+                || _project.Sections[sectionIndex].StartBeat != start
+                || _project.Sections[sectionIndex].StartBeat + _project.Sections[sectionIndex].LengthBeats != end))
             {
                 return false;
+            }
+
+            MeterMap current = MeterMap.FromProject(editingProject);
+            return current.Segments.SequenceEqual(meter.Segments);
+        }
+
+        ChordSectionTarget? Target()
+        {
+            if (!IsSessionValid() || engine is null || _isRecording)
+            {
+                return null;
+            }
+
+            TrackViewModel[] soloTracks = [.. Tracks.Where(track => track.IsSoloed)];
+            TrackViewModel? candidate = soloTracks.Length == 1 ? soloTracks[0]
+                : soloTracks.Length == 0 || (SelectedTrack is { } selected && soloTracks.Contains(selected)) ? SelectedTrack : null;
+            return candidate is not null && !candidate.IsMuted && ChordFollow.CanFollow(candidate.Runtime.Definition)
+                ? new ChordSectionTarget(candidate.Runtime.Definition.Identifier, candidate.Name) : null;
+        }
+
+        bool TryStage(IReadOnlyDictionary<int, string[]> edits, out List<SongChord> after)
+        {
+            after = [];
+            return IsSessionValid() && !_isRecording
+                && SmartChordTrack.TryApplyPages(original, meter, start, end, pages, edits, out after);
+        }
+
+        bool CanPlay() => IsSessionValid() && engine is not null && !_isRecording;
+
+        void SetSectionLoop(bool enabled, int page, int row, ChordLoopScope scope, int rows)
+        {
+            if (!CanPlay())
+            {
+                return;
+            }
+
+            var range = ChordSectionPreview.PlaybackRange(meter, start, end, page, row, scope, rows);
+            if (enabled)
+            {
+                SetLoopRange(range.Start, range.End);
+                // When enabling/re-targeting a loop during playback, seek only if outside it.
+                if (engine!.IsPlaying && (engine.TargetPositionBeats < range.Start || engine.TargetPositionBeats >= range.End))
+                {
+                    engine.SeekToBeat(range.Start);
+                }
+            }
+            else
+            {
+                bool wasLooping = IsLoopEnabled;
+                IsLoopEnabled = false;
+                if (wasLooping && engine!.IsPlaying && engine.TargetPositionBeats >= range.Start && engine.TargetPositionBeats < range.End)
+                {
+                    engine.SetPlaybackEnd(range.End);
+                }
+            }
+        }
+
+        void PlaySection(int page, int row, ChordLoopScope scope, int rows)
+        {
+            if (engine is null || !CanPlay() || engine.IsPlaying)
+            {
+                return;
+            }
+
+            ClipAudition.Stop();
+            engine.StopPreview();
+            if (_project.IsLoopEnabled)
+            {
+                SetSectionLoop(true, page, row, scope, rows);
+                engine.SeekToBeat(_project.LoopStartBeat);
+                engine.Play();
+            }
+            else
+            {
+                var range = ChordSectionPreview.PlaybackRange(meter, start, end, page, row, scope, rows);
+                engine.SeekToBeat(range.Start);
+                // One passage only. The audio thread stops at the exact end of the range.
+                engine.PlayUntil(range.End);
+            }
+        }
+
+        void StopSong()
+        {
+            if (CanPlay())
+            {
+                engine!.Stop();
+            }
+        }
+
+        ChordPlaybackPosition? Position()
+        {
+            if (engine is null || !IsSessionValid() || !engine.IsPlaying)
+            {
+                return null;
+            }
+
+            // Use the same beat as Arrangement.UpdatePlayhead in the main UI.
+            return ChordSectionPreview.LocatePlayback(meter, original, engine.PositionBeats, start, end);
+        }
+
+        IReadOnlyList<ChordBarPage>? CommitSection(int selectedPage, IReadOnlyDictionary<int, string[]> edits, IReadOnlyDictionary<Guid, int> octaveEdits)
+        {
+            if (!TryStage(edits, out List<SongChord> after))
+            {
+                return null;
+            }
+
+            if (!ApplyChordTrack(after, start, end, octaveEdits))
+            {
+                _dialogService.ShowMessage(title, _localizationService["SmartChord_OctaveRange"]);
+                return null;
             }
 
             _chordEditorPages[region] = selectedPage;
-            if (edits.Count > 0)
+            if (edits.Count > 0 || octaveEdits.Count > 0)
             {
                 ShowStatus(_localizationService["SmartChord_Saved"]);
             }
 
-            return true;
+            original = [.. editingProject.ChordTrack];
+            pages = [.. Enumerable.Range(firstBar, lastBar - firstBar + 1)
+                .Select(bar => SmartChordTrack.ReadPage(original, meter, bar, start, end))];
+            return pages;
         }
     }
 
@@ -247,23 +368,70 @@ public sealed partial class MainViewModel
         => !_project.ChordTrack.Where(SmartChordTrack.IsValid).Any(chord => chord.StartBeat < end && chord.StartBeat + chord.LengthBeats > start)
             || _dialogService.Confirm(_localizationService["SmartChord_Title"], _localizationService["SmartChord_Replace"]);
 
-    private void ApplyChordTrack(List<SongChord> after)
+    private bool ApplyChordTrack(List<SongChord> after, double start = 0, double end = 0, IReadOnlyDictionary<Guid, int>? octaveEdits = null)
     {
         List<SongChord> before = [.. _project.ChordTrack];
-        if (before.SequenceEqual(after))
+        bool harmonyChanged = !before.SequenceEqual(after);
+        if (!harmonyChanged && (octaveEdits is null || octaveEdits.Count == 0))
         {
-            return;
+            return true;
         }
 
-        void Apply(List<SongChord> snapshot)
+        List<(Guid TrackId, List<MidiClipDefinition> Before, List<MidiClipDefinition> After)> edits = [];
+        foreach (TrackViewModel track in Tracks.Where(track => ChordFollow.IsEnabled(track.Runtime.Definition)))
+        {
+            List<MidiClipDefinition> original = ClipSnapshots.CloneAll(track.Runtime.Definition.Clips);
+            List<MidiClipDefinition> updated = ClipSnapshots.CloneAll(original);
+            bool changed = false;
+            int octaves = octaveEdits?.GetValueOrDefault(track.Runtime.Definition.Identifier) ?? 0;
+            foreach (MidiClipDefinition clip in updated)
+            {
+                if (harmonyChanged || (octaves != 0 && !clip.ChordFollowMaterialized))
+                {
+                    changed |= ChordFollow.ApplyEditableChords(_project, track.Runtime.Definition, clip, after, before);
+                }
+            }
+
+            if (octaves != 0)
+            {
+                if (!ChordSectionPreview.TryShiftOctave(updated, start, end, octaves))
+                {
+                    return false;
+                }
+
+                changed = true;
+            }
+
+            if (changed)
+            {
+                edits.Add((track.Runtime.Definition.Identifier, original, updated));
+            }
+        }
+
+        if (octaveEdits is not null && octaveEdits.Any(pair => pair.Value != 0 && !edits.Any(edit => edit.TrackId == pair.Key)))
+        {
+            return false;
+        }
+
+        void Apply(List<SongChord> snapshot, bool useAfter)
         {
             _project.ChordTrack = [.. snapshot];
+            foreach (var edit in edits)
+            {
+                if (Tracks.FirstOrDefault(track => track.Runtime.Definition.Identifier == edit.TrackId) is { } current)
+                {
+                    current.RestoreChordNotes(useAfter ? edit.After : edit.Before);
+                }
+            }
+
             markEdited();
+            RefreshChordFollowers();
             Arrangement.ReloadChordTrack(_project);
             Arrangement.RefreshProjectLength(_project);
         }
 
-        Apply(after);
-        UndoHistory.Record(new DelegateEdit(() => Apply(before), () => Apply(after), "SmartChord_Edit"));
+        Apply(after, true);
+        UndoHistory.Record(new DelegateEdit(() => Apply(before, false), () => Apply(after, true), "SmartChord_Edit"));
+        return true;
     }
 }
