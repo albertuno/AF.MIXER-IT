@@ -93,6 +93,9 @@ public sealed class ProjectDocument
     /// <summary>Song-Abschnitte (Intro, Strophe, Refrain …).</summary>
     public List<SongSection> Sections { get; set; } = [];
 
+    /// <summary>Editable harmonic guide on the arrangement timeline.</summary>
+    public List<SongChord> ChordTrack { get; set; } = [];
+
     /// <summary>Return-Busse (Standard: „Hall“ und „Echo“).</summary>
     public List<ReturnBusDefinition> ReturnBuses { get; set; } = [];
 

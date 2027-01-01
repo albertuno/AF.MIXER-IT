@@ -26585,4 +26585,79 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   <data name="ChordGenerator_InsertHint" xml:space="preserve">
     <value>Adds notes at the chord helper insertion position, extending the clip if needed. Does not erase existing notes. Uses the initial project meter.</value>
   </data>
+  <data name="SmartChord_Title" xml:space="preserve">
+    <value>Chord track</value>
+  </data>
+  <data name="SmartChord_Hint" xml:space="preserve">
+    <value>Only the first chord appears at the start of each section. Double-click to edit section chords one bar at a time. Right-click for actions and generation. MIDI remains unchanged.</value>
+  </data>
+  <data name="SmartChord_Actions" xml:space="preserve">
+    <value>Chord actions at playhead</value>
+  </data>
+  <data name="SmartChord_Edit" xml:space="preserve">
+    <value>Edit section chords</value>
+  </data>
+  <data name="SmartChord_Delete" xml:space="preserve">
+    <value>Delete chords in bar</value>
+  </data>
+  <data name="SmartChord_Copy" xml:space="preserve">
+    <value>Copy chords in bar</value>
+  </data>
+  <data name="SmartChord_Paste" xml:space="preserve">
+    <value>Paste chords into bar</value>
+  </data>
+  <data name="SmartChord_Move" xml:space="preserve">
+    <value>Move chords in bar…</value>
+  </data>
+  <data name="SmartChord_MovePrompt" xml:space="preserve">
+    <value>Destination bar (1–10000):</value>
+  </data>
+  <data name="SmartChord_InvalidBar" xml:space="preserve">
+    <value>Enter a bar number from 1 to 10000.</value>
+  </data>
+  <data name="SmartChord_GenerateSection" xml:space="preserve">
+    <value>Generate chords for this section</value>
+  </data>
+  <data name="SmartChord_Generate4" xml:space="preserve">
+    <value>Generate 4 bars</value>
+  </data>
+  <data name="SmartChord_Generate8" xml:space="preserve">
+    <value>Generate 8 bars</value>
+  </data>
+  <data name="SmartChord_SymbolPrompt" xml:space="preserve">
+    <value>Chord symbol, e.g. C, Am, F#maj7, Bb7, Dsus4:</value>
+  </data>
+  <data name="SmartChord_Invalid" xml:space="preserve">
+    <value>Unsupported chord symbol. Use C–B, # or b, and optional m, 7, maj7, m7, dim, aug, sus2, sus4, m7b5 or 5.</value>
+  </data>
+  <data name="SmartChord_Replace" xml:space="preserve">
+    <value>Replace existing chords in this range? MIDI notes will not change.</value>
+  </data>
+  <data name="SmartChord_InvalidRange" xml:space="preserve">
+    <value>Cannot generate chords for this range (maximum 4096 bars).</value>
+  </data>
+  <data name="SmartChord_BarTitle" xml:space="preserve">
+    <value>Bar {0} · {1}/{2}   ({3} of {4})</value>
+  </data>
+  <data name="SmartChord_BarHint" xml:space="preserve">
+    <value>8 slots per beat; 4 rows in 4/4. Empty slots sustain the previous chord; "-" ends it. Use the arrows to change bars. OK saves all section changes.</value>
+  </data>
+  <data name="SmartChord_OffGrid" xml:space="preserve">
+    <value>This bar has chord changes or section boundaries outside the grid. It is protected to preserve timing. You can edit other bars.</value>
+  </data>
+  <data name="SmartChord_ClearBar" xml:space="preserve">
+    <value>Clear bar</value>
+  </data>
+  <data name="SmartChord_PreviousBar" xml:space="preserve">
+    <value>Previous bar</value>
+  </data>
+  <data name="SmartChord_NextBar" xml:space="preserve">
+    <value>Next bar</value>
+  </data>
+  <data name="SmartChord_SaveFailed" xml:space="preserve">
+    <value>The chords could not be stored in the project. The editor remains open and retains your entries.</value>
+  </data>
+  <data name="SmartChord_Saved" xml:space="preserve">
+    <value>Chords stored in the project. Save the project to keep them after closing AF.MIXER.</value>
+  </data>
 </root>

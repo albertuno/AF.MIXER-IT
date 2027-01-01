@@ -24569,4 +24569,79 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
   <data name="ChordGenerator_InsertHint" xml:space="preserve">
     <value>Aggiunge note dalla posizione di inserimento dell’assistente e allunga la clip se necessario. Non cancella le note esistenti. Usa il metro iniziale del progetto.</value>
   </data>
+  <data name="SmartChord_Title" xml:space="preserve">
+    <value>Traccia accordi</value>
+  </data>
+  <data name="SmartChord_Hint" xml:space="preserve">
+    <value>Una sola sigla all’inizio di ogni sezione. Doppio clic: modifica gli accordi della sezione, battuta per battuta. Tasto destro: azioni e generazione. Il MIDI rimane invariato.</value>
+  </data>
+  <data name="SmartChord_Actions" xml:space="preserve">
+    <value>Azioni accordi alla posizione di riproduzione</value>
+  </data>
+  <data name="SmartChord_Edit" xml:space="preserve">
+    <value>Modifica accordi della sezione</value>
+  </data>
+  <data name="SmartChord_Delete" xml:space="preserve">
+    <value>Elimina accordi della battuta</value>
+  </data>
+  <data name="SmartChord_Copy" xml:space="preserve">
+    <value>Copia accordi della battuta</value>
+  </data>
+  <data name="SmartChord_Paste" xml:space="preserve">
+    <value>Incolla accordi nella battuta</value>
+  </data>
+  <data name="SmartChord_Move" xml:space="preserve">
+    <value>Sposta accordi della battuta…</value>
+  </data>
+  <data name="SmartChord_MovePrompt" xml:space="preserve">
+    <value>Battuta di destinazione (1–10000):</value>
+  </data>
+  <data name="SmartChord_InvalidBar" xml:space="preserve">
+    <value>Inserisci un numero di battuta da 1 a 10000.</value>
+  </data>
+  <data name="SmartChord_GenerateSection" xml:space="preserve">
+    <value>Genera accordi per questa sezione</value>
+  </data>
+  <data name="SmartChord_Generate4" xml:space="preserve">
+    <value>Genera 4 battute</value>
+  </data>
+  <data name="SmartChord_Generate8" xml:space="preserve">
+    <value>Genera 8 battute</value>
+  </data>
+  <data name="SmartChord_SymbolPrompt" xml:space="preserve">
+    <value>Sigla accordo, es. C, Am, F#maj7, Bb7, Dsus4:</value>
+  </data>
+  <data name="SmartChord_Invalid" xml:space="preserve">
+    <value>Sigla non valida. Usa C–B, # o b, e facoltativamente m, 7, maj7, m7, dim, aug, sus2, sus4, m7b5 o 5.</value>
+  </data>
+  <data name="SmartChord_Replace" xml:space="preserve">
+    <value>Sostituire gli accordi presenti in questo intervallo? Le note MIDI non cambieranno.</value>
+  </data>
+  <data name="SmartChord_InvalidRange" xml:space="preserve">
+    <value>Impossibile generare accordi per questo intervallo (massimo 4096 battute).</value>
+  </data>
+  <data name="SmartChord_BarTitle" xml:space="preserve">
+    <value>Battuta {0} · {1}/{2}   ({3} di {4})</value>
+  </data>
+  <data name="SmartChord_BarHint" xml:space="preserve">
+    <value>8 caselle per movimento; in 4/4 sono 4 righe. Le caselle vuote prolungano l’accordo precedente; "-" interrompe l’accordo. Usa le frecce per cambiare battuta. OK salva tutte le modifiche della sezione.</value>
+  </data>
+  <data name="SmartChord_OffGrid" xml:space="preserve">
+    <value>Questa battuta ha accordi o confini di sezione fuori dalla griglia. È protetta per non alterarne il ritmo. Puoi passare alle altre battute.</value>
+  </data>
+  <data name="SmartChord_ClearBar" xml:space="preserve">
+    <value>Svuota battuta</value>
+  </data>
+  <data name="SmartChord_PreviousBar" xml:space="preserve">
+    <value>Battuta precedente</value>
+  </data>
+  <data name="SmartChord_NextBar" xml:space="preserve">
+    <value>Battuta successiva</value>
+  </data>
+  <data name="SmartChord_SaveFailed" xml:space="preserve">
+    <value>Impossibile memorizzare gli accordi nel progetto. La finestra rimane aperta e conserva gli inserimenti.</value>
+  </data>
+  <data name="SmartChord_Saved" xml:space="preserve">
+    <value>Accordi memorizzati nel progetto. Salva il progetto per conservarli anche dopo la chiusura di AF.MIXER.</value>
+  </data>
 </root>

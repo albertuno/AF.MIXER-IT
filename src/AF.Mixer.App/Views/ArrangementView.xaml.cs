@@ -314,6 +314,35 @@ public partial class ArrangementView : UserControl
         menu.IsOpen = true;
     }
 
+    private void ChordLane_EditRequestedAtBeat(object? sender, double beat) => ViewModel?.EditChordAt(beat);
+
+    private void ChordLane_ContextMenuRequestedAtBeat(object? sender, double beat) => OpenChordMenu(ChordLane, beat, System.Windows.Controls.Primitives.PlacementMode.MousePoint);
+
+    private void ChordActions_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement element && ViewModel is { } arrangement)
+        {
+            OpenChordMenu(element, arrangement.PlayheadBeat, System.Windows.Controls.Primitives.PlacementMode.Bottom);
+        }
+    }
+
+    private void OpenChordMenu(FrameworkElement target, double beat, System.Windows.Controls.Primitives.PlacementMode placement)
+    {
+        if (ViewModel is not { } arrangement)
+        {
+            return;
+        }
+
+        ContextMenu menu = new()
+        {
+            Style = (Style)FindResource("ContextMenu.Bound"),
+            ItemsSource = arrangement.ChordMenuAt(beat),
+            PlacementTarget = target,
+            Placement = placement,
+        };
+        menu.IsOpen = true;
+    }
+
     // Klang oder Datei aus dem Browser (oder dem Explorer) auf eine Spur ziehen: Klang der Spur ersetzen.
     private void TrackRow_DragOver(object sender, DragEventArgs dragEventArguments)
     {

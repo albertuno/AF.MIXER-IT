@@ -162,6 +162,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             SectionMenuProvider = BuildSectionMenu,
             RenameSectionRequested = RenameSectionAt,
+            ChordMenuProvider = BuildChordMenu,
+            EditChordRequested = EditChordAt,
         };
         TempoTrack = new TempoTrackViewModel(() => _project ?? new ProjectDocument(), UndoHistory, OnTempoMapChanged, _localizationService);
         Arrangement.TempoTrack = TempoTrack;

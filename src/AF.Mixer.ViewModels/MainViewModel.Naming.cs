@@ -116,6 +116,7 @@ public sealed partial class MainViewModel
             }
 
             entries.Add(MenuEntryViewModel.Submenu(_localizationService["Section_Length"], lengths));
+            entries.Add(MenuEntryViewModel.Item(_localizationService["SmartChord_GenerateSection"], new RelayCommand(() => GenerateSectionChords(beat))));
             entries.Add(MenuEntryViewModel.Separator());
             entries.Add(MenuEntryViewModel.Item(_localizationService["Section_Delete"], new RelayCommand(() =>
                 EditSections("Edit_DeleteSection", sections => sections.RemoveAt(sectionIndex)))));

@@ -54,7 +54,7 @@ public static class ChordProgressionGenerator
     public static IReadOnlyList<Chord> Generate(int tonic, int scaleIndex, int bars, Random random)
     {
         ArgumentNullException.ThrowIfNull(random);
-        if (bars is not (4 or 8))
+        if (bars is < 1 or > 4096)
         {
             throw new ArgumentOutOfRangeException(nameof(bars));
         }
@@ -78,17 +78,17 @@ public static class ChordProgressionGenerator
 
             // Prefer a stable return to the tonic at the end; avoid consecutive duplicates.
             if (i == bars - 1)
-{
-    if (previous != 1)
-    {
-        weights[0] += 12;
-    }
+            {
+                if (previous != 1)
+                {
+                    weights[0] += 12;
+                }
 
-    if (previous != 5)
-    {
-        weights[4] += 5;
-    }
-}
+                if (previous != 5)
+                {
+                    weights[4] += 5;
+                }
+            }
 
             // In modes with a diminished or augmented fifth-degree triad, use it more cautiously.
             for (int j = 0; j < weights.Length; j++)

@@ -200,6 +200,7 @@
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
@@ -347,9 +348,34 @@
     </Border>
     </StackPanel>
 
+    <!-- Global harmonic guide, aligned with the section ruler. -->
+    <Border Grid.Row="1" Grid.Column="0" Height="42" Background="{DynamicResource Brush.Surface.Panel}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,1" Padding="10,0"
+            ToolTip="{loc:Loc SmartChord_Hint}">
+      <DockPanel VerticalAlignment="Center">
+        <Button DockPanel.Dock="Right" Style="{StaticResource Button.MenuText}" Content="⋯" Padding="8,4"
+                Click="ChordActions_Click" ToolTip="{loc:Loc SmartChord_Actions}" AutomationProperties.Name="{loc:Loc SmartChord_Actions}" />
+        <StackPanel>
+          <TextBlock Text="{loc:Loc SmartChord_Title}" Style="{StaticResource Text.Small}" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding ActiveChordText}" Style="{StaticResource Text.Caption}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Border.LauncherColumn}" />
+    <Border Grid.Row="1" Grid.Column="2" Height="42" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1">
+      <controls:ChordLaneView x:Name="ChordLane" ChordTrack="{Binding ChordTrack}" ActiveChordRegionStart="{Binding ActiveChordRegionStart}" Sections="{Binding Sections}"
+           PixelsPerBeat="{Binding PixelsPerBeat}" HorizontalOffsetBeats="{Binding HorizontalOffsetBeats}"
+           BeatsPerBar="{Binding BeatsPerBar}" Meter="{Binding Meter}" ClipToBounds="True"
+           Background="{DynamicResource Brush.Surface.Lane}" BarLineBrush="{DynamicResource Brush.Border}"
+           BeatLineBrush="{DynamicResource Brush.Lane.Line}" TextBrush="{DynamicResource Brush.Text.Primary}"
+           AccentBrush="{DynamicResource Brush.Accent}" LabelFontSize="13"
+           ToolTip="{loc:Loc SmartChord_Hint}" AutomationProperties.Name="{loc:Loc SmartChord_Title}"
+           ContextMenuRequestedAtBeat="ChordLane_ContextMenuRequestedAtBeat" EditRequestedAtBeat="ChordLane_EditRequestedAtBeat" />
+    </Border>
+
     <!-- Tempospur (ein- und ausblendbar, mit Tempowechseln automatisch sichtbar): links Tempo des gewählten Punkts,
          rechts die Kurve mit Punkten und Taktartwechseln -->
-    <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource Brush.Surface.Panel}" BorderBrush="{DynamicResource Brush.Border}"
+    <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource Brush.Surface.Panel}" BorderBrush="{DynamicResource Brush.Border}"
             BorderThickness="0,0,1,1" Padding="12,0" Height="{StaticResource Size.TempoLane}" loc:ContextHelp.Key="Help_TempoTrack"
             Visibility="{Binding TempoTrack.IsVisible, Converter={StaticResource BooleanToVisibility}}">
       <Border.Style>
@@ -369,10 +395,10 @@
         </StackPanel>
       </DockPanel>
     </Border>
-    <Border Grid.Row="1" Grid.Column="1" Visibility="{Binding TempoTrack.IsVisible, Converter={StaticResource BooleanToVisibility}}">
+    <Border Grid.Row="2" Grid.Column="1" Visibility="{Binding TempoTrack.IsVisible, Converter={StaticResource BooleanToVisibility}}">
       <Border Style="{StaticResource Border.LauncherColumn}" />
     </Border>
-    <Border Grid.Row="1" Grid.Column="2" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Height="{StaticResource Size.TempoLane}"
+    <Border Grid.Row="2" Grid.Column="2" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Height="{StaticResource Size.TempoLane}"
             Visibility="{Binding TempoTrack.IsVisible, Converter={StaticResource BooleanToVisibility}}">
       <controls:TempoLaneView TempoTrack="{Binding TempoTrack}"
                               PixelsPerBeat="{Binding PixelsPerBeat}"
@@ -384,7 +410,7 @@
     </Border>
 
     <!-- Spuren: Kopf links, Lane rechts -->
-    <ScrollViewer x:Name="RowsScroller" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" VerticalScrollBarVisibility="Auto"
+    <ScrollViewer x:Name="RowsScroller" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled" Focusable="False" AllowDrop="True" loc:BrowserDropTarget.Kinds="All">
       <StackPanel>
         <!-- Zeilen: Spuren und Gruppenbusse (Ordner, auf- und zuklappbar); Return-Busse erscheinen nicht -->
@@ -719,20 +745,20 @@
     </ScrollViewer>
 
     <!-- Abspiellinie über Lineal, Tempospur und Lanes -->
-    <Canvas Grid.Row="0" Grid.RowSpan="3" Grid.Column="2" IsHitTestVisible="False" ClipToBounds="True">
+    <Canvas Grid.Row="0" Grid.RowSpan="4" Grid.Column="2" IsHitTestVisible="False" ClipToBounds="True">
       <Rectangle Width="2" Fill="{DynamicResource Brush.Accent}"
                  Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Canvas}}"
                  Canvas.Left="{Binding PlayheadPixelX}" />
     </Canvas>
 
     <!-- Horizontaler Ausschnitt -->
-    <ScrollBar Grid.Row="3" Grid.Column="2" Style="{StaticResource ScrollBar.Timeline}"
+    <ScrollBar Grid.Row="4" Grid.Column="2" Style="{StaticResource ScrollBar.Timeline}"
                Minimum="0" Maximum="{Binding ScrollMaximumBeats}" ViewportSize="{Binding VisibleBeats}"
                Value="{Binding HorizontalOffsetBeats, Mode=TwoWay}" SmallChange="1" LargeChange="16" />
-    <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Background="{DynamicResource Brush.Surface.Panel}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0" />
+    <Border Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Background="{DynamicResource Brush.Surface.Panel}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0" />
 
     <!-- Rechter Rand der Spurköpfe: ziehen ändert ihre Breite (je Stufe gemerkt); liegt über allen Zeilen -->
-    <Thumb Grid.Row="0" Grid.RowSpan="4" Grid.Column="0" HorizontalAlignment="Right" Width="6" Margin="0,0,-3,0" Cursor="SizeWE"
+    <Thumb Grid.Row="0" Grid.RowSpan="5" Grid.Column="0" HorizontalAlignment="Right" Width="6" Margin="0,0,-3,0" Cursor="SizeWE"
            DragDelta="TrackHeaderThumb_DragDelta" DragCompleted="TrackHeaderThumb_DragCompleted"
            loc:ContextHelp.Title="{loc:Loc Arrangement_ResizeTrackHeaders}" AutomationProperties.Name="{loc:Loc Arrangement_ResizeTrackHeaders}" loc:ContextHelp.Key="Help_TrackHeaderResize">
       <Thumb.Template>

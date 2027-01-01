@@ -62,6 +62,8 @@ public static class ProjectSerializer
                 $"The project was saved with a newer AF.MIXER (format {projectDocument.FileFormatVersion}).");
         }
 
+        projectDocument.ChordTrack ??= [];
+
         // Ein ausdrückliches null aus einer fremden Datei: wie ein älteres Projekt behandeln (Quelle Interface).
         foreach (TrackDefinition track in projectDocument.Tracks)
         {

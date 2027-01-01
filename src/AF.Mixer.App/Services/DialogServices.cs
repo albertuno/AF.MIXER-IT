@@ -3,6 +3,7 @@ using AF.Mixer.App.Views;
 using AF.Mixer.Engine.Playback;
 using AF.Mixer.Model;
 using AF.Mixer.ViewModels;
+using AF.Mixer.ViewModels.Editing;
 using AF.Mixer.ViewModels.Menus;
 using AF.Mixer.ViewModels.Services;
 using Microsoft.Win32;
@@ -325,6 +326,17 @@ public sealed class DialogService : IDialogService
     {
         PromptWindow window = new(title, label, initialText) { Owner = FileDialogService.DialogOwner() };
         return window.ShowDialog() == true ? window.Text : null;
+    }
+
+    /// <inheritdoc />
+    public bool PromptChordSection(string title, string hint, string invalidMessage, string lockedMessage, string saveFailedMessage,
+        string pageFormat, IReadOnlyList<ChordBarPage> pages, int selectedPage, Func<int, IReadOnlyDictionary<int, string[]>, bool> commit)
+    {
+        ChordBarWindow window = new(title, hint, invalidMessage, lockedMessage, saveFailedMessage, pageFormat, pages, selectedPage, commit)
+        {
+            Owner = FileDialogService.DialogOwner(),
+        };
+        return window.ShowDialog() == true;
     }
 
     /// <inheritdoc />

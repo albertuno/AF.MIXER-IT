@@ -1,7 +1,8 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using AF.Mixer.Engine.Export;
 using AF.Mixer.Engine.Playback;
 using AF.Mixer.ViewModels.Menus;
+using AF.Mixer.ViewModels.Editing;
 
 namespace AF.Mixer.ViewModels.Services;
 
@@ -322,6 +323,10 @@ public interface IDialogService
 
     /// <summary>Fragt nach einem kurzen Text (z. B. einem Namen); null bei Abbruch.</summary>
     string? PromptText(string title, string label, string initialText);
+
+    /// <summary>Edits a section; the commit callback must succeed before the editor closes with OK.</summary>
+    bool PromptChordSection(string title, string hint, string invalidMessage, string lockedMessage, string saveFailedMessage,
+        string pageFormat, IReadOnlyList<ChordBarPage> pages, int selectedPage, Func<int, IReadOnlyDictionary<int, string[]>, bool> commit) => false;
 
     /// <summary>
     /// Fragt nach einem kurzen Text und lässt darunter in Auswahlfeldern je einen Eintrag wählen (z. B. Name, Art und

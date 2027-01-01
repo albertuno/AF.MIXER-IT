@@ -124,7 +124,7 @@ public sealed class SectionViewModel : ObservableObject, IDisposable
 /// <summary>
 /// Arrangement-Ansicht: Zoom, horizontaler Ausschnitt, Abspielposition, Song-Abschnitte und Spuren.
 /// </summary>
-public sealed class ArrangementViewModel : ObservableObject
+public sealed partial class ArrangementViewModel : ObservableObject
 {
     private const double MinimumPixelsPerBeat = 4.0;
     private const double MaximumPixelsPerBeat = 240.0;
@@ -398,7 +398,13 @@ public sealed class ArrangementViewModel : ObservableObject
     public MeterMap Meter
     {
         get => _meter;
-        private set => SetProperty(ref _meter, value);
+        private set
+        {
+            if (SetProperty(ref _meter, value))
+            {
+                RefreshActiveChord();
+            }
+        }
     }
 
     /// <summary>Tempospur (Punkte, Taktartwechsel, Ein-/Ausblenden).</summary>
@@ -470,6 +476,7 @@ public sealed class ArrangementViewModel : ObservableObject
             if (SetProperty(ref _playheadBeat, value))
             {
                 OnPropertyChanged(nameof(PlayheadPixelX));
+                RefreshActiveChord();
             }
         }
     }
@@ -562,6 +569,8 @@ public sealed class ArrangementViewModel : ObservableObject
         {
             Sections.Add(new SectionViewModel(section, localizationService));
         }
+
+        RefreshActiveChord();
     }
 
     /// <summary>Lädt Abschnitte und Spuren eines Projekts.</summary>
@@ -577,13 +586,14 @@ public sealed class ArrangementViewModel : ObservableObject
         }
 
         _project = projectDocument;
+        ReloadChordTrack(projectDocument);
         _localizationService = localizationService;
         _busChannels = [];
         RebuildRows();
 
         Meter = MeterMap.FromProject(projectDocument);
         BeatsPerBar = Meter.StartBeatsPerBar;
-        _projectLengthBeats = Math.Max(16.0, projectDocument.CalculateLengthInBeats());
+        _projectLengthBeats = Math.Max(16.0, SmartChordTrack.TimelineLength(projectDocument));
         _horizontalOffsetBeats = 0.0;
         RaiseViewportDependentPropertiesChanged();
         OnPropertyChanged(nameof(HorizontalOffsetBeats));
@@ -823,7 +833,7 @@ public sealed class ArrangementViewModel : ObservableObject
     /// <summary>Übernimmt die neue Projektlänge nach einer Bearbeitung (die Zeitleiste wächst mit).</summary>
     public void RefreshProjectLength(ProjectDocument projectDocument)
     {
-        _projectLengthBeats = Math.Max(16.0, projectDocument.CalculateLengthInBeats());
+        _projectLengthBeats = Math.Max(16.0, SmartChordTrack.TimelineLength(projectDocument));
         RaiseViewportDependentPropertiesChanged();
         if (_selectedClip is not null && !_selectedClip.Track.Clips.Contains(_selectedClip))
         {
