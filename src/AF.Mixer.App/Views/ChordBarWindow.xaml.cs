@@ -14,6 +14,90 @@ namespace AF.Mixer.App.Views;
 public partial class ChordBarWindow : ChromeWindow
 {
     private readonly List<TextBox> _fields = [];
+    private readonly List<TextBox> _probabilityFields = [];
+    private static readonly Brush EvenColumnBrush = new SolidColorBrush(Color.FromRgb(89, 92, 99));
+    private static readonly int[] s_columnPercentages = LoadColumnPercentages();
+    private static string ProbabilityPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AF.MIXER", "ChordColumnPercentages.txt");
+
+    private static int[] LoadColumnPercentages()
+    {
+        try
+        {
+            int[] values = File.ReadAllText(ProbabilityPath).Split(',').Select(value =>
+                int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int number) ? number : 0).ToArray();
+            if (values.Length == SmartChordTrack.SlotsPerBeat && values.All(value => value is >= 1 and <= 100))
+            {
+                return values;
+            }
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+
+        return [65, 1, 5, 1, 25, 1, 5, 1];
+    }
+
+    private void BuildProbabilityFields()
+    {
+        for (int column = 0; column < SmartChordTrack.SlotsPerBeat; column++)
+        {
+            var field = new TextBox
+            {
+                Style = (Style)FindResource("ChordCell"),
+                Text = s_columnPercentages[column].ToString(CultureInfo.InvariantCulture),
+                TextAlignment = TextAlignment.Center,
+                MinHeight = 28, Margin = new Thickness(3, 0, 3, 0), MaxLength = 3,
+                ToolTip = LocalizationService.Instance["SmartChord_ColumnProbabilityHint"],
+            };
+            if (column % 2 == 1)
+            {
+                field.Background = EvenColumnBrush;
+                field.Foreground = Brushes.White;
+            }
+            System.Windows.Automation.AutomationProperties.SetName(field, LocalizationService.Instance["SmartChord_ColumnProbability"] + " " + (column + 1));
+            _probabilityFields.Add(field);
+            field.LostKeyboardFocus += (_, _) => SaveProbabilities();
+            field.PreviewKeyDown += (_, args) =>
+            {
+                if (args.Key == Key.Enter)
+                {
+                    args.Handled = true;
+                    SaveProbabilities();
+                }
+            };
+            ProbabilityHost.Children.Add(field);
+        }
+    }
+
+    private bool SaveProbabilities()
+    {
+        int[] values = _probabilityFields.Select(field =>
+            int.TryParse(field.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int result) ? result : 0).ToArray();
+        if (values.Length != SmartChordTrack.SlotsPerBeat || values.Any(value => value is < 1 or > 100))
+        {
+            ValidationText.Text = LocalizationService.Instance["SmartChord_InvalidProbability"];
+            ValidationText.Visibility = Visibility.Visible;
+            return false;
+        }
+        if (ValidationText.Text == LocalizationService.Instance["SmartChord_InvalidProbability"])
+        {
+            ValidationText.Visibility = Visibility.Collapsed;
+        }
+        if (values.SequenceEqual(s_columnPercentages))
+        {
+            return true;
+        }
+
+        values.CopyTo(s_columnPercentages, 0);
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(ProbabilityPath)!);
+            File.WriteAllText(ProbabilityPath, string.Join(",", values));
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+
+        return true;
+    }
     private readonly Dictionary<int, string[]> _edits = [];
     private IReadOnlyList<ChordBarPage> _pages;
     private readonly string _invalidMessage;
@@ -62,6 +146,8 @@ public partial class ChordBarWindow : ChromeWindow
         _saveFailedMessage = saveFailedMessage;
         _commit = commit;
         _audition = audition;
+        ChordTempoControl.DataContext = audition?.TempoOwner;
+        BuildProbabilityFields();
         MaxHeight = Math.Min(760, SystemParameters.WorkArea.Height - 24);
         Width = Math.Min(1100, SystemParameters.WorkArea.Width - 24);
         AuditionTrackText.Text = LocalizationService.Instance["SmartChord_SoloRequired"];
@@ -82,9 +168,9 @@ public partial class ChordBarWindow : ChromeWindow
         StyleBox.ItemsSource = Enum.GetValues<ChordGenerationStyle>()
             .Select(style => LocalizationService.Instance["SmartChord_Style_" + style]).ToArray();
         StyleBox.SelectedIndex = 0;
-        PaletteRootBox.ItemsSource = new[] { LocalizationService.Instance["SmartChord_Recommended"] }
+        BassBox.ItemsSource = new[] { LocalizationService.Instance["SmartChord_NoBassNote"] }
             .Concat(Enumerable.Range(0, 12).Select(pitch => ChordTheory.PitchClassName(pitch, CultureInfo.InvariantCulture))).ToArray();
-        PaletteRootBox.SelectedIndex = 0;
+        BassBox.SelectedIndex = 0;
         int rows = pages.Sum(SmartChordTrack.RowCount);
         FirstFour.IsEnabled = rows >= 4;
         FirstEight.IsEnabled = rows >= 8;
@@ -154,6 +240,7 @@ public partial class ChordBarWindow : ChromeWindow
                     Margin = new Thickness(3, 0, 3, 0),
                     IsEnabled = page.Slots is not null && slot >= page.FirstSlot && slot < page.EndSlot,
                     AllowDrop = true,
+                    Tag = slot,
                 };
                 System.Windows.Automation.AutomationProperties.SetName(field, rowNumber + "." + (column + 1).ToString(CultureInfo.CurrentUICulture));
                 field.GotKeyboardFocus += (_, _) => SelectField(field);
@@ -508,13 +595,46 @@ public partial class ChordBarWindow : ChromeWindow
 
     private static readonly string[] ColorKeys = ["SmartChord_ColorGreen", "SmartChord_ColorAmber", "SmartChord_ColorRed"];
 
-    private int Compatibility(int root, ChordQuality quality) =>
-        Math.Min(2, ChordProgressionGenerator.OutsideScaleCount(root, quality, RootBox.SelectedIndex, ScaleBox.SelectedIndex));
+    private int Compatibility(int root, ChordQuality quality, int? bass = null)
+    {
+        int outside = ChordProgressionGenerator.OutsideScaleCount(root, quality, RootBox.SelectedIndex, ScaleBox.SelectedIndex);
+        if (bass is int pitch && !ChordTheory.IntervalsOf(quality).Any(interval => (root + interval) % 12 == pitch)
+            && !ChordProgressionGenerator.Harmonize(RootBox.SelectedIndex, ScaleBox.SelectedIndex).Any(chord => chord.RootPitchClass == pitch))
+        {
+            outside++;
+        }
+
+        return Math.Min(2, outside);
+    }
 
     private void ColorField(TextBox field)
     {
-        if (_highlightedChordSlot >= 0 && _highlightedChordSlot < _fields.Count
-            && ReferenceEquals(field, _fields[_highlightedChordSlot]))
+        bool evenColumn = field.Tag is int slot && slot % SmartChordTrack.SlotsPerBeat % 2 == 1;
+        bool active = _highlightedChordSlot >= 0 && _highlightedChordSlot < _fields.Count
+            && ReferenceEquals(field, _fields[_highlightedChordSlot]);
+        if (evenColumn)
+        {
+            field.Background = EvenColumnBrush;
+            field.Foreground = active ? Brushes.Gold : Brushes.White;
+            field.CaretBrush = Brushes.White;
+            if (active)
+            {
+                field.BorderBrush = Brushes.Gold;
+                field.BorderThickness = new Thickness(3);
+            }
+            if (RootBox.SelectedIndex >= 0 && ScaleBox.SelectedIndex >= 0
+                && SmartChordTrack.TryParseSymbol(field.Text, 0, 1, out var evenChord) && evenChord is not null)
+            {
+                field.ToolTip = LocalizationService.Instance[ColorKeys[Compatibility(evenChord.RootPitchClass, Enum.Parse<ChordQuality>(evenChord.QualityKey), evenChord.BassPitchClass)]];
+            }
+            else
+            {
+                field.ClearValue(FrameworkElement.ToolTipProperty);
+            }
+            return;
+        }
+
+        if (active)
         {
             field.Background = Brushes.Gold;
             field.Foreground = Brushes.Black;
@@ -525,7 +645,7 @@ public partial class ChordBarWindow : ChromeWindow
         if (RootBox.SelectedIndex >= 0 && ScaleBox.SelectedIndex >= 0
             && SmartChordTrack.TryParseSymbol(field.Text, 0, 1, out var chord) && chord is not null)
         {
-            int color = Compatibility(chord.RootPitchClass, Enum.Parse<ChordQuality>(chord.QualityKey));
+            int color = Compatibility(chord.RootPitchClass, Enum.Parse<ChordQuality>(chord.QualityKey), chord.BassPitchClass);
             field.Background = ChordColors[color];
             field.Foreground = Brushes.White;
             field.CaretBrush = Brushes.White;
@@ -542,53 +662,51 @@ public partial class ChordBarWindow : ChromeWindow
 
     private void ScaleChanged(object sender, SelectionChangedEventArgs eventArguments)
     {
-        if (RootBox is null || ScaleBox is null || Palette is null || PaletteRootBox is null
-            || RootBox.SelectedIndex < 0 || ScaleBox.SelectedIndex < 0 || PaletteRootBox.SelectedIndex < 0)
+        if (RootBox is null || ScaleBox is null || Palette is null
+            || BassBox is null || RootBox.SelectedIndex < 0 || ScaleBox.SelectedIndex < 0 || BassBox.SelectedIndex < 0)
         {
             return;
         }
 
         Palette.Children.Clear();
-        bool recommended = PaletteRootBox.SelectedIndex == 0;
-        IEnumerable<int> roots = recommended
-            ? ChordProgressionGenerator.Harmonize(RootBox.SelectedIndex, ScaleBox.SelectedIndex).Select(chord => chord.RootPitchClass)
-            : [PaletteRootBox.SelectedIndex - 1];
-        foreach (int root in roots)
+        int? bass = BassBox.SelectedIndex == 0 ? null : BassBox.SelectedIndex - 1;
+        // Use the tonic and scale from the main selectors. Keep chromatic roots
+        // and every chord quality available, with compatible chords first.
+        IEnumerable<int> roots = ChordProgressionGenerator.Harmonize(RootBox.SelectedIndex, ScaleBox.SelectedIndex)
+            .Select(chord => chord.RootPitchClass)
+            .Concat(Enumerable.Range(0, 12))
+            .Distinct();
+        ChordQuality[] qualities = Enum.GetValues<ChordQuality>();
+        var options = roots.SelectMany(root => qualities.Select(quality =>
+            (Root: root, Quality: quality, Color: Compatibility(root, quality, bass))))
+            .OrderBy(option => option.Color);
+        foreach (var (root, quality, color) in options)
         {
-            foreach (ChordQuality quality in Enum.GetValues<ChordQuality>().OrderBy(quality => Compatibility(root, quality)))
+            string symbol = SmartChordTrack.Symbol(new AF.Mixer.Model.SongChord(0, 1, root, quality.ToString()) { BassPitchClass = bass });
+            Button button = new()
             {
-                int color = Compatibility(root, quality);
-                if (recommended && color != 0)
+                Content = symbol, Style = (Style)FindResource("Button.Secondary"), Margin = new Thickness(2),
+                MinWidth = 65, MinHeight = 32, Background = ChordColors[color], Foreground = Brushes.White,
+                ToolTip = LocalizationService.Instance[ColorKeys[color]],
+            };
+            button.AddHandler(UIElement.PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler((_, args) => BeginPalettePointer(button, args)), true);
+            button.AddHandler(UIElement.PreviewMouseMoveEvent, new MouseEventHandler((_, args) => MovePalettePointer(button, symbol, args)), true);
+            button.AddHandler(UIElement.PreviewMouseLeftButtonUpEvent, new MouseButtonEventHandler((_, _) => EndPalettePointer(button)), true);
+            button.LostMouseCapture += (_, _) => EndPalettePointer(button);
+            button.Click += (_, _) =>
+            {
+                if (CanEditCells && _paletteDragSymbol is null && _selectedField is { IsEnabled: true } field)
                 {
-                    continue;
-                }
-
-                string symbol = new Chord(root, quality, 0).Name(CultureInfo.InvariantCulture);
-                Button button = new()
-                {
-                    Content = symbol, Style = (Style)FindResource("Button.Secondary"), Margin = new Thickness(2),
-                    MinWidth = 65, MinHeight = 32, Background = ChordColors[color], Foreground = Brushes.White,
-                    ToolTip = LocalizationService.Instance[ColorKeys[color]],
-                };
-                button.AddHandler(UIElement.PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler((_, args) => BeginPalettePointer(button, args)), true);
-                button.AddHandler(UIElement.PreviewMouseMoveEvent, new MouseEventHandler((_, args) => MovePalettePointer(button, symbol, args)), true);
-                button.AddHandler(UIElement.PreviewMouseLeftButtonUpEvent, new MouseButtonEventHandler((_, _) => EndPalettePointer(button)), true);
-                button.LostMouseCapture += (_, _) => EndPalettePointer(button);
-                button.Click += (_, _) =>
-                {
-                    if (CanEditCells && _paletteDragSymbol is null && _selectedField is { IsEnabled: true } field)
+                    field.Text = symbol;
+                    field.Focus();
+                    field.SelectAll();
+                    if (_audition?.IsSongPlaying() == true)
                     {
-                        field.Text = symbol;
-                        field.Focus();
-                        field.SelectAll();
-                        if (_audition?.IsSongPlaying() == true)
-                        {
-                            CommitChanges();
-                        }
+                        CommitChanges();
                     }
-                };
-                Palette.Children.Add(button);
-            }
+                }
+            };
+            Palette.Children.Add(button);
         }
 
         foreach (TextBox field in _fields)
@@ -599,18 +717,18 @@ public partial class ChordBarWindow : ChromeWindow
 
     private void GenerateButton_Click(object sender, RoutedEventArgs eventArguments)
     {
-        if (!SavePage())
+        if (!SaveProbabilities() || !SavePage())
         {
             return;
         }
 
         int count = SelectedRows > 0 ? SelectedRows : _pages.Sum(SmartChordTrack.RowCount);
-        int density = Math.Max(0, DensityBox.SelectedIndex);
+        int density = DensityBox.SelectedIndex == 1 ? 8 : 4;
         ChordGenerationStyle style = (ChordGenerationStyle)Math.Max(0, StyleBox.SelectedIndex);
         ChordBarPage[] effective = [.. _pages.Select(page => _edits.TryGetValue(page.BarNumber, out string[]? values)
             ? page with { Slots = values } : page)];
         if (!SmartChordTrack.TryGenerateRows(effective, count, RootBox.SelectedIndex, ScaleBox.SelectedIndex,
-            density, Random.Shared, out Dictionary<int, string[]> generated, style))
+            density, Random.Shared, out Dictionary<int, string[]> generated, style, s_columnPercentages))
         {
             ValidationText.Text = LocalizationService.Instance["SmartChord_GenerateRangeError"];
             ValidationText.Visibility = Visibility.Visible;
@@ -802,6 +920,8 @@ public partial class ChordBarWindow : ChromeWindow
         _highlightedChordSlot = -1;
         if (previousChordSlot >= 0 && previousChordSlot < _fields.Count)
         {
+            _fields[previousChordSlot].ClearValue(Control.BorderBrushProperty);
+            _fields[previousChordSlot].ClearValue(Control.BorderThicknessProperty);
             ColorField(_fields[previousChordSlot]);
         }
 
@@ -863,6 +983,7 @@ public partial class ChordBarWindow : ChromeWindow
             ApplyButton.IsEnabled = false;
             OkButton.IsEnabled = false;
             GenerateButton.IsEnabled = false;
+            ChordTempoControl.IsEnabled = false;
             _auditionTimer.Stop();
             return;
         }

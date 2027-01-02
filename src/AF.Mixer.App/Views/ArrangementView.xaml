@@ -245,21 +245,6 @@
                       Content="{loc:Loc Arrangement_Follow}" IsChecked="{Binding FollowPlayhead}" loc:ContextHelp.Key="Help_Follow"
                       Visibility="{Binding DataContext.Complexity.Arrangement.IsAtLeastStandard, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BooleanToVisibility}}" />
       </StackPanel>
-      <!-- Direct access to the existing, persisted global tooltip setting. -->
-      <ToggleButton Width="Auto" Height="22" Padding="8,0" HorizontalAlignment="Left"
-                    IsChecked="{Binding DataContext.SettingsPage.ShowToolTips, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
-                    AutomationProperties.Name="{loc:Loc Settings_ShowToolTips}" loc:ContextHelp.IsSuppressed="True">
-        <ToggleButton.Style>
-          <Style TargetType="ToggleButton" BasedOn="{StaticResource ToggleButton.Small}">
-            <Setter Property="Content" Value="{loc:Loc SmartChord_ShowHelp}" />
-            <Style.Triggers>
-              <Trigger Property="IsChecked" Value="True">
-                <Setter Property="Content" Value="{loc:Loc Arrangement_HideHelp}" />
-              </Trigger>
-            </Style.Triggers>
-          </Style>
-        </ToggleButton.Style>
-      </ToggleButton>
       </StackPanel>
       </DockPanel>
     </Border>

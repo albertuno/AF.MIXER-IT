@@ -68,10 +68,10 @@
           <ComboBoxItem Content="{loc:Loc SmartChord_WholeSection}"/>
         </ComboBox>
         <TextBlock Text="{loc:Loc SmartChord_PerBar}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-        <ComboBox x:Name="DensityBox" Width="100" SelectedIndex="0" Margin="0,0,10,0" AutomationProperties.Name="{loc:Loc SmartChord_PerBar}">
-          <ComboBoxItem Content="{loc:Loc SmartChord_AutoDensity}"/>
-          <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/><ComboBoxItem Content="4"/>
-          <ComboBoxItem Content="5"/><ComboBoxItem Content="6"/><ComboBoxItem Content="7"/><ComboBoxItem Content="8"/>
+        <ComboBox x:Name="DensityBox" Width="76" SelectedIndex="0" Margin="0,0,10,0"
+                  ToolTip="{loc:Loc SmartChord_ColumnProbabilityHint}" AutomationProperties.Name="{loc:Loc SmartChord_PerBar}">
+          <ComboBoxItem Content="4"/>
+          <ComboBoxItem Content="8"/>
         </ComboBox>
         <Button x:Name="GenerateButton" Style="{StaticResource Button.Primary}" Content="{loc:Loc ChordGenerator_Generate}" IsDefault="False" Click="GenerateButton_Click"/>
       </WrapPanel>
@@ -107,6 +107,7 @@
         <Button x:Name="OctaveUpButton" Style="{StaticResource Button.Secondary}" Content="+" IsDefault="False" Click="OctaveUp_Click" MinWidth="36" AutomationProperties.Name="{loc:Loc SmartChord_OctaveUp}"/>
       </WrapPanel>
       <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
+        <controls:SharedTempoControl x:Name="ChordTempoControl" Margin="0,0,18,0"/>
         <CheckBox x:Name="FollowPlaybackBox" Content="{loc:Loc SmartChord_FollowPlayback}" IsChecked="True" Margin="0,0,18,0"/>
         <CheckBox x:Name="ShowHelpBox" Content="{loc:Loc SmartChord_ShowHelp}" IsChecked="True" Click="ShowHelpBox_Click"/>
       </WrapPanel>
@@ -120,8 +121,10 @@
       <DockPanel Grid.Column="0" Margin="0,0,12,0">
         <StackPanel DockPanel.Dock="Top">
           <TextBlock x:Name="PaletteHintText" Text="{loc:Loc SmartChord_PaletteHint}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,6"/>
-          <ComboBox x:Name="PaletteRootBox" SelectionChanged="ScaleChanged" Margin="0,0,0,6"
-                    AutomationProperties.Name="{loc:Loc SmartChord_PaletteRoot}"/>
+          <DockPanel Margin="0,0,0,6">
+            <TextBlock Text="{loc:Loc SmartChord_BassNote}" ToolTip="{loc:Loc SmartChord_BassNotationHint}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="BassBox" SelectionChanged="ScaleChanged" AutomationProperties.Name="{loc:Loc SmartChord_BassNote}"/>
+          </DockPanel>
           <StackPanel x:Name="ColorLegend">
             <TextBlock Text="{loc:Loc SmartChord_ColorGreen}" Foreground="#FFFFFF" Background="#265B45" Padding="5,2" TextWrapping="Wrap" Margin="0,1"/>
             <TextBlock Text="{loc:Loc SmartChord_ColorAmber}" Foreground="#FFFFFF" Background="#785210" Padding="5,2" TextWrapping="Wrap" Margin="0,1"/>
@@ -140,7 +143,14 @@
           <TextBlock x:Name="SlotText" Style="{StaticResource Text.Caption}"/>
         </StackPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="420">
-          <StackPanel x:Name="RowsHost"/>
+          <StackPanel>
+            <StackPanel x:Name="RowsHost"/>
+            <DockPanel Margin="0,2,0,0">
+              <TextBlock Text="%" Width="42" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"
+                         ToolTip="{loc:Loc SmartChord_ColumnProbabilityHint}"/>
+              <UniformGrid x:Name="ProbabilityHost" Rows="1" Columns="8"/>
+            </DockPanel>
+          </StackPanel>
         </ScrollViewer>
       </DockPanel>
     </Grid>

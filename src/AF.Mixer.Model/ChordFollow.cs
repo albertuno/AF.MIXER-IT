@@ -175,7 +175,7 @@ public static class ChordFollow
     };
 
     private static bool IsValid(SongChord chord) =>
-        chord.RootPitchClass is >= 0 and < 12 && double.IsFinite(chord.StartBeat)
+        chord.RootPitchClass is >= 0 and < 12 && chord.BassPitchClass is (null or (>= 0 and < 12)) && double.IsFinite(chord.StartBeat)
         && chord.StartBeat >= 0 && double.IsFinite(chord.LengthBeats) && chord.LengthBeats > 0
         && double.IsFinite(chord.StartBeat + chord.LengthBeats) && QualityIndex(chord.QualityKey) >= 0;
 
@@ -244,6 +244,13 @@ public static class ChordFollow
 
     private static int MapPitch(int note, Reference source, SongChord target, ChordFollowMode mode)
     {
+        // A slash chord explicitly requests this pitch in the bass part. Keep the rhythm and
+        // nearest octave of each note, while harmony continues to use the written chord root.
+        if (mode == ChordFollowMode.Bass && target.BassPitchClass is int bass)
+        {
+            return InMidiRange(note + SignedInterval(PitchClass(note), bass));
+        }
+
         int[] sourceTones = _qualities[source.Quality];
         int targetQuality = QualityIndex(target.QualityKey);
         int[] targetTones = _qualities[targetQuality];
@@ -461,9 +468,10 @@ public static class ChordFollow
                         SongChord? oldChord = previous.FirstOrDefault(chord => chord.StartBeat <= from && from < chord.StartBeat + chord.LengthBeats);
                         SongChord? newChord = target.FirstOrDefault(chord => chord.StartBeat <= from && from < chord.StartBeat + chord.LengthBeats);
                         int pitch = note.NoteNumber;
-                        if (newChord is not null && (oldChord is null || oldChord.RootPitchClass != newChord.RootPitchClass || oldChord.QualityKey != newChord.QualityKey))
+                        if (newChord is not null && (oldChord is null || oldChord.RootPitchClass != newChord.RootPitchClass || oldChord.QualityKey != newChord.QualityKey
+                            || (mode == ChordFollowMode.Bass && oldChord.BassPitchClass != newChord.BassPitchClass)))
                         {
-                            Reference source = oldChord is null ? local : new Reference(oldChord.RootPitchClass, QualityIndex(oldChord.QualityKey));
+                            Reference source = oldChord is null ? local : new Reference(mode == ChordFollowMode.Bass ? oldChord.BassPitchClass ?? oldChord.RootPitchClass : oldChord.RootPitchClass, QualityIndex(oldChord.QualityKey));
                             pitch = MapPitch(note.NoteNumber, source, newChord, mode);
                         }
 

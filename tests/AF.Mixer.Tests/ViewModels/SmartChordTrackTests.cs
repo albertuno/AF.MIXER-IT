@@ -438,4 +438,80 @@ public sealed class SmartChordTrackTests
         Assert.Equal(2, edits[1].Take(32).Count(value => !string.IsNullOrEmpty(value)));
         Assert.False(SmartChordTrack.TryGenerateRows(pages, 8, 0, 0, 0, new Random(12), out _));
     }
+
+    [Theory]
+    [InlineData("C/F", 5, "Major", 0)]
+    [InlineData("G#/Am7", 9, "Minor7", 8)]
+    [InlineData("E/C6/9", 0, "SixNine", 4)]
+    [InlineData("D/Bbmaj7", 10, "Major7", 2)]
+    [InlineData("C/F7", 5, "Dominant7", 0)]
+    public void SlashChordRoundTrips(string symbol, int root, string quality, int bass)
+    {
+        Assert.True(SmartChordTrack.TryParseSymbol(symbol, 0, 4, out SongChord? chord));
+        Assert.Equal(new SongChord(0, 4, root, quality) { BassPitchClass = bass }, chord);
+        Assert.True(SmartChordTrack.TryParseSymbol(SmartChordTrack.Symbol(chord!), 0, 4, out SongChord? restored));
+        Assert.Equal(chord, restored);
+        Assert.Equal(chord, Assert.Single(ProjectSerializer.FromJson(
+            ProjectSerializer.ToJson(new ProjectDocument { ChordTrack = [chord!] })).ChordTrack));
+    }
+
+    [Theory]
+    [InlineData("C/")]
+    [InlineData("Cm/F")]
+    [InlineData("/F")]
+    [InlineData("C/Ab/Bb")]
+    [InlineData("C/10")]
+    public void InvalidSlashChordIsRejected(string symbol)
+        => Assert.False(SmartChordTrack.TryParseSymbol(symbol, 0, 1, out _));
+
+    [Fact]
+    public void ColumnPercentagesControlExactPositionsIndependentOfStyle()
+    {
+        var meter = MeterMap.Constant(4, 4);
+        ChordBarPage page = SmartChordTrack.ReadPage([], meter, 0, 0, 4);
+        int[] all = [100, 100, 100, 100, 100, 100, 100, 100];
+        foreach (var style in Enum.GetValues<ChordGenerationStyle>())
+        {
+            Assert.True(SmartChordTrack.TryGenerateRows([page], 4, 0, 0, 0, new Random(11), out var edits, style, all));
+            Assert.All(edits[1], value => Assert.False(string.IsNullOrEmpty(value)));
+        }
+        int[] sparse = [100, 1, 1, 1, 100, 1, 1, 1];
+        Assert.True(SmartChordTrack.TryGenerateRows([page], 4, 0, 1, 0, new Random(42), out var selected, ChordGenerationStyle.Jazz, sparse));
+        for (int row = 0; row < 4; row++)
+        {
+            Assert.False(string.IsNullOrEmpty(selected[1][row * 8]));
+            Assert.False(string.IsNullOrEmpty(selected[1][row * 8 + 4]));
+        }
+        Assert.Contains(string.Empty, selected[1]);
+        // A fixed total must remain exact and honor the selected 100% columns.
+        int[] downbeats = [100, 1, 1, 1, 1, 1, 1, 1];
+        foreach (var style in Enum.GetValues<ChordGenerationStyle>())
+        {
+            Assert.True(SmartChordTrack.TryGenerateRows([page], 4, 0, 0, 4, new Random(42), out var four, style, downbeats));
+            Assert.Equal(new[] { 0, 8, 16, 24 }, Enumerable.Range(0, 32).Where(slot => four[1][slot].Length > 0));
+            Assert.True(SmartChordTrack.TryGenerateRows([page], 4, 0, 0, 8, new Random(42), out var eight, style, sparse));
+            Assert.Equal(new[] { 0, 4, 8, 12, 16, 20, 24, 28 }, Enumerable.Range(0, 32).Where(slot => eight[1][slot].Length > 0));
+            // Moving the priority to another column moves the generated starts, except the anchor.
+            int[] shifted = [1, 1, 100, 1, 1, 1, 1, 1];
+            Assert.True(SmartChordTrack.TryGenerateRows([page], 4, 0, 0, 4, new Random(42), out var moved, style, shifted));
+            Assert.Equal(4, moved[1].Count(value => value.Length > 0));
+            Assert.All(Enumerable.Range(1, 31).Where(slot => moved[1][slot].Length > 0), slot => Assert.Equal(2, slot % 8));
+        }
+        // A full probability column is filled on each row, even an offbeat column.
+        int[] offbeat = [1, 100, 1, 1, 1, 1, 1, 100];
+        foreach (var style in Enum.GetValues<ChordGenerationStyle>())
+        {
+            Assert.True(SmartChordTrack.TryGenerateRows([page], 4, 0, 0, 0, new Random(42), out var result, style, offbeat));
+            for (int row = 0; row < 4; row++)
+            {
+                Assert.False(string.IsNullOrEmpty(result[1][row * 8 + 1]));
+                Assert.False(string.IsNullOrEmpty(result[1][row * 8 + 7]));
+            }
+
+            Assert.Contains(string.Empty, result[1]);
+            Assert.True(SmartChordTrack.TryApplyPages([], meter, 0, 4, [page], result, out var saved));
+            Assert.Equal(result[1], SmartChordTrack.ReadPage(saved, meter, 0, 0, 4).Slots!.ToArray());
+        }
+        Assert.False(SmartChordTrack.TryGenerateRows([page], 4, 0, 0, 0, new Random(11), out _, columnPercentages: [0, 1, 1, 1, 1, 1, 1, 1]));
+    }
 }

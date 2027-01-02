@@ -26676,7 +26676,7 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
     <value>Melody (experimental)</value>
   </data>
   <data name="SmartChord_PaletteHint" xml:space="preserve">
-    <value>Drag a chord from the list to a cell, or select a cell and click the chord. Choose a root to see every quality.</value>
+    <value>Drag a chord from the list to a cell, or select a cell and click the chord. The tonic and scale above sort the chords, with the most compatible first. For inversions use bass/chord, for example C/F.</value>
   </data>
   <data name="SmartChord_SelectedSlot" xml:space="preserve">
     <value>Selected: row {0}, cell {1}</value>
@@ -26854,5 +26854,32 @@ AF Mono can sing along: tab “Voice”, set the pitch to “Voice” and hold a
   </data>
   <data name="Arrangement_HideHelp" xml:space="preserve">
     <value>Hide explanations</value>
+  </data>
+  <data name="SmartChord_ColumnProbability" xml:space="preserve">
+    <value>Probability (%)</value>
+  </data>
+  <data name="SmartChord_ColumnProbabilityHint" xml:space="preserve">
+    <value>With a fixed count of 4 or 8 chords, percentages choose positions (1–100). The first cell of the measure is always filled. 100 has priority until the chosen count is reached; 1 is rare. Press Generate after changing the values.</value>
+  </data>
+  <data name="SmartChord_InvalidProbability" xml:space="preserve">
+    <value>Enter eight integers between 1 and 100.</value>
+  </data>
+  <data name="SmartChord_AutoProbability" xml:space="preserve">
+    <value>Positions: probabilities (%)</value>
+  </data>
+  <data name="SmartChord_BassNote" xml:space="preserve">
+    <value>Bass (before /)</value>
+  </data>
+  <data name="SmartChord_NoBassNote" xml:space="preserve">
+    <value>Root (no slash)</value>
+  </data>
+  <data name="SmartChord_TempoRange" xml:space="preserve">
+    <value>Tempo: 30–200 BPM</value>
+  </data>
+  <data name="SmartChord_StyleDensity" xml:space="preserve">
+    <value>Automatic (style)</value>
+  </data>
+  <data name="SmartChord_BassNotationHint" xml:space="preserve">
+    <value>C/F = C bass and F major harmony. AF.MIXER notation: bass/chord.</value>
   </data>
 </root>

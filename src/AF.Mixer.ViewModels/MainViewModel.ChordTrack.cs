@@ -134,7 +134,7 @@ public sealed partial class MainViewModel
         ChordSectionAudition audition = new(Target, CanPlay, PlaySection, StopSong, Position,
             () => IsSessionValid() && engine?.IsPlaying == true,
             () => IsSessionValid() && _project.IsLoopEnabled,
-            SetSectionLoop, IsSessionValid);
+            SetSectionLoop, IsSessionValid, this);
         _dialogService.PromptChordSection(
             title, _localizationService["SmartChord_BarHint"], _localizationService["SmartChord_Invalid"],
             _localizationService["SmartChord_OffGrid"], _localizationService["SmartChord_SaveFailed"],

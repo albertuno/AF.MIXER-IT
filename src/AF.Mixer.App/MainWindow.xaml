@@ -1,4 +1,4 @@
-﻿<controls:ChromeWindow x:Class="AF.Mixer.App.MainWindow"
+<controls:ChromeWindow x:Class="AF.Mixer.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:AF.Mixer.App.Services"
@@ -235,16 +235,11 @@
               <TextBlock Text="{loc:Loc Transport_LengthCaption}" Style="{StaticResource Text.Caption}" />
             </StackPanel>
             <!-- Tempo, Taktart, Tonart: anklicken öffnet die Auswahl (Tempo auch per Mausrad, Umschalt = 0,1) -->
-            <Button Style="{StaticResource Button.HeaderField}" Margin="10,0,0,0" loc:DropDownMenu.OpensOnClick="True" PreviewMouseWheel="Tempo_PreviewMouseWheel"
-                    loc:ContextHelp.Title="{loc:Loc Transport_TempoCaption}" AutomationProperties.Name="{loc:Loc Transport_TempoCaption}" loc:ContextHelp.Key="Help_HeaderTempo">
-              <Button.ContextMenu>
-                <ContextMenu Style="{StaticResource ContextMenu.Bound}" ItemsSource="{Binding TempoMenu}" />
-              </Button.ContextMenu>
-              <StackPanel>
-                <TextBlock Text="{Binding TempoText}" Style="{StaticResource Text.HeaderValue}" />
-                <TextBlock Style="{StaticResource Text.Caption}"><Run Text="{loc:Loc Transport_TempoCaption}" /><Run Text=" ▾" /></TextBlock>
-              </StackPanel>
-            </Button>
+            <controls:SharedTempoControl Margin="10,0,0,0" VerticalAlignment="Center">
+              <controls:SharedTempoControl.ContextMenu>
+                <ContextMenu Style="{StaticResource ContextMenu.Bound}" ItemsSource="{Binding TempoMenu}"/>
+              </controls:SharedTempoControl.ContextMenu>
+            </controls:SharedTempoControl>
             <Button Style="{StaticResource Button.HeaderField}" Margin="4,0,0,0" loc:DropDownMenu.OpensOnClick="True"
                     loc:ContextHelp.Title="{loc:Loc Transport_TimeSignatureCaption}" AutomationProperties.Name="{loc:Loc Transport_TimeSignatureCaption}" loc:ContextHelp.Key="Help_HeaderTimeSignature">
               <Button.ContextMenu>
@@ -362,6 +357,22 @@
     <Border Grid.Row="1" Height="{StaticResource Size.Viewbar}" Padding="12,0"
             Background="Transparent"
             Visibility="{Binding IsNavigationBarVisible, Converter={StaticResource BooleanToVisibility}}">
+      <DockPanel LastChildFill="True">
+      <!-- Direct access to the existing, persisted global tooltip setting. -->
+      <ToggleButton Width="Auto" Height="30" Padding="12,0" Margin="12,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Right"
+                    IsChecked="{Binding SettingsPage.ShowToolTips, Mode=TwoWay}"
+                    AutomationProperties.Name="{loc:Loc Settings_ShowToolTips}" loc:ContextHelp.IsSuppressed="True">
+        <ToggleButton.Style>
+          <Style TargetType="ToggleButton" BasedOn="{StaticResource ToggleButton.Small}">
+            <Setter Property="Content" Value="{loc:Loc SmartChord_ShowHelp}" />
+            <Style.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Content" Value="{loc:Loc Arrangement_HideHelp}" />
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </ToggleButton.Style>
+      </ToggleButton>
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <RadioButton Style="{StaticResource RadioButton.Segment}" GroupName="WorkspaceView" Content="{loc:Loc View_Arrangement}" loc:ContextHelp.Key="Help_ViewArrangement" loc:ContextHelp.CommandId="view.arrangement"
                      IsChecked="{Binding ActiveView, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static viewModels:WorkspaceView.Arrangement}}" />
@@ -418,6 +429,7 @@
           </Button>
         </StackPanel>
       </StackPanel>
+      </DockPanel>
     </Border>
 
     <!-- ===== Inhalt ===== -->

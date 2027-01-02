@@ -1,5 +1,6 @@
 using AF.Mixer.Model;
 using AF.Mixer.Model.Interchange;
+using AF.Mixer.ViewModels.Editing;
 using Xunit;
 
 namespace AF.Mixer.Tests.ViewModels;
@@ -106,5 +107,32 @@ public sealed class ChordFollowTests
         ProjectDocument loaded = ProjectSerializer.FromJson(ProjectSerializer.ToJson(project));
         Assert.True(loaded.Tracks[0].Clips[0].ChordFollowMaterialized);
         Assert.Equal(40, loaded.Tracks[0].Clips[0].Notes[2].NoteNumber);
+    }
+
+    [Fact]
+    public void SlashChordChangesActualBassWithoutChangingHarmony()
+    {
+        var plain = new SongChord(0, 4, 5, "Major");
+        Assert.True(SmartChordTrack.TryParseSymbol("C/F", 0, 4, out SongChord? parsed));
+        var slash = Assert.IsType<SongChord>(parsed);
+        Assert.Equal(5, slash.RootPitchClass);
+        Assert.Equal(0, slash.BassPitchClass);
+        ProjectDocument project = new() { ChordTrack = [plain] };
+        MidiClipDefinition bass = new() { LengthBeats = 4, Notes = [Note(41, 0, 1), Note(48, 2, 1)] };
+        MidiClipDefinition harmony = new() { LengthBeats = 4, Notes = [Note(65, 0, 4), Note(69, 0, 4), Note(72, 0, 4)] };
+        TrackDefinition bassTrack = new() { Name = "Bass", Clips = [bass] };
+        TrackDefinition harmonyTrack = new() { Name = "Piano", Clips = [harmony] };
+        project.Tracks.AddRange([bassTrack, harmonyTrack]);
+        Assert.True(ChordFollow.ApplyEditableChords(project, bassTrack, bass, [plain], null));
+        Assert.True(ChordFollow.ApplyEditableChords(project, harmonyTrack, harmony, [plain], null));
+        Assert.True(ChordFollow.ApplyEditableChords(project, bassTrack, bass, [slash], [plain]));
+        Assert.All(bass.Notes, note => Assert.Equal(0, note.NoteNumber % 12));
+        Assert.False(ChordFollow.ApplyEditableChords(project, harmonyTrack, harmony, [slash], [plain]));
+        Assert.Equal(new[] { 65, 69, 72 }, harmony.Notes.Select(note => note.NoteNumber));
+        project.ChordTrack = [slash];
+        Assert.All(ChordFollow.Render(project, bassTrack, bassTrack.Clips), note => Assert.Equal(0, note.NoteNumber % 12));
+        Assert.Equal(new[] { 0.0, 2.0 }, bass.Notes.Select(note => note.StartBeat));
+        Assert.True(ChordFollow.ApplyEditableChords(project, bassTrack, bass, [plain], [slash]));
+        Assert.All(bass.Notes, note => Assert.Equal(5, note.NoteNumber % 12));
     }
 }

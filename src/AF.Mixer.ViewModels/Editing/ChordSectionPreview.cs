@@ -200,4 +200,5 @@ public sealed record ChordSectionAudition(
     Func<bool> IsSongPlaying,
     Func<bool> IsLooping,
     Action<bool, int, int, ChordLoopScope, int> SetLoop,
-    Func<bool> IsValidSession);
+    Func<bool> IsValidSession,
+    MainViewModel? TempoOwner = null);

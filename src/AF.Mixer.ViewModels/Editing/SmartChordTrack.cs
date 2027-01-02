@@ -13,10 +13,13 @@ public static class SmartChordTrack
             && chord.StartBeat >= 0 && chord.LengthBeats > Epsilon
             && double.IsFinite(chord.StartBeat + chord.LengthBeats)
             && chord.RootPitchClass is >= 0 and <= 11
+            && chord.BassPitchClass is (null or (>= 0 and <= 11))
             && Enum.TryParse(chord.QualityKey, out ChordQuality quality) && Enum.IsDefined(quality);
 
     public static string Symbol(SongChord chord)
-        => new Chord(chord.RootPitchClass, Enum.Parse<ChordQuality>(chord.QualityKey), 0).Name(CultureInfo.InvariantCulture);
+        // AF.MIXER IT notation: bass first, harmony after the slash.
+        => (chord.BassPitchClass is int bass ? ChordTheory.PitchClassName(bass, CultureInfo.InvariantCulture) + "/" : string.Empty)
+            + new Chord(chord.RootPitchClass, Enum.Parse<ChordQuality>(chord.QualityKey), 0).Name(CultureInfo.InvariantCulture);
 
     public static SongChord? AtBeat(IEnumerable<SongChord> chords, double beat)
         => chords.FirstOrDefault(chord => IsValid(chord) && chord.StartBeat <= beat && beat < chord.StartBeat + chord.LengthBeats);
@@ -28,6 +31,34 @@ public static class SmartChordTrack
         if (symbol.Length == 0)
         {
             return false;
+        }
+
+        // AF.MIXER IT uses bass/chord (C/F = C bass and F major).
+        // A slash followed by 9 belongs to the chord quality 6/9, not the bass prefix.
+        int? bass = null;
+        int slash = symbol.IndexOf('/');
+        if (slash >= 0 && (slash + 1 == symbol.Length || symbol[slash + 1] != '9'))
+        {
+            string note = symbol[..slash].Trim();
+            if (note.Length == 0)
+            {
+                return false;
+            }
+            int pitch = char.ToUpperInvariant(note[0]) switch
+            {
+                'C' => 0, 'D' => 2, 'E' => 4, 'F' => 5, 'G' => 7, 'A' => 9, 'B' => 11, _ => -1,
+            };
+            if (pitch < 0 || note.Length > 2 || (note.Length == 2 && note[1] is not ('#' or 'b')))
+            {
+                return false;
+            }
+
+            bass = (pitch + (note.Length == 1 ? 0 : note[1] == '#' ? 1 : 11)) % 12;
+            symbol = symbol[(slash + 1)..].Trim();
+            if (symbol.Length == 0)
+            {
+                return false;
+            }
         }
 
         int root = char.ToUpperInvariant(symbol[0]) switch
@@ -99,7 +130,7 @@ public static class SmartChordTrack
             return false;
         }
 
-        chord = new SongChord(start, length, root, quality.Value.ToString());
+        chord = new SongChord(start, length, root, quality.Value.ToString()) { BassPitchClass = bass };
         return IsValid(chord);
     }
 
@@ -127,7 +158,7 @@ public static class SmartChordTrack
 
     /// <summary>Generate exactly the first N metric rows, not N complete measures or repetitions.</summary>
     public static bool TryGenerateRows(IReadOnlyList<ChordBarPage> pages, int rows, int tonic, int scaleIndex,
-        int density, Random random, out Dictionary<int, string[]> edits, ChordGenerationStyle style = ChordGenerationStyle.Musical)
+        int density, Random random, out Dictionary<int, string[]> edits, ChordGenerationStyle style = ChordGenerationStyle.Musical, IReadOnlyList<int>? columnPercentages = null)
     {
         edits = [];
         if (rows < 1 || rows > pages.Sum(RowCount))
@@ -155,7 +186,7 @@ public static class SmartChordTrack
             remaining -= count;
         }
 
-        if (remaining != 0 || !TryGeneratePages(limited, 0, limited.Count, tonic, scaleIndex, density, random, out edits, style))
+        if (remaining != 0 || !TryGeneratePages(limited, 0, limited.Count, tonic, scaleIndex, density, random, out edits, style, columnPercentages))
         {
             return false;
         }
@@ -194,17 +225,19 @@ public static class SmartChordTrack
     /// <summary>Stage a new progression in the selected measures, without touching other pages.</summary>
     public static bool TryGeneratePages(IReadOnlyList<ChordBarPage> pages, int startPage, int count,
         int tonic, int scaleIndex, int chordsPerBar, Random random, out Dictionary<int, string[]> edits,
-        ChordGenerationStyle style = ChordGenerationStyle.Musical)
+        ChordGenerationStyle style = ChordGenerationStyle.Musical, IReadOnlyList<int>? columnPercentages = null)
     {
         edits = [];
         if (startPage < 0 || startPage >= pages.Count || count < 1 || count > pages.Count - startPage
             || chordsPerBar is < 0 or > 8 || tonic is < 0 or > 11 || scaleIndex is < 0 or > 8
-            || !Enum.IsDefined(style))
+            || !Enum.IsDefined(style)
+            || (columnPercentages is not null && (columnPercentages.Count != SlotsPerBeat || columnPercentages.Any(value => value is < 1 or > 100))))
         {
             return false;
         }
 
-        // Auto density changes with genre; an explicit count always takes precedence.
+        // Percentages control placement without style-dependent weighting. Fixed density selects
+        // exactly that many starts; with density zero each slot has an independent chance.
         ChordStyleProfile profile = ChordStyleProfile.For(style);
         List<int[]> placements = [];
         int total = 0;
@@ -219,15 +252,25 @@ public static class SmartChordTrack
                 return false;
             }
 
-            int density = chordsPerBar == 0 ? Math.Min(available, profile.Density(random)) : chordsPerBar;
+            int[] positions;
+            if (columnPercentages is not null)
+            {
+                positions = chordsPerBar == 0
+                    ? ProbabilityPlacements(page, random, columnPercentages)
+                    : WeightedPlacements(page, chordsPerBar, random, columnPercentages);
+            }
+            else
+            {
+                positions = MusicalPlacements(page, chordsPerBar == 0 ? Math.Min(available, profile.Density(random)) : chordsPerBar, random, profile);
+            }
             barStarts.Add(total);
-            total += density;
+            total += positions.Length;
             if (total > 4096)
             {
                 return false;
             }
 
-            placements.Add(MusicalPlacements(page, density, random, profile));
+            placements.Add(positions);
             if ((i - startPage + 1) % 4 == 0 || i == startPage + count - 1)
             {
                 phraseEnds.Add(total - 1);
@@ -262,6 +305,58 @@ public static class SmartChordTrack
         }
 
         return true;
+    }
+
+    // Every eligible subdivision gets its own absolute percentage draw.
+    // The first available cell remains an anchor, as in the original generator.
+    private static int[] ProbabilityPlacements(ChordBarPage page, Random random, IReadOnlyList<int> percentages)
+    {
+        List<int> chosen = [page.FirstSlot];
+        for (int slot = page.FirstSlot + 1; slot < page.EndSlot; slot++)
+        {
+            if (random.Next(100) < percentages[slot % SlotsPerBeat])
+            {
+                chosen.Add(slot);
+            }
+        }
+
+        return [.. chosen];
+    }
+
+    // The first available cell anchors the measure. With a fixed count, give 100% cells
+    // priority whenever there is room; sample remaining cells without replacement using the
+    // exact user weights, without genre or adjacency modifiers.
+    private static int[] WeightedPlacements(ChordBarPage page, int density, Random random, IReadOnlyList<int> percentages)
+    {
+        List<int> chosen = [page.FirstSlot];
+        List<int> candidates = [.. Enumerable.Range(page.FirstSlot + 1, page.EndSlot - page.FirstSlot - 1)];
+        while (chosen.Count < density)
+        {
+            int[] preferred = [.. candidates.Where(slot => percentages[slot % SlotsPerBeat] == 100)];
+            int slot;
+            if (preferred.Length > 0)
+            {
+                slot = preferred[random.Next(preferred.Length)];
+            }
+            else
+            {
+                int total = candidates.Sum(candidate => percentages[candidate % SlotsPerBeat]);
+                int draw = random.Next(total);
+                int index = 0;
+                while (draw >= percentages[candidates[index] % SlotsPerBeat])
+                {
+                    draw -= percentages[candidates[index] % SlotsPerBeat];
+                    index++;
+                }
+
+                slot = candidates[index];
+            }
+
+            chosen.Add(slot);
+            candidates.Remove(slot);
+        }
+
+        return [.. chosen.Order()];
     }
 
     // Metrical accents first: quarters (slot 1), then eighths (slot 5).

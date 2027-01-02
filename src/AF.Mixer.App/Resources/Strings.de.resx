@@ -26677,7 +26677,7 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
     <value>Melodie (experimentell)</value>
   </data>
   <data name="SmartChord_PaletteHint" xml:space="preserve">
-    <value>Ziehe einen Akkord aus der Liste auf ein Feld oder wähle ein Feld und klicke den Akkord an. Wähle einen Grundton für alle Akkordtypen.</value>
+    <value>Ziehe einen Akkord aus der Liste auf ein Feld oder wähle ein Feld und klicke den Akkord an. Grundton und Tonleiter oben sortieren die Akkorde: passende zuerst. Für Umkehrungen Bass/Akkord eingeben, z. B. C/F.</value>
   </data>
   <data name="SmartChord_SelectedSlot" xml:space="preserve">
     <value>Gewählt: Zeile {0}, Feld {1}</value>
@@ -26855,5 +26855,32 @@ AF Mono kann mitsingen: Reiter „Stimme“, Tonhöhe auf „Stimme“ stellen u
   </data>
   <data name="Arrangement_HideHelp" xml:space="preserve">
     <value>Erklärungen ausblenden</value>
+  </data>
+  <data name="SmartChord_ColumnProbability" xml:space="preserve">
+    <value>Wahrscheinlichkeit (%)</value>
+  </data>
+  <data name="SmartChord_ColumnProbabilityHint" xml:space="preserve">
+    <value>Bei 4 oder 8 festen Akkorden wählen die Prozentwerte die Positionen (1–100). Das erste Feld des Taktes ist immer belegt. 100 hat Vorrang bis zur gewählten Anzahl; 1 ist selten. Nach einer Änderung auf Generieren klicken.</value>
+  </data>
+  <data name="SmartChord_InvalidProbability" xml:space="preserve">
+    <value>Acht ganze Zahlen zwischen 1 und 100 eingeben.</value>
+  </data>
+  <data name="SmartChord_AutoProbability" xml:space="preserve">
+    <value>Positionen: Wahrscheinlichkeiten (%)</value>
+  </data>
+  <data name="SmartChord_BassNote" xml:space="preserve">
+    <value>Bass (vor /)</value>
+  </data>
+  <data name="SmartChord_NoBassNote" xml:space="preserve">
+    <value>Grundton (ohne /)</value>
+  </data>
+  <data name="SmartChord_TempoRange" xml:space="preserve">
+    <value>Tempo: 30–200 BPM</value>
+  </data>
+  <data name="SmartChord_StyleDensity" xml:space="preserve">
+    <value>Automatisch (Stil)</value>
+  </data>
+  <data name="SmartChord_BassNotationHint" xml:space="preserve">
+    <value>C/F = C im Bass und F-Dur. AF.MIXER-Schreibweise: Bass/Akkord.</value>
   </data>
 </root>

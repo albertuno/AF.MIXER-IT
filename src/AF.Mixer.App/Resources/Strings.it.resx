@@ -24660,7 +24660,7 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
     <value>Melodia (sperimentale)</value>
   </data>
   <data name="SmartChord_PaletteHint" xml:space="preserve">
-    <value>Trascina un accordo dall’elenco alla casella desiderata, oppure seleziona la casella e clicca sull’accordo. Scegli una fondamentale per vedere tutti i tipi.</value>
+    <value>Trascina un accordo dall’elenco alla casella desiderata, oppure seleziona la casella e clicca sull’accordo. La fondamentale e la scala in alto ordinano gli accordi: prima quelli più compatibili. Per i rivolti scrivi basso/accordo, ad esempio C/F.</value>
   </data>
   <data name="SmartChord_SelectedSlot" xml:space="preserve">
     <value>Selezionata: fila {0}, casella {1}</value>
@@ -24838,5 +24838,32 @@ AF Mono può seguire la voce: nella scheda «Voce» imposta l'intonazione su «V
   </data>
   <data name="Arrangement_HideHelp" xml:space="preserve">
     <value>Togli spiegazioni</value>
+  </data>
+  <data name="SmartChord_ColumnProbability" xml:space="preserve">
+    <value>Probabilità (%)</value>
+  </data>
+  <data name="SmartChord_ColumnProbabilityHint" xml:space="preserve">
+    <value>Con 4 o 8 accordi fissi, le percentuali scelgono le posizioni (1–100). La prima casella della misura è sempre occupata. 100 ha precedenza fino a raggiungere il numero scelto; 1 è raro. Premi Genera dopo aver cambiato i valori.</value>
+  </data>
+  <data name="SmartChord_InvalidProbability" xml:space="preserve">
+    <value>Inserisci otto numeri interi da 1 a 100.</value>
+  </data>
+  <data name="SmartChord_AutoProbability" xml:space="preserve">
+    <value>Posizioni: percentuali (%)</value>
+  </data>
+  <data name="SmartChord_BassNote" xml:space="preserve">
+    <value>Basso (prima di /)</value>
+  </data>
+  <data name="SmartChord_NoBassNote" xml:space="preserve">
+    <value>Fondamentale (senza /)</value>
+  </data>
+  <data name="SmartChord_TempoRange" xml:space="preserve">
+    <value>Tempo: 30–200 BPM</value>
+  </data>
+  <data name="SmartChord_StyleDensity" xml:space="preserve">
+    <value>Automatico per stile</value>
+  </data>
+  <data name="SmartChord_BassNotationHint" xml:space="preserve">
+    <value>C/F = basso Do e accordo Fa maggiore. Convenzione AF.MIXER: basso/accordo.</value>
   </data>
 </root>
